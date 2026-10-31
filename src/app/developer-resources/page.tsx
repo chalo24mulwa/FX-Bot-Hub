@@ -30,11 +30,11 @@ import { marketplaceLandingPath } from "@/lib/seo/marketplace-landing";
 
 const PATH = "/developer-resources";
 const DESCRIPTION =
-  "Explore FXBotHub developer resources for MQL4 and MQL5 Expert Advisors, forex indicators, seller onboarding, product publishing and trading software development.";
+  "Forex trading resources for developers: MQL4 and MQL5 Expert Advisor and indicator development, seller onboarding and product publishing on Forex Bot Hub.";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: "Developer Resources for Forex Tools & EA Sellers", description: DESCRIPTION, path: PATH }),
-  title: { absolute: "Developer Resources for Forex Tools & EA Sellers | FXBotHub" },
+  title: { absolute: "Forex Trading Resources for MQL4 & MQL5 Developers | Forex Bot Hub" },
 };
 
 const MB = 1024 * 1024;

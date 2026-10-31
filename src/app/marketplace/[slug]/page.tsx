@@ -19,6 +19,11 @@ import { getPublicUrl } from "@/lib/storage";
 import { formatPriceCents } from "@/lib/utils";
 import { priceDisplay } from "@/lib/pricing/discount";
 import { track } from "@/lib/analytics/track";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo/jsonld";
+import { describeMarketplaceLanding, marketplaceLandingPath } from "@/lib/seo/marketplace-landing";
+import { pageMetadata, trimDescription } from "@/lib/seo/site";
+import { resolveSiteUrl } from "@/lib/site-url";
 import { computeQualityScore, isRecentlyUpdated } from "@/lib/quality/product-quality";
 
 // Product data (price, status, reviews) changes independently of any build.
@@ -28,22 +33,31 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+const TYPE_NAME: Record<string, string> = { EA: "Expert Advisor", INDICATOR: "Indicator", SIGNAL: "Signal Tool", TOOL: "Trading Tool", OTHER: "Trading Tool" };
+
+/** "MT5 Expert Advisor", "MT4 Indicator" — what a searcher would call it (multi-platform products just say "MT4 & MT5"). */
+function productKind(product: { platform: string; type: string }): string {
+  const platform = product.platform === "MT4" || product.platform === "MT5" ? product.platform : "MT4 & MT5";
+  return `${platform} ${TYPE_NAME[product.type] ?? "Trading Tool"}`;
+}
+
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = await getPublishedProductBySlug(slug);
   if (!product) return {};
 
-  return {
-    title: product.name,
-    description: product.shortSummary,
-    alternates: { canonical: `/marketplace/${product.slug}` },
-    openGraph: {
-      title: product.name,
-      description: product.shortSummary,
-      type: "website",
-      images: product.images[0] ? [getPublicUrl(product.images[0].storageKey)] : undefined,
-    },
-  };
+  const kind = productKind(product);
+  const price = priceDisplay(product);
+  const priceText = price.free ? "Free" : formatPriceCents(price.offerCents, product.currency);
+  const summary = product.shortSummary.trim().replace(/[.\s]+$/, "");
+  const cover = product.images[0];
+  return pageMetadata({
+    title: `${product.name} — ${kind}`,
+    // The seller's own summary first, then the facts a results page can use: what it is, who made it, the price.
+    description: trimDescription(`${summary}. ${kind} by ${product.seller.name ?? "an independent developer"} on Forex Bot Hub — ${priceText}.`),
+    path: `/marketplace/${product.slug}`,
+    image: cover ? { url: getPublicUrl(cover.storageKey), alt: cover.altText ?? product.name } : undefined,
+  });
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -87,23 +101,30 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const cover = product.images[0];
   const price = priceDisplay(product);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.shortSummary,
-    image: cover ? getPublicUrl(cover.storageKey) : undefined,
-    brand: { "@type": "Organization", name: product.seller.name ?? "fx Bot Hub seller" },
-    aggregateRating: product.rating
-      ? { "@type": "AggregateRating", ratingValue: product.rating.average, reviewCount: product.rating.count }
-      : undefined,
-    offers: {
-      "@type": "Offer",
-      price: (product.priceCents / 100).toFixed(2),
-      priceCurrency: product.currency,
-      availability: "https://schema.org/InStock",
-    },
-  };
+  const origin = resolveSiteUrl().replace(/\/$/, "");
+  // Where this product sits in the marketplace: its platform/type landing view when there is one (e.g. MT5 Expert Advisors).
+  const landingInput = { platform: product.platform === "MT4" || product.platform === "MT5" ? product.platform : undefined, type: product.type };
+  const landing = describeMarketplaceLanding(landingInput);
+  const hasLanding = landing.heading !== "Marketplace";
+  const structuredData = [
+    productJsonLd(origin, {
+      name: product.name,
+      description: product.shortSummary,
+      path: `/marketplace/${product.slug}`,
+      images: [...(cover ? [getPublicUrl(cover.storageKey)] : []), ...product.screenshots.slice(0, 4).map((s) => getPublicUrl(s.storageKey))],
+      sellerName: product.seller.name,
+      price: (price.offerCents / 100).toFixed(2),
+      currency: product.currency,
+      category: productKind(product),
+      // Only real reviews are ever described (ratingStats falls back to the review rows themselves, never to a default).
+      rating: ratingStats.count > 0 ? { average: ratingStats.average, count: ratingStats.count } : null,
+    }),
+    breadcrumbJsonLd(origin, [
+      { name: "Marketplace", path: "/marketplace" },
+      ...(hasLanding ? [{ name: landing.heading, path: marketplaceLandingPath(landingInput) }] : []),
+      { name: product.name },
+    ]),
+  ];
 
 
   // Precise version of the ranking's approximate quality signal (see
@@ -131,7 +152,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <main className="mx-auto max-w-4xl flex-1 px-6 py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={structuredData} />
 
       {cover && (
         <ProductCover

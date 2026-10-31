@@ -88,7 +88,7 @@ export const backtestEaMt5: Tutorial = {
   related: ["test-forex-bot-demo-account", "configure-ea-settings", "evaluate-forex-bot-before-buying"],
   guides: ["forex-risk-management-drawdown-leverage-stop-loss", "how-to-evaluate-a-forex-trading-bot"],
   next: "test-forex-bot-demo-account",
-  links: [{ label: "MT5 Expert Advisors", href: "/marketplace?platform=MT5&type=EA" }],
+  links: [{ label: "MT5 Expert Advisors", href: "/mt5-expert-advisors" }],
   sources: [
     { label: "MT5 Strategy Tester (MetaQuotes help)", url: "https://www.metatrader5.com/en/terminal/help/algotrading/testing" },
     { label: "MT4 Strategy Tester (MetaQuotes help)", url: "https://www.metatrader4.com/en/trading-platform/help/autotrading/tester" },
@@ -176,7 +176,7 @@ export const testBotOnDemo: Tutorial = {
   next: "evaluate-forex-bot-before-buying",
   links: [
     { label: "Free Expert Advisors to practise with", href: "/marketplace?type=EA&pricingType=FREE" },
-    { label: "All Expert Advisors", href: "/marketplace?type=EA" },
+    { label: "All Expert Advisors", href: "/forex-trading-bots" },
   ],
   riskDisclaimer: true,
 };

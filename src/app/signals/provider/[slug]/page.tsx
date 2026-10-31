@@ -1,3 +1,7 @@
+import { pageMetadata, trimDescription } from "@/lib/seo/site";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
@@ -23,11 +27,11 @@ export async function generateMetadata({ params }: ProviderPageProps): Promise<M
   if (slug === "me") return {};
   const provider = await getProviderBySlug(slug);
   if (!provider) return {};
-  return {
-    title: provider.displayName,
-    description: provider.bio ?? `${provider.displayName}'s Forex signal track record on fx Bot Hub.`,
-    alternates: { canonical: `/signals/provider/${provider.slug}` },
-  };
+  return pageMetadata({
+    title: `${provider.displayName} — Forex Signal Provider`,
+    description: trimDescription(provider.bio ?? `${provider.displayName} publishes forex trading signals on Forex Bot Hub, with entry, stop-loss and take-profit levels and a self-reported track record.`),
+    path: `/signals/provider/${provider.slug}`,
+  });
 }
 
 export default async function ProviderPage({ params }: ProviderPageProps) {
@@ -60,6 +64,7 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
 
   return (
     <main className="mx-auto max-w-4xl flex-1 px-6 py-12">
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Forex Signals", path: "/signals" }, { name: provider.displayName }])} />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">

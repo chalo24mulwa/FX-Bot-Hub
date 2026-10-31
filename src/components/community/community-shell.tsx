@@ -197,6 +197,7 @@ export function CommunityShell({
   title = "Community",
   subtitle = "Trading ideas, questions and market talk from FX Bot Hub members.",
   query,
+  headingAs = "h1",
   children,
 }: {
   ctx: ViewerContext;
@@ -207,8 +208,11 @@ export function CommunityShell({
   title?: string;
   subtitle?: string;
   query?: string;
+  /** A page that has its own <h1> (a post) renders the shell title as plain text, so the page keeps exactly one <h1>. */
+  headingAs?: "h1" | "p";
   children: React.ReactNode;
 }) {
+  const Title = headingAs;
   return (
     <main
       className="w-full min-w-0 flex-1 bg-[#070c1d]"
@@ -221,7 +225,7 @@ export function CommunityShell({
       <div className="mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-6 lg:py-8">
         <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</h1>
+            <Title className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</Title>
             <p className="mt-1 text-sm text-slate-400">{subtitle}</p>
           </div>
           <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">

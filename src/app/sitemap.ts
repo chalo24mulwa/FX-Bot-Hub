@@ -4,6 +4,7 @@ import { listDistinctCurrencies } from "@/services/calendar/calendar-service";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { marketplaceLandingPath, SITEMAP_LANDING_COMBOS } from "@/lib/seo/marketplace-landing";
 import { GUIDES } from "@/content/guides";
+import { getPublicUrl } from "@/lib/storage/public-url";
 import { TUTORIALS } from "@/content/tutorials";
 
 // Built per request from the database, not once at build time — otherwise new products,
@@ -31,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ] = await Promise.all([
     db.product.findMany({
       where: { status: "PUBLISHED" },
-      select: { slug: true, updatedAt: true },
+      select: { slug: true, updatedAt: true, images: { orderBy: { position: "asc" }, take: 1, select: { storageKey: true } } },
       take: 5000,
     }),
     // Only categories that actually list something — an empty category page is thin content.
@@ -66,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const url = (path: string) => `${siteUrl}${path === "/" ? "" : path}`;
+  const absolute = (pathOrUrl: string) => (/^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${siteUrl}${pathOrUrl}`);
 
   // MT4/MT5 EA and indicator landing views (the header's Marketplace links), listed
   // only once they have at least one published product.
@@ -127,8 +129,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: p.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+      // Image sitemap entry: the cover photo, so the listing can appear in image search (its address is absolute and crawlable —
+      // robots.txt allows /api/storage/public/).
+      ...(p.images[0] ? { images: [absolute(getPublicUrl(p.images[0].storageKey))] } : {}),
     })),
-    ...currencies.map((code) => ({
+    ...currencies.filter((code) => /^[A-Z]{3}$/.test(code)).map((code) => ({
       url: url(`/calendar/${code.toLowerCase()}`),
       changeFrequency: "hourly" as const,
       priority: 0.5,

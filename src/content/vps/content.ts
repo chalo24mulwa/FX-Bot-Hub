@@ -115,7 +115,7 @@ export interface InternalLink {
 }
 
 export const RELATED_LINKS: InternalLink[] = [
-  { href: "/marketplace?type=EA", title: "Expert Advisors", text: "Browse EAs for MT4 and MT5 to run on your VPS." },
+  { href: "/forex-trading-bots", title: "Expert Advisors", text: "Browse EAs for MT4 and MT5 to run on your VPS." },
   { href: "/tutorials/install-ea-mt5", title: "Install an EA on MT5", text: "Step-by-step setup, on a VPS or your own computer." },
   { href: "/tutorials/troubleshoot-ea-not-trading", title: "EA stopped trading?", text: "Common causes, including disconnects and restarts." },
   { href: "/guides/what-is-a-forex-expert-advisor", title: "What is an Expert Advisor?", text: "A plain-English guide to automated trading." },

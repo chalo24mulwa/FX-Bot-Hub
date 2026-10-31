@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: TutorialsPageProps): Pr
   return {
     // Filtered, sorted and paged views canonicalise to the hub itself; search results are noindex.
     ...pageMetadata({ title: "Forex Tutorials: MT4, MT5 & Trading Bots", description: DESCRIPTION, path: PATH, noindex: Boolean(q) }),
-    title: { absolute: "Forex Tutorials: MT4, MT5 & Trading Bots | FXBotHub" },
+    title: { absolute: "Forex Tutorials: MT4, MT5 & Trading Bots | Forex Bot Hub" },
   };
 }
 
@@ -369,13 +369,13 @@ export default async function TutorialsPage({ searchParams }: TutorialsPageProps
             <h2 className="text-xl font-semibold text-slate-900">Ready to find a tool?</h2>
             <p className="mt-2 text-slate-600">Browse Expert Advisors and indicators for your platform, free and paid.</p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link href="/marketplace?platform=MT5&type=EA" className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500">
+              <Link href="/mt5-expert-advisors" className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500">
                 MT5 EAs <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/marketplace?platform=MT4&type=EA" className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+              <Link href="/mt4-expert-advisors" className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
                 MT4 EAs
               </Link>
-              <Link href="/marketplace?type=INDICATOR" className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+              <Link href="/forex-indicators" className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
                 Indicators
               </Link>
             </div>

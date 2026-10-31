@@ -2081,6 +2081,36 @@ sequential round trips. Server-side measurements are in docs/PERFORMANCE.md; the
   cache and replay after it expires (the suspected cause of "an error when I click my downloads"). With a bucket it still redirects to a signed URL
   (also `no-store`). The access record is written in the background. `e2e/file-download.spec.ts` covers buyer, stranger and signed-out.
 
+## SEO pass: brand, clean URLs, structured data (see docs/SEO.md)
+
+Presentation-neutral: only metadata, structured data, robots/sitemap and URLs changed; the visible site is the same. Full reference and the
+Search Console steps are in `docs/SEO.md`; this is the short version.
+
+- **Two names**: `SITE_NAME` = "FX Bot Hub" (interface, unchanged) and `SEO_BRAND` = "Forex Bot Hub" (title suffix and homepage title, `og:site_name`,
+  `applicationName`, Organization/WebSite JSON-LD with alternate names, descriptions). The brand must **never** appear in a page's visible body — `e2e/seo.spec.ts`
+  asserts it for the homepage. Broker/VPS titles keep their separately briefed "| FXBotHub" form.
+- **`pageMetadata()`** (`src/lib/seo/site.ts`) now drops the brand suffix when a title would exceed ~66 characters (`fitTitle`/`titleText`, so Open Graph and
+  Twitter titles match the real one), takes a page `image`, `type: "article"` + dates, and `trimDescription()` bounds generated descriptions. Titles are
+  written for search ("Forex Economic Calendar — Live Economic Events & News Impact") while visible headings keep their names ("News Calendar").
+- **Clean landing URLs** for the four searched-for marketplace views — `/mt5-expert-advisors`, `/mt4-expert-advisors`, `/forex-trading-bots`,
+  `/forex-indicators` — are top-level routes rendering the shared `MarketplaceListing` (`src/features/marketplace/listing.tsx`, which `/marketplace` also uses;
+  **page files may only export Next's own names, so shared page logic lives outside `page.tsx`**). `marketplaceLandingPath()` returns them as the
+  canonical, the sitemap lists them instead of the query-string twins, the old addresses still work and canonicalise there, and internal links (menu, tutorials,
+  guides, VPS copy) point at the clean addresses. The listing's filters take `basePath`/`defaults` so a fixed platform/type shows as selected and keeps
+  being carried when another filter changes.
+- **Structured data** is built by pure functions (`src/lib/seo/jsonld.ts`) and rendered by `<JsonLd>` (escapes `<`): BreadcrumbList on every public section,
+  CollectionPage+ItemList on marketplace views, Product (offer price; **`aggregateRating` only with real reviews** — the old code emitted a 0-review rating),
+  NewsArticle on articles. The product page's previous JSON-LD used a bare `JSON.stringify` (a seller-controlled name containing `</script>` could break out);
+  now fixed.
+- **`robots.txt`** keeps `/api` blocked but explicitly allows the image endpoints (`/api/storage/public/`, broker/VPS logos and covers): product images are served
+  from there in database-storage mode and were uncrawlable. `/auth` stays crawlable on purpose (its `noindex` has to be readable).
+- **Sitemap**: product entries carry an image. Community categories/posts, news, brokers, VPS, calendar currencies etc. were already dynamic. The calendar page now
+  links every currency's page (they were orphans).
+- **Verification**: optional `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` env vars emit the ownership meta tags; the recommended route is a DNS TXT on the
+  Domain property (nothing needed in code).
+- **Tests**: `seo.test.ts`, `marketplace-landing.test.ts`, `e2e/seo.spec.ts`. **Not done / known**: homepage JavaScript is ~700 KB because of the hero chart
+  (changing it would alter the homepage); signal-provider pages are only reachable via the sitemap and signal cards; Google confirms indexing, we can't.
+
 ## Testing
 
 - `npm run test` (Vitest) — pure-logic unit tests only (authorization matrix,

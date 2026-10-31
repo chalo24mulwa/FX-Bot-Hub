@@ -1,3 +1,7 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
+import { pageMetadata, trimDescription } from "@/lib/seo/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
@@ -17,7 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const category = await db.communityCategory.findUnique({ where: { slug }, select: { name: true, description: true, isActive: true } });
   if (!category?.isActive) return {};
-  return { title: `${category.name} — Community`, description: category.description ?? undefined, alternates: { canonical: `/community/c/${slug}` } };
+  return pageMetadata({
+    title: `${category.name} — Forex Trading Community`,
+    description: trimDescription(`${category.description ?? `Discussions about ${category.name}.`} Join the ${category.name} forum on Forex Bot Hub: forex trading ideas, questions and discussion from traders.`),
+    path: `/community/c/${slug}`,
+  });
 }
 
 export default async function CommunityCategoryPage({ params, searchParams }: Props) {
@@ -36,6 +44,7 @@ export default async function CommunityCategoryPage({ params, searchParams }: Pr
 
   return (
     <CommunityShell ctx={ctx} categories={categories} sidebar={sidebar} activeSlugs={[slug]} title={category.name} subtitle={category.description ?? "Discussions in this community."}>
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Community", path: "/community" }, { name: category.name }])} />
       <FeedView base={`/community/c/${slug}`} params={feedParams} items={feed.items} total={feed.total} ctx={ctx} lockedCategory showSections={false} emptyMessage="Nobody has posted in this community yet — start the first discussion." />
     </CommunityShell>
   );

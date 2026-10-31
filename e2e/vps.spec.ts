@@ -252,7 +252,7 @@ test("the page has the right SEO, education content, anchors and internal links"
   expect(ld.map((t) => JSON.parse(t)["@type"])).toEqual(expect.arrayContaining(["BreadcrumbList", "FAQPage", "ItemList"]));
   expect(ld.join("")).not.toMatch(/AggregateRating|"Review"|ratingValue/);
 
-  for (const href of ["/marketplace?type=EA", "/guides/what-is-a-forex-expert-advisor", "/tutorials/install-ea-mt5", "/best-brokers", "/calendar"]) {
+  for (const href of ["/forex-trading-bots", "/guides/what-is-a-forex-expert-advisor", "/tutorials/install-ea-mt5", "/best-brokers", "/calendar"]) {
     await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
   }
   // Those targets exist.

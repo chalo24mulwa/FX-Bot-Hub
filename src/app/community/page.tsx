@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import { auth } from "@/lib/auth";
 import { cacheWrap } from "@/lib/cache";
 import type { Metadata } from "next";
@@ -12,7 +15,7 @@ import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Forex Trading Community and Forums",
-  description: "Forex trading ideas, questions, EA and indicator discussion, and market analysis from FX Bot Hub members.",
+  description: "Forex trading community and forums: share trading ideas, ask questions and discuss EAs, indicators, MT4 and MT5 and market analysis with other traders.",
   path: "/community",
 });
 
@@ -35,6 +38,7 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
 
   return (
     <CommunityShell ctx={ctx} categories={categories} sidebar={sidebar} activeSlugs={params.category} activeSection={params.category || params.type ? undefined : "all"}>
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Community" }])} />
       <FeedView base="/community" params={params} items={feed.items} total={feed.total} ctx={ctx} />
     </CommunityShell>
   );

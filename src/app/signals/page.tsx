@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { listSignals } from "@/features/signals/signal-service";
@@ -8,8 +11,8 @@ import type { SignalDirection, SignalStatus } from "@prisma/client";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Forex Signals",
-  description: "Forex trading signals published by FX Bot Hub signal providers, with entry, stop-loss and take-profit levels and each provider's self-reported track record.",
+  title: "Forex Trading Signals — Buy & Sell Signals from Signal Providers",
+  description: "Forex trading signals from independent signal providers, with entry, stop-loss and take-profit levels and each provider's self-reported track record.",
   path: "/signals",
 });
 export const dynamic = "force-dynamic";
@@ -29,6 +32,7 @@ export default async function SignalsPage({ searchParams }: SignalsPageProps) {
 
   return (
     <main className="mx-auto max-w-5xl flex-1 px-6 py-12">
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Forex Signals" }])} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">Forex Signals</h1>

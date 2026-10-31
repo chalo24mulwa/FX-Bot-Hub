@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { after } from "next/server";
@@ -26,8 +29,9 @@ import type { EventImpact, EventCategory } from "@prisma/client";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Forex News Calendar — Economic Calendar",
-  description: "Economic calendar for forex traders: upcoming and recent economic releases and central-bank decisions by currency, with impact level, forecast, previous and actual figures.",
+  // Search-facing wording; the page's visible heading ("News Calendar") is unchanged.
+  title: "Forex Economic Calendar — Live Economic Events & News Impact",
+  description: "Live forex economic calendar: upcoming releases and central-bank decisions by currency, with impact level, forecast, previous and actual figures.",
   path: "/calendar",
 });
 
@@ -123,6 +127,7 @@ export default async function CalendarPage({ searchParams }: CalendarPageProps) 
           "radial-gradient(60% 45% at 8% 0%, rgba(139,92,246,0.20), transparent 70%), radial-gradient(45% 40% at 96% 0%, rgba(245,158,11,0.11), transparent 70%), linear-gradient(180deg, #080e24 0%, #0a1030 55%, #0c1236 100%)",
       }}
     >
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Economic Calendar" }])} />
       <div className="mx-auto grid w-full max-w-[1400px] gap-4 px-4 py-6 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-4 lg:py-8">
         {/* Header — sits beside the sidebar, so the table starts near the top. */}
         <header className="min-w-0 lg:col-start-2 lg:row-start-1">
@@ -199,6 +204,18 @@ export default async function CalendarPage({ searchParams }: CalendarPageProps) 
                 <span />
               )}
             </div>
+          )}
+
+          {allCurrencies.some((c) => /^[A-Z]{3}$/.test(c)) && (
+            // Plain links, so every currency's own calendar page is reachable (and crawlable) from here.
+            <nav aria-label="Economic calendar by currency" className="mt-6 text-xs text-slate-400">
+              <span className="mr-2 font-medium text-slate-300">By currency:</span>
+              {allCurrencies.filter((c) => /^[A-Z]{3}$/.test(c)).map((code) => (
+                <Link key={code} href={`/calendar/${code.toLowerCase()}`} className="mr-2.5 inline-block py-1 hover:text-white hover:underline">
+                  {code}
+                </Link>
+              ))}
+            </nav>
           )}
 
           <div className="mt-6 space-y-2 [&_a:hover]:text-white [&_p]:text-slate-400">

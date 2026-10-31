@@ -65,31 +65,35 @@ function Select({
 // marketplace, favorites, a future "browse by category" page) can reuse
 // this since it only ever writes to URL search params, which the server
 // page already parses through listProductsQuerySchema.
-export function MarketplaceFilters() {
+export function MarketplaceFilters({ basePath, defaults }: { basePath?: string; defaults?: Record<string, string> } = {}) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  // The clean landing routes (/mt5-expert-advisors …) fix a platform/type that is not in their URL: the filters show it as selected
+  // and navigate to the full marketplace, carrying it along, so changing one filter keeps the others.
+  const current = (name: string) => searchParams.get(name) ?? defaults?.[name] ?? "";
 
   function setParam(name: string, value: string) {
     const params = new URLSearchParams(searchParams.toString());
+    for (const [key, preset] of Object.entries(defaults ?? {})) if (!params.has(key)) params.set(key, preset);
     if (value) params.set(name, value);
     else params.delete(name);
     params.delete("page");
-    router.push(`${pathname}?${params.toString()}`);
+    router.push(`${basePath ?? pathname}?${params.toString()}`);
   }
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Select name="type" value={searchParams.get("type") ?? ""} options={TYPE_OPTIONS} onChange={setParam} />
+      <Select name="type" value={current("type")} options={TYPE_OPTIONS} onChange={setParam} />
       <Select
         name="platform"
-        value={searchParams.get("platform") ?? ""}
+        value={current("platform")}
         options={PLATFORM_OPTIONS}
         onChange={setParam}
       />
       <Select
         name="pricingType"
-        value={searchParams.get("pricingType") ?? ""}
+        value={current("pricingType")}
         options={PRICING_OPTIONS}
         onChange={setParam}
       />

@@ -136,7 +136,7 @@ export const forexTradingForBeginners: Guide = {
   tutorials: ["compare-mt4-mt5-tools", "install-metatrader-5", "install-metatrader-4"],
   cta: {
     label: "Browse forex indicators",
-    href: "/marketplace?type=INDICATOR",
+    href: "/forex-indicators",
     text: "Ready to add tools to your charts? Explore indicators for MT4 and MT5 on the FXBotHub marketplace.",
   },
 };

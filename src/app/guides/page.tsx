@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: GuidesPageProps): Promi
   return {
     // Filtered and paged views canonicalise to the hub itself; search results are noindex.
     ...pageMetadata({ title: "Forex Trading Guides & MT4/MT5 Tutorials", description: DESCRIPTION, path: PATH, noindex: Boolean(q) }),
-    title: { absolute: "Forex Trading Guides & MT4/MT5 Tutorials | FXBotHub" },
+    title: { absolute: "Forex Trading Guides & MT4/MT5 Tutorials | Forex Bot Hub" },
   };
 }
 

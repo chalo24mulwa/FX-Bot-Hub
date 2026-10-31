@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
@@ -37,6 +40,7 @@ export default async function IntelligenceDashboardPage() {
 
   return (
     <main className="mx-auto max-w-6xl flex-1 px-6 py-12">
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Insights Dashboard" }])} />
       <h1 className="text-2xl font-semibold text-slate-900">Insights</h1>
       <p className="mt-1 text-sm text-slate-500">A snapshot of the calendar, news, signals, and marketplace.</p>
 

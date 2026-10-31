@@ -1,3 +1,6 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaLink } from "@/components/partnership/cta-link";
@@ -12,9 +15,9 @@ import { getMyPartnerProfile } from "@/features/partnership/queries";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Partnership Programme",
+  title: "Forex Affiliate Program — Partnership Programme",
   description:
-    "Join the FXBotHub Partnership Programme: share referral links to MT4 and MT5 trading tools and earn commission on eligible, verified purchases.",
+    "Join the Forex Bot Hub partnership programme: share referral links to MT4 and MT5 trading tools and earn commission on eligible, verified purchases.",
   path: "/partnership",
 });
 
@@ -39,6 +42,7 @@ export default async function PartnershipLandingPage() {
 
   return (
     <main className="w-full min-w-0 flex-1 bg-slate-50">
+      <JsonLd data={breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Partnership Programme" }])} />
       <section className="text-slate-200" style={hero}>
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20">
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400">

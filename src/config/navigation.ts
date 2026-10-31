@@ -14,8 +14,8 @@ export const PRIMARY_NAV: NavGroup[] = [
   {
     label: "Marketplace",
     links: [
-      { label: "MT4 EAs", href: "/marketplace?platform=MT4&type=EA" },
-      { label: "MT5 EAs", href: "/marketplace?platform=MT5&type=EA" },
+      { label: "MT4 EAs", href: "/mt4-expert-advisors" },
+      { label: "MT5 EAs", href: "/mt5-expert-advisors" },
       { label: "MT4 Indicators", href: "/marketplace?platform=MT4&type=INDICATOR" },
       { label: "MT5 Indicators", href: "/marketplace?platform=MT5&type=INDICATOR" },
       { label: "Signal Tools", href: "/marketplace?type=SIGNAL" },

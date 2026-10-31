@@ -14,7 +14,7 @@ export const evaluateBotBeforeBuying: Tutorial = {
   intro:
     "Go through an Expert Advisor's listing on FXBotHub section by section, write down what it tells you — and what it doesn't — and decide whether it's worth testing.",
   requirements: [
-    "An Expert Advisor listing you're considering on the [marketplace](/marketplace?type=EA).",
+    "An Expert Advisor listing you're considering on the [marketplace](/forex-trading-bots).",
     "Your platform (MT4 or MT5), broker and planned account size.",
     "A note or spreadsheet to record what you find.",
   ],
@@ -85,7 +85,7 @@ export const evaluateBotBeforeBuying: Tutorial = {
   guides: ["how-to-evaluate-a-forex-trading-bot", "forex-risk-management-drawdown-leverage-stop-loss"],
   next: "compare-mt4-mt5-tools",
   links: [
-    { label: "Browse Expert Advisors", href: "/marketplace?type=EA" },
+    { label: "Browse Expert Advisors", href: "/forex-trading-bots" },
     { label: "Free Expert Advisors", href: "/marketplace?type=EA&pricingType=FREE" },
   ],
   riskDisclaimer: true,
@@ -171,8 +171,8 @@ export const findTradingToolsOnFxBotHub: Tutorial = {
   guides: ["how-to-evaluate-a-forex-trading-bot", "selling-trading-tools-on-fxbothub"],
   links: [
     { label: "Browse the marketplace", href: "/marketplace" },
-    { label: "MT5 Expert Advisors", href: "/marketplace?platform=MT5&type=EA" },
-    { label: "MT4 Expert Advisors", href: "/marketplace?platform=MT4&type=EA" },
+    { label: "MT5 Expert Advisors", href: "/mt5-expert-advisors" },
+    { label: "MT4 Expert Advisors", href: "/mt4-expert-advisors" },
   ],
   riskDisclaimer: false,
 };

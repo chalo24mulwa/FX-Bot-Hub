@@ -1,3 +1,8 @@
+import { pageMetadata, trimDescription } from "@/lib/seo/site";
+import { newsArticleJsonLd } from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { resolveSiteUrl } from "@/lib/site-url";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -17,12 +22,15 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return {};
-  return {
+  return pageMetadata({
     title: article.title,
-    description: article.summary,
-    alternates: { canonical: `/news/${article.slug}` },
-    openGraph: { title: article.title, description: article.summary, images: article.imageUrl ? [article.imageUrl] : undefined },
-  };
+    description: trimDescription(article.summary),
+    path: `/news/${article.slug}`,
+    type: "article",
+    publishedTime: article.publishedAt?.toISOString(),
+    modifiedTime: article.updatedAt?.toISOString(),
+    image: article.imageUrl ? { url: article.imageUrl, alt: article.title } : undefined,
+  });
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
@@ -41,6 +49,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <main className="mx-auto max-w-2xl flex-1 px-6 py-12">
+      <JsonLd data={[newsArticleJsonLd(resolveSiteUrl().replace(/\/$/, ""), { headline: article.title, description: trimDescription(article.summary), path: `/news/${article.slug}`, image: article.imageUrl, publishedAt: article.publishedAt, modifiedAt: article.updatedAt, sourceName: article.sourceName }), breadcrumbJsonLd(resolveSiteUrl().replace(/\/$/, ""), [{ name: "Forex News", path: "/news" }, { name: article.title }])]} />
       <div className="flex flex-wrap items-center gap-1.5">
         {article.breaking && <Badge className="border-red-300 bg-red-50 text-red-800">Breaking</Badge>}
         {article.category && <Badge>{article.category.name}</Badge>}

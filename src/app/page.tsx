@@ -11,27 +11,21 @@ import { MARKETPLACE_CONFIG } from "@/config/marketplace";
 import { cacheWrap } from "@/lib/cache";
 import { PartnershipSection } from "@/components/partnership/partnership-cta";
 import { resolveSiteUrl } from "@/lib/site-url";
-import { pageMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/seo/site";
+import { HOME_TITLE, pageMetadata, SITE_DESCRIPTION } from "@/lib/seo/site";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
+import { serializeJsonLd } from "@/lib/seo/jsonld";
 
 // Homepage sections are DB-driven and should reflect new listings quickly.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  ...pageMetadata({ title: SITE_TAGLINE, description: SITE_DESCRIPTION, path: "/" }),
-  // The brand leads on the homepage instead of the "%s | FX Bot Hub" template.
-  title: { absolute: `${SITE_NAME} — ${SITE_TAGLINE}` },
-};
+// The <title>, description, Open Graph and structured data carry the search-engine brand ("Forex Bot Hub"); the visible page is unchanged.
+export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" });
 
-// Organization + WebSite structured data: describes only what the page shows (the brand,
-// its URL and logo). Rendered as a plain <script>, with "<" escaped so the JSON can't
-// close the tag early.
+// Organization + WebSite structured data: describes only what the site is (the brand, its alternate names, URL and logo).
+// Rendered as a plain <script>, with "<" escaped so the JSON can't close the tag early.
 function homeJsonLd() {
   const siteUrl = resolveSiteUrl().replace(/\/$/, "");
-  const data = [
-    { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: siteUrl, logo: `${siteUrl}/logo.png` },
-    { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: siteUrl, description: SITE_DESCRIPTION },
-  ];
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return serializeJsonLd([organizationJsonLd(siteUrl), websiteJsonLd(siteUrl)]);
 }
 
 async function getCategories() {

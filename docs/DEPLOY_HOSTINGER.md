@@ -249,3 +249,6 @@ Search Console needs the owner's Google account, so it's a manual step:
 
 A Domain property covers http/https and www/non-www together. Indexing requests are not a
 guarantee of indexing or ranking.
+
+The full SEO reference (sitemap and robots addresses, which pages to request first, the optional
+`GOOGLE_SITE_VERIFICATION` HTML-tag route) is in `docs/SEO.md`.

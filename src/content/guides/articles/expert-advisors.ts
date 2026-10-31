@@ -97,7 +97,7 @@ export const whatIsAnExpertAdvisor: Guide = {
   ],
   related: ["how-to-evaluate-a-forex-trading-bot", "forex-risk-management-drawdown-leverage-stop-loss", "metatrader-ea-errors-troubleshooting"],
   tutorials: ["install-ea-mt5", "install-ea-mt4", "backtest-ea-mt5"],
-  cta: { label: "Browse Expert Advisors", href: "/marketplace?type=EA", text: "Explore Expert Advisors for MT4 and MT5 — every listing shows its documentation, compatibility details and verified-purchase reviews." },
+  cta: { label: "Browse Expert Advisors", href: "/forex-trading-bots", text: "Explore Expert Advisors for MT4 and MT5 — every listing shows its documentation, compatibility details and verified-purchase reviews." },
 };
 
 export const howToEvaluateATradingBot: Guide = {
@@ -194,5 +194,5 @@ export const howToEvaluateATradingBot: Guide = {
   ],
   related: ["forex-risk-management-drawdown-leverage-stop-loss", "what-is-a-forex-expert-advisor"],
   tutorials: ["evaluate-forex-bot-before-buying", "backtest-ea-mt5", "test-forex-bot-demo-account"],
-  cta: { label: "Browse Expert Advisors", href: "/marketplace?type=EA", text: "Compare Expert Advisors on FXBotHub using their documentation, compatibility notes and verified reviews." },
+  cta: { label: "Browse Expert Advisors", href: "/forex-trading-bots", text: "Compare Expert Advisors on FXBotHub using their documentation, compatibility notes and verified reviews." },
 };

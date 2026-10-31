@@ -65,7 +65,7 @@ export const installEaMt5: Tutorial = {
   related: ["configure-ea-settings", "backtest-ea-mt5", "troubleshoot-ea-not-trading"],
   guides: ["what-is-a-forex-expert-advisor", "metatrader-ea-errors-troubleshooting"],
   next: "configure-ea-settings",
-  links: [{ label: "MT5 Expert Advisors", href: "/marketplace?platform=MT5&type=EA" }],
+  links: [{ label: "MT5 Expert Advisors", href: "/mt5-expert-advisors" }],
   riskDisclaimer: true,
 };
 
@@ -127,7 +127,7 @@ export const installEaMt4: Tutorial = {
   related: ["configure-ea-settings", "read-mt4-experts-journal-logs", "troubleshoot-ea-not-trading"],
   guides: ["what-is-a-forex-expert-advisor", "metatrader-ea-errors-troubleshooting"],
   next: "read-mt4-experts-journal-logs",
-  links: [{ label: "MT4 Expert Advisors", href: "/marketplace?platform=MT4&type=EA" }],
+  links: [{ label: "MT4 Expert Advisors", href: "/mt4-expert-advisors" }],
   riskDisclaimer: true,
 };
 
@@ -209,7 +209,7 @@ export const configureEaSettings: Tutorial = {
   related: ["test-forex-bot-demo-account", "backtest-ea-mt5", "troubleshoot-ea-not-trading"],
   guides: ["forex-risk-management-drawdown-leverage-stop-loss", "what-is-a-forex-expert-advisor"],
   next: "backtest-ea-mt5",
-  links: [{ label: "Browse Expert Advisors", href: "/marketplace?type=EA" }],
+  links: [{ label: "Browse Expert Advisors", href: "/forex-trading-bots" }],
   riskDisclaimer: true,
 };
 
@@ -279,7 +279,7 @@ export const readMt4Logs: Tutorial = {
   related: ["troubleshoot-ea-not-trading", "install-ea-mt4", "configure-ea-settings"],
   guides: ["metatrader-ea-errors-troubleshooting"],
   next: "troubleshoot-ea-not-trading",
-  links: [{ label: "MT4 Expert Advisors", href: "/marketplace?platform=MT4&type=EA" }],
+  links: [{ label: "MT4 Expert Advisors", href: "/mt4-expert-advisors" }],
   sources: [{ label: "MQL4 documentation", url: "https://docs.mql4.com/" }],
   riskDisclaimer: false,
 };
@@ -370,7 +370,7 @@ export const troubleshootEaNotTrading: Tutorial = {
   related: ["read-mt4-experts-journal-logs", "configure-ea-settings", "test-forex-bot-demo-account"],
   guides: ["metatrader-ea-errors-troubleshooting"],
   next: "test-forex-bot-demo-account",
-  links: [{ label: "Browse Expert Advisors", href: "/marketplace?type=EA" }],
+  links: [{ label: "Browse Expert Advisors", href: "/forex-trading-bots" }],
   sources: [
     { label: "WebRequest (MQL4 reference)", url: "https://docs.mql4.com/common/webrequest" },
     { label: "WebRequest (MQL5 reference)", url: "https://www.mql5.com/en/docs/network/webrequest" },

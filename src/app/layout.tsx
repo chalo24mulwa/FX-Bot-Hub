@@ -8,7 +8,7 @@ import { ImpersonationBanner } from "@/components/admin/impersonation-banner";
 import { Footer } from "@/components/layout/footer";
 import { ReferralTracker } from "@/components/partnership/referral-tracker";
 import { resolveSiteUrl } from "@/lib/site-url";
-import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/seo/site";
+import { DEFAULT_OG_IMAGE, HOME_TITLE, SEO_BRAND, SITE_DESCRIPTION, TITLE_SUFFIX } from "@/lib/seo/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,17 +27,27 @@ const siteUrl = resolveSiteUrl();
 // here, or every page without its own would claim to be the homepage.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s | ${SITE_NAME}` },
+  title: { default: HOME_TITLE, template: `%s${TITLE_SUFFIX}` },
   description: SITE_DESCRIPTION,
-  applicationName: SITE_NAME,
+  applicationName: SEO_BRAND,
   openGraph: {
     type: "website",
-    siteName: SITE_NAME,
-    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    siteName: SEO_BRAND,
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
+  // Search Console / Bing Webmaster ownership meta tags, only when configured (a Domain property verified by DNS needs neither).
+  // See docs/SEO.md.
+  ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+          ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+        },
+      }
+    : {}),
   // No site-wide `robots` here: pages are indexable by default, and an explicit
   // "index, follow" was also emitted on 404 pages next to Next's own "noindex".
 };

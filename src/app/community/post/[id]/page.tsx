@@ -1,3 +1,4 @@
+import { pageMetadata, trimDescription } from "@/lib/seo/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -32,9 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPostDetail(id, ctx.viewer);
   if (!post) return {};
   return {
-    title: `${post.title} — Community`,
-    description: toPreview(post.content, 160),
-    alternates: { canonical: `/community/post/${id}` },
+    ...pageMetadata({ title: `${post.title} — Forex Community`, description: trimDescription(toPreview(post.content, 200)), path: `/community/post/${id}`, type: "article", publishedTime: post.createdAt.toISOString() }),
     robots: post.status === "PUBLISHED" ? undefined : { index: false },
   };
 }
@@ -95,7 +94,7 @@ export default async function CommunityPostPage({ params }: Props) {
   };
 
   return (
-    <CommunityShell ctx={ctx} categories={categories} sidebar={sidebar} activeSlugs={[post.category.slug]}>
+    <CommunityShell ctx={ctx} categories={categories} sidebar={sidebar} activeSlugs={[post.category.slug]} headingAs="p">
       {post.status === "PUBLISHED" && (
         // Member text can never appear here (only counts/ids/name), and `<` is escaped regardless.
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />

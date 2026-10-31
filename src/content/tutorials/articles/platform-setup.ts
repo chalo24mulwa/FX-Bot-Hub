@@ -79,7 +79,7 @@ export const installMetatrader5: Tutorial = {
   guides: ["forex-trading-for-beginners"],
   next: "install-ea-mt5",
   links: [
-    { label: "MT5 Expert Advisors", href: "/marketplace?platform=MT5&type=EA" },
+    { label: "MT5 Expert Advisors", href: "/mt5-expert-advisors" },
     { label: "MT5 indicators", href: "/marketplace?platform=MT5&type=INDICATOR" },
   ],
   sources: [{ label: "MetaTrader 5 official download page", url: "https://www.metatrader5.com/en/download" }],
@@ -157,7 +157,7 @@ export const installMetatrader4: Tutorial = {
   guides: ["forex-trading-for-beginners"],
   next: "install-ea-mt4",
   links: [
-    { label: "MT4 Expert Advisors", href: "/marketplace?platform=MT4&type=EA" },
+    { label: "MT4 Expert Advisors", href: "/mt4-expert-advisors" },
     { label: "MT4 indicators", href: "/marketplace?platform=MT4&type=INDICATOR" },
   ],
   riskDisclaimer: false,
