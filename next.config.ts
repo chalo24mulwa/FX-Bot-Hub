@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
   // dependencies each route actually needs.
   output: "standalone",
 
+  experimental: {
+    // `next build` runs one worker per CPU core to collect page data, and the host reports 48 cores. Each worker that touches the
+    // database loads Prisma's Rust engine, which starts its own thread pool — about 47 x 48 threads on that machine. The shared
+    // plan has a per-account thread limit, and a deploy failed with "OS can't spawn worker thread: Resource temporarily unavailable"
+    // (a SIGABRT in the build worker). Six workers is plenty for this app's ~60 static pages and keeps the build far from that limit.
+    cpus: 6,
+  },
+
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
