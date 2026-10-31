@@ -56,19 +56,37 @@ export const SYNC_JOB_OPTIONS = {
 // have a reason to retry differently.
 const queueOptions = { connection: queueConnection, defaultJobOptions: SYNC_JOB_OPTIONS };
 
+// A BullMQ Queue connects to Redis the moment it is constructed. These used to be built at module load, so merely *importing* this file —
+// which every route that can send an email or schedule a reminder does, including while `next build` collects page data across dozens of
+// workers — opened Redis connections. On a host with no Redis (the Hostinger plan, where localhost:6379 even times out instead of
+// refusing) that meant thousands of failing connections during the build and a build that could stall past the host's time limit
+// (a deploy failed this way). A lazy queue is created on first use, so importing costs nothing and a running app only connects when
+// something actually enqueues a job. It behaves as the real Queue (every property and method is forwarded).
+function lazyQueue<T>(name: string): Queue<T> {
+  let queue: Queue<T> | undefined;
+  const get = () => (queue ??= new Queue<T>(name, queueOptions));
+  return new Proxy({} as Queue<T>, {
+    get(_target, property) {
+      const instance = get();
+      const value = Reflect.get(instance, property, instance);
+      return typeof value === "function" ? value.bind(instance) : value;
+    },
+  });
+}
+
 // One Queue instance per job type. Add new queues here as features need
 // background work (e.g. license-key generation, payout processing).
-export const emailQueue = new Queue<EmailJobData>("email", queueOptions);
+export const emailQueue = lazyQueue<EmailJobData>("email");
 
-export const calendarSyncQueue = new Queue<CalendarSyncJobData>("calendar-sync", queueOptions);
+export const calendarSyncQueue = lazyQueue<CalendarSyncJobData>("calendar-sync");
 
-export const newsSyncQueue = new Queue<NewsSyncJobData>("news-sync", queueOptions);
+export const newsSyncQueue = lazyQueue<NewsSyncJobData>("news-sync");
 
-export const marketDataSyncQueue = new Queue<MarketDataSyncJobData>("market-data-sync", queueOptions);
+export const marketDataSyncQueue = lazyQueue<MarketDataSyncJobData>("market-data-sync");
 
 // Delayed one-off jobs (30 minutes before a specific event a user
 // subscribed to) rather than a recurring sync — see scheduleEventReminder
 // in src/features/alerts/dispatch-service.ts.
-export const eventReminderQueue = new Queue<EventReminderJobData>("event-reminder", queueOptions);
+export const eventReminderQueue = lazyQueue<EventReminderJobData>("event-reminder");
 
-export const subscriptionRenewalQueue = new Queue<SubscriptionRenewalJobData>("subscription-renewal", queueOptions);
+export const subscriptionRenewalQueue = lazyQueue<SubscriptionRenewalJobData>("subscription-renewal");
