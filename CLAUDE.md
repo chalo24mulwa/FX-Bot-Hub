@@ -2068,8 +2068,9 @@ sequential round trips. Server-side measurements are in docs/PERFORMANCE.md; the
 - **`CACHE_MEMORY_DISABLED=true`** switches the memory tier off — `playwright.config.ts` sets it (with `DISABLE_WARMUP=true`) because specs seed the
   database directly and read it straight back; with it on, specs that create products by direct DB writes then re-query the same listing see the
   cached result (verified; not a bug). The cache itself is covered by `src/lib/cache.test.ts`.
-- **Warm-up** (`src/instrumentation.ts`, `src/lib/warmup.ts`): a `SELECT 1` every 45 s keeps the connection and the (auto-suspending) database awake, and the
-  busiest public listings are refreshed in the background just before expiry. Best-effort, `unref()`'d timers.
+- **Warm-up** (`src/instrumentation.ts`, `src/lib/warmup.ts`) is **off unless `WARMUP_ENABLED=true`**. It pings the database every 45 s and
+  re-reads the busiest listings; left on by default it kept Neon's free-tier compute awake 24/7, used up the monthly quota by late
+  November 2026 and Neon then refused every query (every page 500). Only enable it on a database plan that allows always-on compute.
 - **Fewer round trips**: `relationLoadStrategy: "join"` (needs `previewFeatures = ["relationJoins"]` in `prisma/schema.prisma`, applied by the existing
   `postinstall: prisma generate`) on the heavy signed-in/cold reads (cart, orders, licences, favourites, product page, listings); independent queries run in
   `Promise.all`; the product page hands what it already has to `checkEntitlement()` / `canReviewProduct()`; cart writes are single statements

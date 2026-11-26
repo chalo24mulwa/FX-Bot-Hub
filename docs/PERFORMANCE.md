@@ -37,7 +37,8 @@ Nothing else in the codebase refers to the region.
   Per-visitor data (favourite flag, ownership, own review, dashboards, cart) is never shared.
 * **Warm-up** (`src/instrumentation.ts`, `src/lib/warmup.ts`): every 45 s a `SELECT 1` keeps the connection and the database compute
   awake (a serverless Postgres suspends when idle; the first visitor after a quiet spell used to pay for that), and the busiest public
-  listings are re-read just before their cache entries expire. `DISABLE_WARMUP=true` turns it off.
+  listings are re-read just before their cache entries expire. **Off by default** — set `WARMUP_ENABLED=true` to use it, and only on a database plan that allows always-on compute: on Neon's free plan
+  it exhausted the monthly compute quota (Nov 2026) and the site went down until the quota reset.
 * **Fewer round trips per request**: the marketplace page runs its listing, landing and favourites queries side by side; the
   product page passes what it already knows to the entitlement and review checks; signed-in dashboard, cart, orders, licences,
   favourites and the product pages use Prisma's `relationLoadStrategy: "join"` (one SQL statement instead of one per relation —

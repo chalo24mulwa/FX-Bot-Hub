@@ -12,6 +12,10 @@ import { listPublishedBrokers } from "@/features/brokers/queries";
 //  2. the public listings that make up the busiest pages are re-read in the background just before their cache entries expire (the
 //     memory cache serves stale-while-revalidating, see src/lib/cache.ts), so a visitor is served from memory.
 // Everything here is best-effort: a failure is ignored and the normal on-demand path still works.
+//
+// OFF unless WARMUP_ENABLED=true. Keeping the database awake around the clock is exactly what a usage-billed serverless Postgres
+// counts: on Neon's free plan it used up the monthly compute allowance in under four weeks (Nov 2026), after which Neon refused
+// every query and the whole site returned 500s. Only turn it on with a database plan that bills (or allows) always-on compute.
 
 declare global {
   var __warmersStarted: boolean | undefined;
@@ -32,7 +36,7 @@ async function warmPublicReads() {
 
 export function startBackgroundWarmers() {
   if (globalThis.__warmersStarted) return;
-  if (process.env.DISABLE_WARMUP === "true") return;
+  if (process.env.WARMUP_ENABLED !== "true" || process.env.DISABLE_WARMUP === "true") return;
   globalThis.__warmersStarted = true;
 
   const tick = async () => {
