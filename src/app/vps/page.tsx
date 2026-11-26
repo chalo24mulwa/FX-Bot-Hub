@@ -117,7 +117,7 @@ export default async function VpsPage({ searchParams }: PageProps) {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Forex VPS providers listed on FXBotHub",
+            name: "Forex VPS providers listed on Nuru Markets",
             itemListElement: published.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${site}${PAGE_PATH}/${p.slug}` })),
           },
         ]
@@ -227,7 +227,7 @@ export default async function VpsPage({ searchParams }: PageProps) {
               <h2 id="providers-heading" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{PROVIDERS_HEADING}</h2>
               <p className="mt-1 text-sm text-slate-600">
                 {published.length > 0
-                  ? "In the order set by the FXBotHub team. Rankings are editorial and are not a claim that any provider is the best for everyone."
+                  ? "In the order set by the Nuru Markets team. Rankings are editorial and are not a claim that any provider is the best for everyone."
                   : "Our VPS listings are being prepared."}
               </p>
             </div>
@@ -317,7 +317,7 @@ export default async function VpsPage({ searchParams }: PageProps) {
         </section>
 
         <section aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-xl font-bold text-slate-900">Keep going on FXBotHub</h2>
+          <h2 id="related-heading" className="text-xl font-bold text-slate-900">Keep going on Nuru Markets</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {RELATED_LINKS.map((link) => (
               <li key={link.href}>

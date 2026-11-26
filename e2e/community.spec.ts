@@ -193,7 +193,7 @@ test("a moderator sees the report, can hide and restore the post, and hidden pos
   await admin.context().close();
 });
 
-test("a posting suspension blocks posting with a clear message, then a ban, without touching the FX Bot Hub account", async ({ browser }) => {
+test("a posting suspension blocks posting with a clear message, then a ban, without touching the Nuru Markets account", async ({ browser }) => {
   const admin = await adminPage(browser);
 
   await restrictMember(admin, authorEmail, "Suspend posting", "Apply restriction");

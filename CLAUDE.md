@@ -2112,6 +2112,26 @@ Search Console steps are in `docs/SEO.md`; this is the short version.
 - **Tests**: `seo.test.ts`, `marketplace-landing.test.ts`, `e2e/seo.spec.ts`. **Not done / known**: homepage JavaScript is ~700 KB because of the hero chart
   (changing it would alter the homepage); signal-provider pages are only reachable via the sitemap and signal cards; Google confirms indexing, we can't.
 
+
+## Rebrand and domain move: Nuru Markets / nurumarkets.com (see docs/DOMAIN_MIGRATION.md)
+
+The site is now **Nuru Markets**, moving from `fxbothub.com` to `nurumarkets.com`. Branding/config only — same deployment, database and URLs.
+
+- **Brand**: `SITE_NAME` = `SEO_BRAND` = "Nuru Markets" (`src/lib/seo/site.ts`); the former names ("FX Bot Hub", "Forex Bot Hub", "FXBotHub") are
+  `alternateName`s in structured data and must not appear in visible text (`e2e/seo.spec.ts`). The logo is an image
+  (`public/brand/nuru-markets-logo.png`, 900x153, transparent; the owner's original is `nuru-markets-logo-original.webp`) in the header,
+  footer and as the homepage `<h1>` (accessible name "Nuru Markets"); `public/logo.png` and the app icons are the "N" emblem cropped from it.
+  Internal identifiers were left alone on purpose: cookie names (`fxbh_ref`), the e2e accounts (`@fxbotmarket.local`), guide/tutorial slugs
+  and the `fxbothub` content-category slug (URLs), server folders (`domains/fxbothub.com`).
+- **No hard-coded site address**: everything absolute comes from `NEXT_PUBLIC_APP_URL` (via `resolveSiteUrl()`), auth from `NEXTAUTH_URL`.
+- **Host redirects** are built at build time by `hostRedirects()` (`src/lib/seo/host-redirects.ts`, pure, unit-tested; imported by
+  `next.config.ts`, so no `@/` imports there): `www.<primary>` → primary always; hosts in `LEGACY_REDIRECT_HOSTS` → same path/query on the
+  primary, **301** for pages and **308** for `/api/*` (a 301 lets clients turn POST into GET, which would break EA license calls to the old host).
+  Empty = off = rollback.
+- `admin@nurumarkets.com` joins the reserved sign-up addresses; `nurumarkets`/`nuru` are reserved Community usernames.
+- The schema has no column holding the site address (links are built from env at request time). Text that sellers/members wrote mentioning the
+  old name is left as written. An editable admin text (Partnership terms) may still say the old name if it was saved before the rebrand.
+
 ## Testing
 
 - `npm run test` (Vitest) — pure-logic unit tests only (authorization matrix,

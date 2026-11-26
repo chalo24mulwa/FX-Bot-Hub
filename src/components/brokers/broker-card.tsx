@@ -24,7 +24,7 @@ export function RankBadge({ rank, className }: { rank: number; className?: strin
         RANK_STYLES[rank - 1] ?? "bg-slate-100 text-slate-700 shadow-none ring-1 ring-slate-200",
         className,
       )}
-      title={`Ranked number ${rank} by FXBotHub`}
+      title={`Ranked number ${rank} by Nuru Markets`}
     >
       <span className="text-[9px] font-semibold uppercase tracking-wider opacity-70">No.</span>
       {rank}
@@ -80,7 +80,7 @@ export function BrokerCard({ broker, rank, detail = false, preview = false }: Br
     >
       {broker.featured && (
         <div className="flex items-center gap-1.5 bg-gradient-to-r from-amber-100 via-amber-50 to-white px-5 py-1.5 text-xs font-semibold text-amber-900">
-          <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Featured by FXBotHub
+          <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Featured by Nuru Markets
         </div>
       )}
 

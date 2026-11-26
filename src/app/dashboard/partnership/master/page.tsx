@@ -24,7 +24,7 @@ export default async function MasterPartnerPage() {
         <h1 className="text-2xl font-semibold text-slate-900">Become a Master Partner</h1>
         <p className="mt-2 text-slate-700">
           Master Partners recruit new Partners with their own recruitment link. On eligible sales made by the Partners they directly
-          recruit, they earn an additional {masterRate} — paid by FXBotHub, never taken from the recruited Partner&apos;s {partnerRate}. Their
+          recruit, they earn an additional {masterRate} — paid by Nuru Markets, never taken from the recruited Partner&apos;s {partnerRate}. Their
           own referrals earn the standard {partnerRate}.
         </p>
         <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
@@ -71,7 +71,7 @@ export default async function MasterPartnerPage() {
       )}
       {active && (
         <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <CopyLink url={`${base}/partnership/join?master=${profile.masterCode}`} label="Your recruitment link" shareText="Join the FXBotHub Partnership Programme" />
+          <CopyLink url={`${base}/partnership/join?master=${profile.masterCode}`} label="Your recruitment link" shareText="Join the Nuru Markets Partnership Programme" />
           <p className="mt-3 text-xs text-slate-500">
             This is for recruiting Partners, not for referring buyers — use your{" "}
             <Link href="/dashboard/partnership/links" className="text-violet-700 underline">

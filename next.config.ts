@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { MOVED_FROM_GUIDES } from "./src/content/tutorials/moved-guides";
+import { hostRedirects } from "./src/lib/seo/host-redirects";
 
 // Baseline security headers. CSP is intentionally not set here yet —
 // enabling it safely requires auditing every inline script/style source
@@ -30,18 +31,12 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
 
-  // One canonical host for search engines: www.fxbothub.com served the full site with a
-  // 200 (a duplicate of every page), so send it permanently to the apex domain that the
-  // sitemap and canonical tags use. Matches that exact host only — localhost, previews
-  // and the apex itself are untouched.
+  // One canonical host for search engines: www.<domain> and the old fxbothub.com domain
+  // (when LEGACY_REDIRECT_HOSTS lists it) go permanently to NEXT_PUBLIC_APP_URL's host, keeping
+  // the path and query. Built at build time from the environment — see host-redirects.ts.
   async redirects() {
     return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.fxbothub.com" }],
-        destination: "https://fxbothub.com/:path*",
-        permanent: true,
-      },
+      ...hostRedirects(),
       // The Developer Resources page moved from its "coming soon" stub to a real page.
       { source: "/resources/developers", destination: "/developer-resources", permanent: true },
       // Guides moved from its "coming soon" stub to the /guides hub.

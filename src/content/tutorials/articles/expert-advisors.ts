@@ -265,7 +265,7 @@ export const readMt4Logs: Tutorial = {
     {
       title: "Share the right lines",
       text: [
-        "When asking a developer for help, copy the lines from a few minutes before and after the problem, plus your MT4 build number (**Help → About**) and your broker. On FXBotHub, send them with **Contact seller** on the product page.",
+        "When asking a developer for help, copy the lines from a few minutes before and after the problem, plus your MT4 build number (**Help → About**) and your broker. On Nuru Markets, send them with **Contact seller** on the product page.",
       ],
       note: { tone: "info", text: "Log lines can include your account number. Remove anything you don't want to share before sending them." },
     },

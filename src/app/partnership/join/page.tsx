@@ -13,8 +13,8 @@ export const dynamic = "force-dynamic";
 // Recruitment links carry a code, so this view is never indexed; the
 // programme itself is described at /partnership.
 export const metadata: Metadata = {
-  title: "Join the FXBotHub Partnership Programme",
-  description: "You've been invited to join the FXBotHub Partnership Programme.",
+  title: "Join the Nuru Markets Partnership Programme",
+  description: "You've been invited to join the Nuru Markets Partnership Programme.",
   alternates: { canonical: "/partnership" },
   robots: { index: false, follow: true },
 };
@@ -41,10 +41,10 @@ export default async function PartnershipJoinPage({ searchParams }: JoinPageProp
       <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-600 text-white">
         <Network className="h-6 w-6" aria-hidden="true" />
       </span>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-900">Join the FXBotHub Partnership Programme</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight text-slate-900">Join the Nuru Markets Partnership Programme</h1>
       {valid ? (
         <p className="mt-4 text-lg text-slate-700">
-          <strong>{referredMemberLabel(master.user.profile?.displayName, master.userId)}</strong>, an FXBotHub Master Partner, invited you to
+          <strong>{referredMemberLabel(master.user.profile?.displayName, master.userId)}</strong>, a Nuru Markets Master Partner, invited you to
           become a Partner. Approved Partners earn {formatRate(settings.partnerRateBps)} of eligible purchases made through their
           referral links.
         </p>

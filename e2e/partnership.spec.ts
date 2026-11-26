@@ -75,7 +75,7 @@ test("a member applies and an admin approves them as a Partner", async ({ browse
   await expect(partnerPage.getByRole("heading", { name: "Partnership Programme" })).toBeVisible();
   const apply = partnerPage.getByRole("button", { name: "Become a Partner" });
   await expect(apply).toBeDisabled(); // terms must be accepted first
-  await partnerPage.getByLabel(/How will you share FXBotHub/).fill("E2E test channel");
+  await partnerPage.getByLabel(/How will you share Nuru Markets/).fill("E2E test channel");
   await partnerPage.getByRole("checkbox").check();
   await apply.click();
   // The page refreshes into the "pending review" state.
@@ -210,7 +210,7 @@ test("access rules: members can't reach admin pages or Partner tabs they don't h
   await anon.goto("/dashboard/partnership");
   await expect(anon).toHaveURL(/\/auth\/sign-in/);
   await anon.goto("/partnership");
-  await expect(anon.getByRole("heading", { name: "FXBotHub Partnership Programme" })).toBeVisible();
+  await expect(anon.getByRole("heading", { name: "Nuru Markets Partnership Programme" })).toBeVisible();
   await anon.goto("/partnership/terms");
   await expect(anon.getByRole("heading", { name: "Master Partners" })).toBeVisible();
   await expect(anon.getByText("{{")).toHaveCount(0);

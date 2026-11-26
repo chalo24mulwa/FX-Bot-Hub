@@ -158,7 +158,7 @@ export async function restrictMember(actor: Actor, raw: unknown) {
     actorId: actor.id,
     type: "COMMUNITY_MODERATION",
     title: `${what}${endsAt ? ` until ${endsAt.toISOString().slice(0, 10)}` : ""}`,
-    body: `${reason}. Your FX Bot Hub account, purchases and downloads are not affected.`,
+    body: `${reason}. Your Nuru Markets account, purchases and downloads are not affected.`,
     link: "/community",
   });
   return row;

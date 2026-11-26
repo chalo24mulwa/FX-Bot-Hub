@@ -30,7 +30,7 @@ export default async function PartnershipOverviewPage() {
           </div>
         ) : (
           <p className="mt-2 text-slate-600">
-            Refer traders to FXBotHub and earn {rate} of eligible, verified purchases they make. Every application is reviewed by our team.{" "}
+            Refer traders to Nuru Markets and earn {rate} of eligible, verified purchases they make. Every application is reviewed by our team.{" "}
             <Link href="/partnership" className="font-medium text-violet-700 underline">
               How it works
             </Link>
@@ -104,7 +104,7 @@ export default async function PartnershipOverviewPage() {
           <CopyLink url={`${base}/?ref=${profile.referralCode}`} label="Your referral link" />
           <p className="mt-3 text-xs text-slate-500">
             Your code: <span className="font-mono font-medium text-slate-700">{profile.referralCode}</span> · Add{" "}
-            <span className="font-mono">?ref={profile.referralCode}</span> to any FXBotHub page, or{" "}
+            <span className="font-mono">?ref={profile.referralCode}</span> to any Nuru Markets page, or{" "}
             <Link href="/dashboard/partnership/links" className="text-violet-700 underline">
               create product links
             </Link>

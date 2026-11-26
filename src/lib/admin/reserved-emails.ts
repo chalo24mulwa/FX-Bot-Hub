@@ -1,13 +1,13 @@
 /**
  * Addresses that public sign-up (email or Google) may never create. The first
  * administrator is provisioned out-of-band (scripts/provision-admin.ts), so an
- * ordinary visitor registering `admin@fxbothub.com` first would squat the
+ * ordinary visitor registering `admin@nurumarkets.com` (or the former `admin@fxbothub.com`) first would squat the
  * address and lock the real owner out of their own account.
  *
  * Add more with the optional `RESERVED_EMAILS` environment variable
  * (comma-separated); it only ever adds to this list.
  */
-export const DEFAULT_RESERVED_EMAILS = ["admin@fxbothub.com"] as const;
+export const DEFAULT_RESERVED_EMAILS = ["admin@fxbothub.com", "admin@nurumarkets.com"] as const;
 
 export function reservedEmails(extra: string | undefined = process.env.RESERVED_EMAILS): string[] {
   const added = (extra ?? "")

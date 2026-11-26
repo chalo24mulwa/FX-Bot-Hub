@@ -197,7 +197,7 @@ export function RestrictionForm({ userId, displayName }: { userId: string; displ
       className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4"
     >
       <h3 className="text-sm font-semibold text-slate-900">Restrict {displayName} in the Community</h3>
-      <p className="text-xs text-slate-500">Only affects the Community. Their FX Bot Hub account, purchases and downloads keep working.</p>
+      <p className="text-xs text-slate-500">Only affects the Community. Their Nuru Markets account, purchases and downloads keep working.</p>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="text-xs font-medium text-slate-600">
           Restriction

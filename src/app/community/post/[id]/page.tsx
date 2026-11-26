@@ -179,7 +179,7 @@ export default async function CommunityPostPage({ params }: Props) {
           )}
 
           {(post.type === "TRADING_IDEA" || post.type === "SIGNAL" || post.type === "CHART") && (
-            <p className="text-xs text-slate-400">User-generated content — not an official FX Bot Hub recommendation.</p>
+            <p className="text-xs text-slate-400">User-generated content — not an official Nuru Markets recommendation.</p>
           )}
         </div>
 

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category?.isActive) return {};
   return pageMetadata({
     title: `${category.name} — Forex Trading Community`,
-    description: trimDescription(`${category.description ?? `Discussions about ${category.name}.`} Join the ${category.name} forum on Forex Bot Hub: forex trading ideas, questions and discussion from traders.`),
+    description: trimDescription(`${category.description ?? `Discussions about ${category.name}.`} Join the ${category.name} forum on Nuru Markets: forex trading ideas, questions and discussion from traders.`),
     path: `/community/c/${slug}`,
   });
 }

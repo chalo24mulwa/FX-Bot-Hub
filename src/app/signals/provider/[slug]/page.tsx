@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: ProviderPageProps): Promise<M
   if (!provider) return {};
   return pageMetadata({
     title: `${provider.displayName} — Forex Signal Provider`,
-    description: trimDescription(provider.bio ?? `${provider.displayName} publishes forex trading signals on Forex Bot Hub, with entry, stop-loss and take-profit levels and a self-reported track record.`),
+    description: trimDescription(provider.bio ?? `${provider.displayName} publishes forex trading signals on Nuru Markets, with entry, stop-loss and take-profit levels and a self-reported track record.`),
     path: `/signals/provider/${provider.slug}`,
   });
 }

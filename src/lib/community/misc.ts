@@ -42,7 +42,7 @@ export function isCommunityKey(userId: string, storageKey: string): boolean {
 
 const USERNAME = /^[A-Za-z0-9_]{3,24}$/;
 const RESERVED = new Set([
-  "admin", "administrator", "moderator", "mod", "support", "staff", "system", "fxbothub", "fxbot", "official",
+  "admin", "administrator", "moderator", "mod", "support", "staff", "system", "fxbothub", "fxbot", "nurumarkets", "nuru", "official",
   "root", "null", "undefined", "everyone", "here", "api", "community", "settings", "new", "search",
 ]);
 

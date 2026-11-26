@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return pageMetadata({
     title: `${product.name} — ${kind}`,
     // The seller's own summary first, then the facts a results page can use: what it is, who made it, the price.
-    description: trimDescription(`${summary}. ${kind} by ${product.seller.name ?? "an independent developer"} on Forex Bot Hub — ${priceText}.`),
+    description: trimDescription(`${summary}. ${kind} by ${product.seller.name ?? "an independent developer"} on Nuru Markets — ${priceText}.`),
     path: `/marketplace/${product.slug}`,
     image: cover ? { url: getPublicUrl(cover.storageKey), alt: cover.altText ?? product.name } : undefined,
   });
@@ -454,7 +454,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <PartnershipInlineLink
         placement="product"
         lead="Recommend trading tools to other traders?"
-        label="Learn about the FXBotHub Partner Programme"
+        label="Learn about the Nuru Markets Partner Programme"
         className="mt-10 border-t border-slate-200 pt-6"
       />
     </main>

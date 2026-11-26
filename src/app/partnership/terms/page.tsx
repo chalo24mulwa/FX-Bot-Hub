@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Partnership Programme Terms",
-  description: "The rules of the FXBotHub Partnership Programme: eligibility, commission, referral tracking, holding periods, refunds, payouts and Master Partners.",
+  description: "The rules of the Nuru Markets Partnership Programme: eligibility, commission, referral tracking, holding periods, refunds, payouts and Master Partners.",
   path: "/partnership/terms",
 });
 

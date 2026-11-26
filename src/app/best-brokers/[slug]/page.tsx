@@ -68,7 +68,7 @@ export default async function BrokerProfilePage({ params }: PageProps) {
             </ol>
           </nav>
           <h1 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{broker.name}</h1>
-          <p className="mt-2 max-w-2xl text-slate-300">{broker.tagline ?? "Broker profile, as entered and checked by the FXBotHub team."}</p>
+          <p className="mt-2 max-w-2xl text-slate-300">{broker.tagline ?? "Broker profile, as entered and checked by the Nuru Markets team."}</p>
         </div>
       </section>
 
@@ -84,7 +84,7 @@ export default async function BrokerProfilePage({ params }: PageProps) {
 
         {others.length > 0 && (
           <section aria-labelledby="others-heading">
-            <h2 id="others-heading" className="text-lg font-bold text-slate-900">Other brokers on FXBotHub</h2>
+            <h2 id="others-heading" className="text-lg font-bold text-slate-900">Other brokers on Nuru Markets</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {others.map((b) => (
                 <li key={b.id}>

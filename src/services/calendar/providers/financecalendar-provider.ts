@@ -28,7 +28,7 @@ import {
 const REQUEST_TIMEOUT_MS = 15_000;
 const MAX_ATTEMPTS = 3;
 const RETRY_BASE_DELAY_MS = 500;
-const USER_AGENT = "fxbothub-calendar-sync/1.0 (+https://fxbothub.com)";
+const USER_AGENT = "nurumarkets-calendar-sync/1.0 (+https://nurumarkets.com)";
 
 async function fetchJsonWithRetry(url: string): Promise<unknown> {
   let lastError: unknown;

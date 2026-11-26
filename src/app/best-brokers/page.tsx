@@ -102,7 +102,7 @@ export default async function BestBrokersPage({ searchParams }: PageProps) {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "Forex brokers listed on FXBotHub",
+            name: "Forex brokers listed on Nuru Markets",
             itemListElement: published.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, url: `${site}${PAGE_PATH}/${b.slug}` })),
           },
         ]
@@ -169,7 +169,7 @@ export default async function BestBrokersPage({ searchParams }: PageProps) {
               <h2 id="rankings-heading" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Top-ranked brokers</h2>
               <p className="mt-1 text-sm text-slate-600">
                 {published.length > 0
-                  ? "In the order set by the FXBotHub team. Rankings are editorial and are not a claim that any broker is the best for everyone."
+                  ? "In the order set by the Nuru Markets team. Rankings are editorial and are not a claim that any broker is the best for everyone."
                   : "Our broker listings are being prepared."}
               </p>
             </div>
@@ -286,7 +286,7 @@ export default async function BestBrokersPage({ searchParams }: PageProps) {
 
         {/* Related + risk */}
         <section aria-labelledby="related-heading">
-          <h2 id="related-heading" className="text-xl font-bold text-slate-900">Keep researching on FXBotHub</h2>
+          <h2 id="related-heading" className="text-xl font-bold text-slate-900">Keep researching on Nuru Markets</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {RELATED_LINKS.map((link) => (
               <li key={link.href}>

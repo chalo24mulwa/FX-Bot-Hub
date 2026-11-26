@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: `${PAGE_PATH}/${provider.slug}`,
   });
   // A provider's own SEO title is used as written (not suffixed twice).
-  return provider.seoTitle ? { ...meta, title: { absolute: `${provider.seoTitle} | FXBotHub` } } : meta;
+  return provider.seoTitle ? { ...meta, title: { absolute: `${provider.seoTitle} | Nuru Markets` } } : meta;
 }
 
 export default async function VpsProfilePage({ params }: PageProps) {
@@ -70,7 +70,7 @@ export default async function VpsProfilePage({ params }: PageProps) {
             </ol>
           </nav>
           <h1 className="mt-6 text-3xl font-bold tracking-tight text-white sm:text-4xl">{provider.name}</h1>
-          <p className="mt-2 max-w-2xl text-slate-300">{provider.headline ?? "VPS provider profile, as entered and checked by the FXBotHub team."}</p>
+          <p className="mt-2 max-w-2xl text-slate-300">{provider.headline ?? "VPS provider profile, as entered and checked by the Nuru Markets team."}</p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@ export default async function VpsProfilePage({ params }: PageProps) {
 
         {others.length > 0 && (
           <section aria-labelledby="others-heading">
-            <h2 id="others-heading" className="text-lg font-bold text-slate-900">Other VPS providers on FXBotHub</h2>
+            <h2 id="others-heading" className="text-lg font-bold text-slate-900">Other VPS providers on Nuru Markets</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
               {others.map((p) => (
                 <li key={p.id}>

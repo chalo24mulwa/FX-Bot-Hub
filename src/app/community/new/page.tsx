@@ -28,7 +28,7 @@ export default async function NewPostPage({ searchParams }: { searchParams: Prom
           {/* The shell already shows the restriction notice above the page; only fall back when there is none. */}
           {!ctx.restrictionNotice && <RestrictionBanner message="You can't post in the Community right now." />}
           <p className="font-medium text-white">New posts aren&apos;t available on your account right now.</p>
-          <p className="mt-1 text-slate-400">You can keep reading, and the rest of your FX Bot Hub account works as usual.</p>
+          <p className="mt-1 text-slate-400">You can keep reading, and the rest of your Nuru Markets account works as usual.</p>
           <Link href="/community" className="mt-4 inline-block font-medium text-amber-400 hover:underline">
             Back to the Community feed
           </Link>

@@ -50,7 +50,7 @@ export function PartnerApplyForm({ reapply = false }: { reapply?: boolean }) {
       }}
     >
       <label className="flex flex-col gap-1.5 text-sm font-medium text-slate-800" htmlFor="partner-note">
-        How will you share FXBotHub? <span className="font-normal text-slate-500">(optional — e.g. your website, channel or community)</span>
+        How will you share Nuru Markets? <span className="font-normal text-slate-500">(optional — e.g. your website, channel or community)</span>
         <textarea
           id="partner-note"
           value={note}
@@ -129,7 +129,7 @@ export function MasterApplyForm() {
 
 export function CopyLink({ url, label, shareText }: { url: string; label: string; shareText?: string }) {
   const [copied, setCopied] = useState(false);
-  const text = shareText ?? "Trading tools for MT4 and MT5 on FXBotHub";
+  const text = shareText ?? "Trading tools for MT4 and MT5 on Nuru Markets";
   const enc = encodeURIComponent;
   const shares = [
     { name: "WhatsApp", href: `https://wa.me/?text=${enc(`${text} ${url}`)}` },

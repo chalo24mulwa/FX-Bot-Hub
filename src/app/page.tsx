@@ -18,7 +18,7 @@ import { serializeJsonLd } from "@/lib/seo/jsonld";
 // Homepage sections are DB-driven and should reflect new listings quickly.
 export const dynamic = "force-dynamic";
 
-// The <title>, description, Open Graph and structured data carry the search-engine brand ("Forex Bot Hub"); the visible page is unchanged.
+// The <title>, description, Open Graph and structured data carry the brand ("Nuru Markets"), with the former name as an alternate.
 export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: SITE_DESCRIPTION, path: "/" });
 
 // Organization + WebSite structured data: describes only what the site is (the brand, its alternate names, URL and logo).
@@ -54,19 +54,16 @@ export default async function HomePage() {
           <HeroChart defaultSymbol="EUR/USD" />
         </div>
         <div className="mx-auto max-w-6xl px-6 py-12 text-center sm:py-16">
-          <h1 className="inline-flex items-center justify-center gap-3 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="flex justify-center">
             <Image
-              src="/logo.png"
-              alt="FX"
-              width={56}
-              height={56}
-              className="h-12 w-12 sm:h-14 sm:w-14"
+              src="/brand/nuru-markets-logo.png"
+              alt="Nuru Markets"
+              width={900}
+              height={153}
+              sizes="(min-width: 640px) 520px, 90vw"
+              className="h-auto w-full max-w-[22rem] sm:max-w-[32rem]"
               priority
             />
-            <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-500 bg-clip-text italic text-transparent">
-              Bot
-            </span>
-            <span className="text-amber-600">Hub</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
             Forex trading tools and market insights: Expert Advisors, indicators, and trading

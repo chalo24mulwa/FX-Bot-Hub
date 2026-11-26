@@ -12,7 +12,7 @@ export const evaluateBotBeforeBuying: Tutorial = {
   published: "2026-10-14",
   updated: "2026-10-14",
   intro:
-    "Go through an Expert Advisor's listing on FXBotHub section by section, write down what it tells you — and what it doesn't — and decide whether it's worth testing.",
+    "Go through an Expert Advisor's listing on Nuru Markets section by section, write down what it tells you — and what it doesn't — and decide whether it's worth testing.",
   requirements: [
     "An Expert Advisor listing you're considering on the [marketplace](/forex-trading-bots).",
     "Your platform (MT4 or MT5), broker and planned account size.",
@@ -59,7 +59,7 @@ export const evaluateBotBeforeBuying: Tutorial = {
     {
       title: "Read the Reviews",
       text: [
-        "Only buyers who own a product can review it on FXBotHub. Read the low ratings as well as the high ones, and note how the seller responds.",
+        "Only buyers who own a product can review it on Nuru Markets. Read the low ratings as well as the high ones, and note how the seller responds.",
       ],
     },
     {
@@ -93,18 +93,18 @@ export const evaluateBotBeforeBuying: Tutorial = {
 
 export const findTradingToolsOnFxBotHub: Tutorial = {
   slug: "find-trading-tools-fxbothub",
-  title: "How to Find and Access Trading Tools on FXBotHub",
-  seoTitle: "How to Find, Get and Download Trading Tools on FXBotHub",
+  title: "How to Find and Access Trading Tools on Nuru Markets",
+  seoTitle: "How to Find, Get and Download Trading Tools on Nuru Markets",
   description:
-    "Find Expert Advisors and indicators on FXBotHub, check out (free or paid), download your files and find your license keys, orders and subscriptions.",
+    "Find Expert Advisors and indicators on Nuru Markets, check out (free or paid), download your files and find your license keys, orders and subscriptions.",
   category: "fxbothub",
   difficulty: "beginner",
   estimatedMinutes: 10,
   published: "2026-10-13",
   updated: "2026-10-14",
   intro:
-    "Search and filter the FXBotHub marketplace, get a product through checkout, then download its files and find your license key, orders and subscriptions.",
-  requirements: ["A free FXBotHub account — [sign up](/auth/sign-up) with your email if you don't have one.", "Your platform: MT4 or MT5."],
+    "Search and filter the Nuru Markets marketplace, get a product through checkout, then download its files and find your license key, orders and subscriptions.",
+  requirements: ["A free Nuru Markets account — [sign up](/auth/sign-up) with your email if you don't have one.", "Your platform: MT4 or MT5."],
   outcomes: [
     "Narrow the marketplace down to tools for your platform.",
     "Get a free or paid product through checkout.",

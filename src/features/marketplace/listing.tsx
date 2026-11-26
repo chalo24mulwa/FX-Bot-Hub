@@ -127,8 +127,8 @@ export async function MarketplaceListing({ searchParams, preset }: { searchParam
       )}
       <PartnershipInlineLink
         placement="marketplace"
-        lead="Know traders who'd use tools like these? Share FXBotHub and earn commission on eligible referred sales —"
-        label="become an FXBotHub Partner"
+        lead="Know traders who'd use tools like these? Share Nuru Markets and earn commission on eligible referred sales —"
+        label="become a Nuru Markets Partner"
         className="mt-10 border-t border-slate-200 pt-6 text-center"
       />
     </main>

@@ -137,6 +137,6 @@ export const forexTradingForBeginners: Guide = {
   cta: {
     label: "Browse forex indicators",
     href: "/forex-indicators",
-    text: "Ready to add tools to your charts? Explore indicators for MT4 and MT5 on the FXBotHub marketplace.",
+    text: "Ready to add tools to your charts? Explore indicators for MT4 and MT5 on the Nuru Markets marketplace.",
   },
 };

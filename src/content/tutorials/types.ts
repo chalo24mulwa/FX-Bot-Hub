@@ -19,7 +19,7 @@ export const TUTORIAL_CATEGORIES = [
   { slug: "expert-advisors", name: "Forex Bots & EAs", description: "Configuring Expert Advisors and fixing an EA that won't trade." },
   { slug: "indicators", name: "Indicators", description: "Installing custom indicators in MT4 and MT5 and adjusting their settings." },
   { slug: "testing-risk", name: "Testing & Risk", description: "Backtesting in the Strategy Tester and demo-testing a bot before real money." },
-  { slug: "fxbothub", name: "FXBotHub Marketplace", description: "Evaluating listings and getting your files and license keys on FXBotHub." },
+  { slug: "fxbothub", name: "Nuru Markets Marketplace", description: "Evaluating listings and getting your files and license keys on Nuru Markets." },
 ] as const;
 
 export type TutorialCategorySlug = (typeof TUTORIAL_CATEGORIES)[number]["slug"];
@@ -46,7 +46,7 @@ export interface Tutorial {
   /** Permanent URL slug: /tutorials/<slug>. Never change it once published. */
   slug: string;
   title: string;
-  /** Meta title (the " | FX Bot Hub" suffix is added by the layout template). */
+  /** Meta title (the " | Nuru Markets" suffix is added by the layout template). */
   seoTitle: string;
   /** Meta description and card summary — unique, at most 160 characters. */
   description: string;

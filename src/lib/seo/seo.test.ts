@@ -11,14 +11,14 @@ import {
   websiteJsonLd,
 } from "./jsonld";
 
-const ORIGIN = "https://fxbothub.com";
+const ORIGIN = "https://nurumarkets.com";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Json = Record<string, any>;
 
 describe("titles", () => {
   it("adds the search-engine brand to short titles", () => {
     expect(fitTitle("Marketplace")).toBe("Marketplace");
-    expect(titleText("Marketplace")).toBe("Marketplace | Forex Bot Hub");
+    expect(titleText("Marketplace")).toBe("Marketplace | Nuru Markets");
   });
 
   it("drops the brand when it would push a title past what a results page shows", () => {
@@ -54,7 +54,7 @@ describe("pageMetadata", () => {
     const m = pageMetadata({ title: "Best Forex Brokers", description: "Compare brokers.", path: "/best-brokers" });
     expect(m.alternates?.canonical).toBe("/best-brokers");
     expect((m.openGraph as { siteName: string }).siteName).toBe(SEO_BRAND);
-    expect((m.openGraph as { title: string }).title).toBe("Best Forex Brokers | Forex Bot Hub");
+    expect((m.openGraph as { title: string }).title).toBe("Best Forex Brokers | Nuru Markets");
     expect((m.twitter as { card: string }).card).toBe("summary_large_image");
     expect(m.robots).toBeUndefined();
   });
@@ -73,8 +73,8 @@ describe("structured data", () => {
     const org = organizationJsonLd(ORIGIN);
     const site = websiteJsonLd(ORIGIN);
     expect(org["@type"]).toBe("Organization");
-    expect(org.name).toBe("Forex Bot Hub");
-    expect(org.alternateName).toEqual(["FX Bot Hub", "FXBotHub"]);
+    expect(org.name).toBe("Nuru Markets");
+    expect(org.alternateName).toEqual(["NuruMarkets", "FX Bot Hub", "Forex Bot Hub", "FXBotHub"]);
     expect(site["@type"]).toBe("WebSite");
     expect(site.url).toBe(ORIGIN);
     expect(site.publisher).toEqual({ "@id": `${ORIGIN}/#organization` });
@@ -119,7 +119,7 @@ describe("structured data", () => {
     expect(a.datePublished).toBe("2026-05-01T10:00:00.000Z");
     expect(a.dateModified).toBe("2026-05-01T10:00:00.000Z");
     expect(a.author).toEqual({ "@type": "Organization", name: "Reuters" });
-    expect(a.publisher.name).toBe("Forex Bot Hub");
+    expect(a.publisher.name).toBe("Nuru Markets");
   });
 
   it("escapes < so seller or member text can never close the script tag", () => {

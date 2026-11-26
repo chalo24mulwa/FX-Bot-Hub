@@ -87,7 +87,7 @@ export const eaTroubleshooting: Guide = {
       type: "callout",
       tone: "info",
       title: "Still stuck?",
-      text: "Send the product's developer the exact messages from the Experts and Journal tabs, your platform (MT4/MT5) and build number, and your broker. On FXBotHub, use **Contact seller** on the product page.",
+      text: "Send the product's developer the exact messages from the Experts and Journal tabs, your platform (MT4/MT5) and build number, and your broker. On Nuru Markets, use **Contact seller** on the product page.",
     },
   ],
   related: ["what-is-a-forex-expert-advisor"],
@@ -96,15 +96,15 @@ export const eaTroubleshooting: Guide = {
 
 export const sellersGuide: Guide = {
   slug: "selling-trading-tools-on-fxbothub",
-  title: "A Seller's Guide to Publishing Trading Tools on FXBotHub",
-  seoTitle: "How to Sell Forex Trading Tools and EAs on FXBotHub",
+  title: "A Seller's Guide to Publishing Trading Tools on Nuru Markets",
+  seoTitle: "How to Sell Forex Trading Tools and EAs on Nuru Markets",
   description:
-    "How to publish an EA, indicator or trading tool on FXBotHub: becoming a seller, the product wizard, files, review, updates and getting paid.",
+    "How to publish an EA, indicator or trading tool on Nuru Markets: becoming a seller, the product wizard, files, review, updates and getting paid.",
   category: "fxbothub",
   published: "2026-10-13",
   updated: "2026-10-14",
   intro:
-    "Learn how to go from an account to a published listing on FXBotHub: becoming a seller, building a listing in the product wizard, passing review, and keeping your product up to date.",
+    "Learn how to go from an account to a published listing on Nuru Markets: becoming a seller, building a listing in the product wizard, passing review, and keeping your product up to date.",
   riskDisclaimer: false,
   blocks: [
     { type: "h2", text: "Become a seller" },
@@ -176,5 +176,5 @@ export const sellersGuide: Guide = {
   ],
   related: ["how-to-evaluate-a-forex-trading-bot", "what-is-a-forex-expert-advisor"],
   tutorials: ["find-trading-tools-fxbothub", "backtest-ea-mt5"],
-  cta: { label: "Become a seller", href: "/dashboard/become-seller", text: "List your Expert Advisors and indicators on FXBotHub — setup takes minutes." },
+  cta: { label: "Become a seller", href: "/dashboard/become-seller", text: "List your Expert Advisors and indicators on Nuru Markets — setup takes minutes." },
 };

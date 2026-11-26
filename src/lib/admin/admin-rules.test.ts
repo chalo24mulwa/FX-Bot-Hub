@@ -159,7 +159,8 @@ describe("reserved emails", () => {
     expect(isReservedEmail("someone@fxbothub.com")).toBe(false);
   });
   it("adds environment-configured addresses without dropping the default", () => {
-    expect(reservedEmails("billing@fxbothub.com, Support@fxbothub.com")).toEqual(["admin@fxbothub.com", "billing@fxbothub.com", "support@fxbothub.com"]);
+    expect(reservedEmails("billing@fxbothub.com, Support@fxbothub.com")).toEqual(["admin@fxbothub.com", "admin@nurumarkets.com", "billing@fxbothub.com", "support@fxbothub.com"]);
+    expect(isReservedEmail("Admin@NuruMarkets.com")).toBe(true);
     expect(isReservedEmail("billing@fxbothub.com", "billing@fxbothub.com")).toBe(true);
   });
 });

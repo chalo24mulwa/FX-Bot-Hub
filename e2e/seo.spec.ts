@@ -126,19 +126,20 @@ test("every key page has its own title and description, written for search, and 
   expect(byPath("/signals")).toMatch(/Trading Signals/);
   expect(byPath("/best-brokers")).toMatch(/Brokers/);
   expect(byPath("/vps")).toMatch(/VPS/);
-  expect(byPath("/")).toMatch(/Forex Bot Hub/);
+  expect(byPath("/")).toMatch(/Nuru Markets/);
 
-  // The brand is for search engines: the homepage's metadata and structured data name it; its visible text does not.
+  // The visible page carries the new brand (as the logo's text alternative) and none of the old names.
   await page.goto("/");
   const h = await head(page);
-  expect(h.ogSite).toBe("Forex Bot Hub");
-  expect(h.description).toContain("Forex Bot Hub");
+  expect(h.ogSite).toBe("Nuru Markets");
+  expect(h.description).toContain("Nuru Markets");
   const org = h.jsonld.find((n) => n["@type"] === "Organization");
   const site = h.jsonld.find((n) => n["@type"] === "WebSite");
-  expect(org?.name).toBe("Forex Bot Hub");
-  expect(org?.alternateName).toEqual(expect.arrayContaining(["FX Bot Hub", "FXBotHub"]));
-  expect(site?.name).toBe("Forex Bot Hub");
-  expect(await page.locator("body").innerText()).not.toMatch(/Forex Bot Hub/i);
+  expect(org?.name).toBe("Nuru Markets");
+  expect(org?.alternateName).toEqual(expect.arrayContaining(["NuruMarkets", "FX Bot Hub"]));
+  expect(site?.name).toBe("Nuru Markets");
+  await expect(page.getByRole("heading", { level: 1, name: "Nuru Markets" })).toBeVisible();
+  expect(await page.locator("body").innerText()).not.toMatch(/fx ?bot ?hub|forex bot hub/i);
 });
 
 test("structured data is valid JSON and describes only what is on the page", async ({ page }) => {
@@ -152,7 +153,7 @@ test("structured data is valid JSON and describes only what is on the page", asy
   expect(Number(product.offers.price)).toBeGreaterThanOrEqual(0);
   expect(h.jsonld.some((n) => n["@type"] === "BreadcrumbList")).toBe(true);
   expect(h.title).toMatch(/Expert Advisor/);
-  expect(h.description).toMatch(/on Forex Bot Hub/);
+  expect(h.description).toMatch(/on Nuru Markets/);
 
   await page.goto("/marketplace");
   h = await head(page);
@@ -176,7 +177,7 @@ test("a news article has NewsArticle data with its dates and source", async ({ p
   const ld = h.jsonld.find((n) => n["@type"] === "NewsArticle");
   expect(ld.headline).toBeTruthy();
   expect(ld.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-  expect(ld.publisher.name).toBe("Forex Bot Hub");
+  expect(ld.publisher.name).toBe("Nuru Markets");
   expect(h.canonicals).toEqual([article]);
 });
 

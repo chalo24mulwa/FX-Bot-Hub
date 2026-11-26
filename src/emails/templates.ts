@@ -8,13 +8,13 @@ const wrap = (title: string, bodyHtml: string) => `
   <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
     <h2>${title}</h2>
     ${bodyHtml}
-    <p style="color:#64748b;font-size:12px;margin-top:32px;">fx Bot Hub</p>
+    <p style="color:#64748b;font-size:12px;margin-top:32px;">Nuru Markets</p>
   </div>
 `;
 
 export function buildPasswordResetEmail(resetUrl: string): EmailTemplate {
   return {
-    subject: "Reset your fx Bot Hub password",
+    subject: "Reset your Nuru Markets password",
     html: wrap(
       "Reset your password",
       `<p>We received a request to reset your password. This link expires in 1 hour and can only be used once.</p><p><a href="${resetUrl}">Reset your password</a></p><p>If you didn't request this, you can safely ignore this email — your password won't change.</p>`
@@ -25,9 +25,9 @@ export function buildPasswordResetEmail(resetUrl: string): EmailTemplate {
 
 export function buildWelcomeEmail(name: string): EmailTemplate {
   return {
-    subject: "Welcome to fx Bot Hub",
-    html: wrap("Welcome to fx Bot Hub", `<p>Hi ${name}, your account is ready. Browse the marketplace to find your first EA or indicator.</p>`),
-    text: `Hi ${name}, welcome to fx Bot Hub. Your account is ready.`,
+    subject: "Welcome to Nuru Markets",
+    html: wrap("Welcome to Nuru Markets", `<p>Hi ${name}, your account is ready. Browse the marketplace to find your first EA or indicator.</p>`),
+    text: `Hi ${name}, welcome to Nuru Markets. Your account is ready.`,
   };
 }
 
@@ -49,7 +49,7 @@ export function buildProductRejectedEmail(productName: string, reason: string | 
 
 export function buildOrderPaidEmail(orderId: string, ordersUrl: string): EmailTemplate {
   return {
-    subject: "Your fx Bot Hub order is confirmed",
+    subject: "Your Nuru Markets order is confirmed",
     html: wrap(
       "Order confirmed",
       `<p>Order #${orderId.slice(0, 8)} is paid. Your purchases are ready to download.</p><p><a href="${ordersUrl}">View your orders</a></p>`
@@ -93,7 +93,7 @@ export function buildDownloadAvailableEmail(productName: string, downloadUrl: st
 
 export function buildPaymentFailedEmail(orderId: string, retryUrl: string): EmailTemplate {
   return {
-    subject: "Your fx Bot Hub payment did not go through",
+    subject: "Your Nuru Markets payment did not go through",
     html: wrap(
       "Payment failed",
       `<p>We couldn't process payment for order #${orderId.slice(0, 8)}. No charge was made.</p><p><a href="${retryUrl}">Try again</a></p>`
@@ -161,7 +161,7 @@ const escapeHtml = (s: string) =>
 /** Partnership programme status changes (application decisions, payouts). Text is escaped — reasons are admin-written. */
 export function buildPartnershipUpdateEmail(title: string, message: string, url: string): EmailTemplate {
   return {
-    subject: `FXBotHub Partnership: ${title}`,
+    subject: `Nuru Markets Partnership: ${title}`,
     html: wrap(escapeHtml(title), `<p>${escapeHtml(message)}</p><p><a href="${escapeHtml(url)}">Open your Partnership dashboard</a></p>`),
     text: `${title}\n\n${message}\n\n${url}`,
   };

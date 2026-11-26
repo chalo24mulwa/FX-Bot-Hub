@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo/site";
 // indexed as a thin page. Remove `noindex` when the section launches.
 export const metadata: Metadata = pageMetadata({
   title: "Market Analysis",
-  description: "Market Analysis from FX Bot Hub — coming soon.",
+  description: "Market Analysis from Nuru Markets — coming soon.",
   path: "/analysis",
   noindex: true,
 });

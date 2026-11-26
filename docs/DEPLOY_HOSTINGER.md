@@ -1,4 +1,7 @@
-# Deploying to Hostinger (shared hosting) — fxbothub.com
+# Deploying to Hostinger (shared hosting) — nurumarkets.com
+
+> The site moved from fxbothub.com to nurumarkets.com (Nuru Markets) in November 2026 — see
+> [DOMAIN_MIGRATION.md](DOMAIN_MIGRATION.md). The server folders still carry the old name (`domains/fxbothub.com/…`).
 
 This is a second, concrete deployment path alongside the generic
 Docker/VPS process in `docs/DEPLOYMENT.md` — for a **Hostinger shared
@@ -38,7 +41,7 @@ Shared hosting can't run this app's full stack directly:
      `next.config.ts`'s `output: "standalone"` produces — `npm run build`
      now also copies `public/`/`.next/static/` into it automatically,
      see step 4)
-   - Application URL: `fxbothub.com`
+   - Application URL: `nurumarkets.com`
 4. **hPanel → the domain → Git**: connect
    `https://github.com/chalo24mulwa/FX-Bot-Hub` on branch `main`.
    **Confirmed by inspecting an actual deploy** (not speculation): there
@@ -62,7 +65,7 @@ Shared hosting can't run this app's full stack directly:
    **Do not wrap values in quotes** — Hostinger's env loader (backed by
    `~/domains/<domain>/hbuilds/config/.env`, at least via SSH) does not
    strip surrounding `'` or `"` characters the way a typical dotenv
-   parser does; a value entered as `"https://fxbothub.com"` is read back
+   parser does; a value entered as `"https://nurumarkets.com"` is read back
    literally including the quote marks, which silently breaks anything
    that parses it strictly (`new URL(...)` in `src/app/layout.tsx` threw
    `ERR_INVALID_URL` on exactly this — a real deploy failure this
@@ -77,10 +80,10 @@ Shared hosting can't run this app's full stack directly:
    | `DATABASE_URL` | your Neon (or other) connection string |
    | `REDIS_URL` | your Upstash (or other) `rediss://` connection string |
    | `AUTH_SECRET` | generate with `npx auth secret` |
-   | `NEXTAUTH_URL` | `https://fxbothub.com` |
-   | `NEXT_PUBLIC_APP_URL` | `https://fxbothub.com` |
+   | `NEXTAUTH_URL` | `https://nurumarkets.com` |
+   | `NEXT_PUBLIC_APP_URL` | `https://nurumarkets.com` |
    | `NEXT_PUBLIC_STORAGE_PUBLIC_BASE_URL` | your object storage's public base URL (S3/R2/MinIO — required for product images to render) |
-   | `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY`, `STORAGE_FORCE_PATH_STYLE` | an S3-compatible bucket (R2/S3/…) — **optional**: with none set, sellers' cover photos, screenshots and product files are stored in the database (`stored_objects`, 50 MB per file; counts against your database quota). Set these to move *new* uploads to a bucket (existing database-stored files are not migrated). With a bucket: uploads go browser → bucket via presigned URLs (uploads go browser → bucket via presigned URLs). The bucket also needs a CORS rule allowing `PUT`/`GET` from `https://fxbothub.com`, and public read on `products/*/image/*` (covers) **and `community/*`** (Community chart screenshots) so they can display. Community image uploads are switched off automatically until these are set |
+   | `STORAGE_ENDPOINT`, `STORAGE_REGION`, `STORAGE_BUCKET`, `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY`, `STORAGE_FORCE_PATH_STYLE` | an S3-compatible bucket (R2/S3/…) — **optional**: with none set, sellers' cover photos, screenshots and product files are stored in the database (`stored_objects`, 50 MB per file; counts against your database quota). Set these to move *new* uploads to a bucket (existing database-stored files are not migrated). With a bucket: uploads go browser → bucket via presigned URLs (uploads go browser → bucket via presigned URLs). The bucket also needs a CORS rule allowing `PUT`/`GET` from `https://nurumarkets.com`, and public read on `products/*/image/*` (covers) **and `community/*`** (Community chart screenshots) so they can display. Community image uploads are switched off automatically until these are set |
    | `PAYMENT_PROVIDER` | **not** `manual` once accepting real payments — see `docs/ENVIRONMENT.md` |
    | `EMAIL_PROVIDER` | **not** `console` — set `resend` + `RESEND_API_KEY` for real delivery |
    | `RATE_LIMIT_DISABLED` | leave unset |
@@ -92,7 +95,7 @@ Shared hosting can't run this app's full stack directly:
    npx prisma migrate deploy
    ```
 
-## Status for fxbothub.com specifically
+## Status for the production site specifically
 
 - ✅ `DATABASE_URL` — Neon project `red-moon-78624956`, `production`
   branch. Schema fully migrated (`npx prisma migrate deploy`, all 15
@@ -123,7 +126,7 @@ Saving variables in hPanel once wrote two of them onto **one line** of `hbuilds/
 `new URL(...)` in `src/app/layout.tsx` — the deploy log (`hbuilds/logs/<id>/*_deploy.log`) shows
 `ERR_INVALID_URL` with the bad value as `input`. The live site keeps serving the previous build when
 a deploy fails, so nothing goes down. To fix: correct that line (each variable on its own line, the
-URL exactly `https://fxbothub.com`), **and** check the same value in hPanel's own Environment
+URL exactly `https://nurumarkets.com`), **and** check the same value in hPanel's own Environment
 Variables panel so the next save doesn't rewrite it. `resolveSiteUrl()` (`src/lib/site-url.ts`) now
 ignores a malformed `NEXT_PUBLIC_APP_URL` for the metadata base (falling back to `NEXTAUTH_URL`) and
 logs the variable **name** only — the rejected value can contain secrets — so this exact mistake no
@@ -150,10 +153,10 @@ on them.
 
 1. Google Cloud Console → *APIs & Services → Credentials → Create credentials →
    OAuth client ID → Web application*.
-2. **Authorized redirect URI**: `https://fxbothub.com/api/auth/callback/google`
+2. **Authorized redirect URI**: `https://nurumarkets.com/api/auth/callback/google`
    (exactly — scheme, host and path; add `http://localhost:3000/api/auth/callback/google`
    as a second entry if you also want to test locally).
-3. Configure the OAuth consent screen (app name, support email, `fxbothub.com`).
+3. Configure the OAuth consent screen (app name, support email, `nurumarkets.com`).
 4. Add to hPanel's environment variables (no quotes) and redeploy:
    `AUTH_GOOGLE_ID` = the client ID, `AUTH_GOOGLE_SECRET` = the client secret.
    The secret is read on the server only; it never reaches the browser.
@@ -162,10 +165,10 @@ on them.
 provider — no Redis or worker needed):
 
 1. Create a [Resend](https://resend.com) account, add and **verify the sending
-   domain** `fxbothub.com` (the DNS records Resend shows you), then create an API key.
+   domain** `nurumarkets.com` (the DNS records Resend shows you), then create an API key.
 2. Add to hPanel's environment variables and redeploy:
    `EMAIL_PROVIDER=resend`, `RESEND_API_KEY=<key>`, and
-   `EMAIL_FROM=fx Bot Hub <no-reply@fxbothub.com>` (the domain must be the verified one).
+   `EMAIL_FROM=Nuru Markets <no-reply@nurumarkets.com>` (the domain must be the verified one).
 3. Verify: request a reset for a real account at `/auth/forgot-password`. If nothing
    arrives, check the server log for `email.send_failed` (Resend rejected it — usually an
    unverified domain or wrong key) or `[email:console] NOT SENT` (provider still `console`).
@@ -190,7 +193,7 @@ redeploy, then add an hPanel **Cron Job** (web UI) running every hour or
 more often (it only syncs if a sync is actually due):
 
 ```bash
-curl -fsS -H "Authorization: Bearer YOUR_CRON_SECRET" https://fxbothub.com/api/cron/calendar-sync
+curl -fsS -H "Authorization: Bearer YOUR_CRON_SECRET" https://nurumarkets.com/api/cron/calendar-sync
 ```
 
 To check it manually: the same URL with `?force=1` runs a sync now and
@@ -226,7 +229,7 @@ commission.
 ## Verifying a deploy
 
 ```bash
-curl -I https://fxbothub.com/api/health
+curl -I https://nurumarkets.com/api/health
 ```
 
 then sign in, browse the marketplace, and check the homepage hero chart
@@ -238,12 +241,12 @@ that's expected, not a bug).
 
 Search Console needs the owner's Google account, so it's a manual step:
 
-1. Open https://search.google.com/search-console, **Add property** → **Domain** → `fxbothub.com`.
+1. Open https://search.google.com/search-console, **Add property** → **Domain** → `nurumarkets.com`.
 2. Google shows a `google-site-verification=…` **TXT** record. In hPanel → **Domains** →
-   `fxbothub.com` → **DNS / Nameservers** → **DNS records**, add a **TXT** record with name `@`
+   `nurumarkets.com` → **DNS / Nameservers** → **DNS records**, add a **TXT** record with name `@`
    and that value. Click **Verify** in Search Console (DNS can take minutes to hours).
-3. **Sitemaps** → submit `sitemap.xml` (full URL `https://fxbothub.com/sitemap.xml`).
-4. **URL inspection** → `https://fxbothub.com/` → **Request indexing**; repeat for
+3. **Sitemaps** → submit `sitemap.xml` (full URL `https://nurumarkets.com/sitemap.xml`).
+4. **URL inspection** → `https://nurumarkets.com/` → **Request indexing**; repeat for
    `/marketplace`, `/calendar`, `/news`, `/community`.
 5. Check **Pages** (indexing) after a few days for "Excluded" reasons.
 

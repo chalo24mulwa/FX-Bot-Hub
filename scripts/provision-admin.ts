@@ -26,7 +26,7 @@ const flag = (name: string) => process.argv.includes(`--${name}`);
 
 async function main() {
   const email = (arg("email") ?? process.env.ADMIN_EMAIL ?? "admin@fxbothub.com").trim().toLowerCase();
-  const name = arg("name") ?? "FXBotHub Administrator";
+  const name = arg("name") ?? "Nuru Markets Administrator";
   const databaseUrl = process.env.DATABASE_URL;
 
   console.log(`Database: ${describeDatabase(databaseUrl)}`);

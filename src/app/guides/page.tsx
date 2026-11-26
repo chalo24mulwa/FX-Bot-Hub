@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const PATH = "/guides";
 const DESCRIPTION =
-  "Learn forex trading basics, MT4 and MT5 tutorials, Expert Advisor installation, forex indicators, backtesting, risk management and how to use FXBotHub.";
+  "Learn forex trading basics, MT4 and MT5 tutorials, Expert Advisor installation, forex indicators, backtesting, risk management and how to use Nuru Markets.";
 
 interface GuidesPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: GuidesPageProps): Promi
   return {
     // Filtered and paged views canonicalise to the hub itself; search results are noindex.
     ...pageMetadata({ title: "Forex Trading Guides & MT4/MT5 Tutorials", description: DESCRIPTION, path: PATH, noindex: Boolean(q) }),
-    title: { absolute: "Forex Trading Guides & MT4/MT5 Tutorials | Forex Bot Hub" },
+    title: { absolute: "Forex Trading Guides & MT4/MT5 Tutorials | Nuru Markets" },
   };
 }
 
@@ -295,7 +295,7 @@ export default async function GuidesPage({ searchParams }: GuidesPageProps) {
           <PartnershipInlineLink
             placement="guides"
             lead="Have an audience of traders?"
-            label="Join the FXBotHub Partner Programme"
+            label="Join the Nuru Markets Partner Programme"
             className="mt-3 text-base"
           />
         </section>

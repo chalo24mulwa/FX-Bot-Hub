@@ -90,5 +90,5 @@ export const riskManagement: Guide = {
   ],
   related: ["how-to-evaluate-a-forex-trading-bot", "forex-trading-for-beginners"],
   tutorials: ["backtest-ea-mt5", "test-forex-bot-demo-account", "configure-ea-settings"],
-  cta: { label: "Browse trading tools", href: "/marketplace", text: "Look for tools that document their risk settings clearly on the FXBotHub marketplace." },
+  cta: { label: "Browse trading tools", href: "/marketplace", text: "Look for tools that document their risk settings clearly on the Nuru Markets marketplace." },
 };

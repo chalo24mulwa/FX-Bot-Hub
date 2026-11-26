@@ -21,7 +21,7 @@ test("visitors see the invitation in the header, homepage, footer and content pa
   const page = await freshPage(browser);
   await page.goto("/");
   await expect(page.locator("header").getByRole("link", { name: "Be Our Partner" })).toHaveAttribute("href", "/partnership");
-  const section = page.getByRole("region", { name: "Earn with FXBotHub" });
+  const section = page.getByRole("region", { name: "Earn with Nuru Markets" });
   await expect(section).toContainText("20%");
   await expect(section).toContainText("No guaranteed earnings");
   await expect(page.locator("footer").getByRole("link", { name: "Become a Partner" })).toHaveAttribute("href", "/partnership");
@@ -31,14 +31,14 @@ test("visitors see the invitation in the header, homepage, footer and content pa
   await section.getByRole("link", { name: "Be Our Partner" }).click();
   await counted;
   await expect(page).toHaveURL(/\/partnership$/);
-  await expect(page.getByRole("heading", { name: "FXBotHub Partnership Programme" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nuru Markets Partnership Programme" })).toBeVisible();
 
   for (const [path, name] of [
-    ["/marketplace", "become an FXBotHub Partner"],
-    ["/marketplace/e2e-free-product", "Learn about the FXBotHub Partner Programme"],
-    ["/guides", "Join the FXBotHub Partner Programme"],
-    ["/tutorials", "Earn with the FXBotHub Partner Programme"],
-    ["/developer-resources", "Become an FXBotHub Partner"],
+    ["/marketplace", "become a Nuru Markets Partner"],
+    ["/marketplace/e2e-free-product", "Learn about the Nuru Markets Partner Programme"],
+    ["/guides", "Join the Nuru Markets Partner Programme"],
+    ["/tutorials", "Earn with the Nuru Markets Partner Programme"],
+    ["/developer-resources", "Become a Nuru Markets Partner"],
   ] as const) {
     await page.goto(path);
     await expect(page.getByRole("link", { name, exact: true }), path).toHaveAttribute("href", "/partnership");
@@ -83,7 +83,7 @@ test("an external callbackUrl is ignored (no open redirect)", async ({ browser }
 });
 
 test("placements follow the member's real status: not joined → pending → approved → suspended", async ({ browser }) => {
-  const dashboardCard = () => member.getByRole("complementary", { name: "FXBotHub Partnership" });
+  const dashboardCard = () => member.getByRole("complementary", { name: "Nuru Markets Partnership" });
 
   await member.goto("/dashboard");
   await expect(dashboardCard().getByRole("link", { name: "Be Our Partner" })).toHaveAttribute("href", "/dashboard/partnership");

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { resolveSiteUrl } from "@/lib/site-url";
 
 // Same defensive base URL as the root layout's metadataBase, so robots.txt, the sitemap
-// and every page's canonical always agree on one host (https://fxbothub.com).
+// and every page's canonical always agree on one host (NEXT_PUBLIC_APP_URL).
 const siteUrl = resolveSiteUrl().replace(/\/$/, "");
 
 export default function robots(): MetadataRoute.Robots {

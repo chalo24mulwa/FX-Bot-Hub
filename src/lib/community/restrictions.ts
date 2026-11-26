@@ -3,7 +3,7 @@ import type { CommunityRestrictionState } from "@prisma/client";
 // A member's Community standing, derived from CommunityRestriction rows.
 // "ACTIVE" is simply the absence of an active restriction. This is entirely
 // separate from User.bannedAt (the site-wide ban): a restricted member keeps
-// their FX Bot Hub account, marketplace access and downloads. Pure module.
+// their Nuru Markets account, marketplace access and downloads. Pure module.
 
 export interface RestrictionRow {
   state: CommunityRestrictionState;
@@ -70,11 +70,11 @@ export function restrictionMessage(standing: CommunityStanding): string | null {
   const until = r.endsAt ? ` until ${dateFormat.format(r.endsAt)} (UTC)` : "";
   switch (standing.state) {
     case "POSTING_SUSPENDED":
-      return `Your posting privileges in the Community are suspended${until}.${reason} You can still read, like and save posts, and your FX Bot Hub account is unaffected.`;
+      return `Your posting privileges in the Community are suspended${until}.${reason} You can still read, like and save posts, and your Nuru Markets account is unaffected.`;
     case "COMMUNITY_SUSPENDED":
-      return `Your Community access is suspended${until}.${reason} You can still read the Community, and your FX Bot Hub account is unaffected.`;
+      return `Your Community access is suspended${until}.${reason} You can still read the Community, and your Nuru Markets account is unaffected.`;
     case "BANNED":
-      return `You have been permanently banned from posting in the Community.${reason} You can still read the Community, and your FX Bot Hub account, purchases and downloads are unaffected.`;
+      return `You have been permanently banned from posting in the Community.${reason} You can still read the Community, and your Nuru Markets account, purchases and downloads are unaffected.`;
     default:
       return null;
   }

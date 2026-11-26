@@ -24,7 +24,7 @@ async function copy() {
   return {
     partnerRate: formatRate(s.partnerRateBps),
     masterRate: formatRate(s.masterRateBps),
-    supporting: `Share FXBotHub with your audience and earn ${formatRate(s.partnerRateBps)} commission on eligible referred sales. Eligible Partners can apply to become Master Partners and earn additional commission from directly recruited Partners.`,
+    supporting: `Share Nuru Markets with your audience and earn ${formatRate(s.partnerRateBps)} commission on eligible referred sales. Eligible Partners can apply to become Master Partners and earn additional commission from directly recruited Partners.`,
   };
 }
 
@@ -45,10 +45,10 @@ export async function PartnershipSection({ placement }: { placement: CtaPlacemen
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-300">
-              <Handshake className="h-4 w-4" aria-hidden="true" /> FXBotHub Partnership Programme
+              <Handshake className="h-4 w-4" aria-hidden="true" /> Nuru Markets Partnership Programme
             </p>
             <h2 id="partner-cta-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              {inviting ? "Earn with FXBotHub" : cta.kind === "partner" || cta.kind === "master" ? "Your Partnership" : "Partnership"}
+              {inviting ? "Earn with Nuru Markets" : cta.kind === "partner" || cta.kind === "master" ? "Your Partnership" : "Partnership"}
             </h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-slate-300">{inviting ? c.supporting : MEMBER_COPY[cta.kind] ?? c.supporting}</p>
             {inviting && (
@@ -83,17 +83,17 @@ export async function PartnershipSection({ placement }: { placement: CtaPlacemen
   );
 }
 
-/** Compact card for dashboards and sidebars ("Earn with FXBotHub" for non-members, quick links for members). */
+/** Compact card for dashboards and sidebars ("Earn with Nuru Markets" for non-members, quick links for members). */
 export async function PartnershipCard({ placement, className }: { placement: CtaPlacement; className?: string }) {
   const [state, c] = await Promise.all([getViewerPartnerState(), copy()]);
   const cta = ctaFor(state);
   const inviting = isInvitation(cta);
   const member = cta.kind === "partner" || cta.kind === "master";
   return (
-    <aside aria-label="FXBotHub Partnership" className={cn("rounded-xl border border-violet-200 bg-gradient-to-br from-white to-violet-50 p-5", className)}>
+    <aside aria-label="Nuru Markets Partnership" className={cn("rounded-xl border border-violet-200 bg-gradient-to-br from-white to-violet-50 p-5", className)}>
       <p className="flex items-center gap-2 font-semibold text-slate-900">
         <Handshake className="h-5 w-5 text-violet-600" aria-hidden="true" />
-        {inviting ? "Earn with FXBotHub" : member ? (cta.kind === "master" ? "Master Partner" : "Your Partnership") : "Partnership"}
+        {inviting ? "Earn with Nuru Markets" : member ? (cta.kind === "master" ? "Master Partner" : "Your Partnership") : "Partnership"}
       </p>
       <p className="mt-2 text-sm leading-6 text-slate-600">
         {inviting
@@ -129,7 +129,7 @@ export async function PartnershipCard({ placement, className }: { placement: Cta
 }
 
 /** One quiet sentence with a descriptive link — for content pages. Session-free (safe on static pages). */
-export function PartnershipInlineLink({ placement, lead, label = "Learn about the FXBotHub Partner Programme", className }: { placement: CtaPlacement; lead?: string; label?: string; className?: string }) {
+export function PartnershipInlineLink({ placement, lead, label = "Learn about the Nuru Markets Partner Programme", className }: { placement: CtaPlacement; lead?: string; label?: string; className?: string }) {
   return (
     <p className={cn("text-sm text-slate-600", className)}>
       {lead ? `${lead} ` : ""}

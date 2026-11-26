@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("home page links to the marketplace", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "fx Bot Hub" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Nuru Markets" })).toBeVisible();
   await page.getByRole("link", { name: "Browse the marketplace" }).click();
   await expect(page).toHaveURL(/\/marketplace$/);
 });
@@ -44,7 +44,7 @@ test("the Insights page keeps its original /intelligence address and shows the n
   await bar.getByRole("link", { name: "Dashboard", exact: true }).click();
   await expect(page).toHaveURL(/\/intelligence$/);
   await expect(page.getByRole("heading", { name: "Insights", level: 1 })).toBeVisible();
-  await expect(page).toHaveTitle("Insights Dashboard | Forex Bot Hub");
+  await expect(page).toHaveTitle("Insights Dashboard | Nuru Markets");
   await expect(page.getByText("Market Intelligence", { exact: false }).first()).toHaveCount(0);
   // The footer column carries the new name too.
   await expect(page.locator("footer").getByText("Insights", { exact: true })).toBeVisible();
@@ -52,7 +52,7 @@ test("the Insights page keeps its original /intelligence address and shows the n
 
 test("the homepage title names the search brand; the visible intro keeps the Insights wording", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Forex Bot Hub — Forex Trading Bots, MT5 & MT4 Expert Advisors");
+  await expect(page).toHaveTitle("Nuru Markets — Forex Trading Bots, MT5 & MT4 Expert Advisors");
   await expect(page.getByText("Forex trading tools and market insights:", { exact: false })).toBeVisible();
-  expect(await page.locator('meta[property="og:title"]').first().getAttribute("content")).toBe("Forex Bot Hub — Forex Trading Bots, MT5 & MT4 Expert Advisors");
+  expect(await page.locator('meta[property="og:title"]').first().getAttribute("content")).toBe("Nuru Markets — Forex Trading Bots, MT5 & MT4 Expert Advisors");
 });

@@ -200,7 +200,7 @@ test("publishing puts it on the public page with its ranking, images, specs, off
   await expect(page.getByRole("heading", { name: "Limitations to consider" })).toBeVisible();
   await expect(page.getByText("Fewer server locations than larger hosts")).toBeVisible();
   // The provider's own SEO title and description are used for its profile.
-  await expect(page).toHaveTitle("Alpha VPS for MT5 EAs | FXBotHub");
+  await expect(page).toHaveTitle("Alpha VPS for MT5 EAs | Nuru Markets");
   expect(await page.locator('meta[name="description"]').getAttribute("content")).toBe("Alpha VPS plans for running MetaTrader Expert Advisors, with specs and pricing.");
   expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(new RegExp(`/vps/${A_SLUG}$`));
   await visitor.close();
@@ -210,7 +210,7 @@ test("the page has the right SEO, education content, anchors and internal links"
   const context = await browser.newContext({ baseURL: "http://localhost:3000" });
   const page = await context.newPage();
   await page.goto("/vps");
-  await expect(page).toHaveTitle("Best Forex VPS Hosting for MT4 & MT5 | FXBotHub");
+  await expect(page).toHaveTitle("Best Forex VPS Hosting for MT4 & MT5 | Nuru Markets");
   const meta = (selector: string) => page.locator(selector).first().getAttribute("content");
   expect(await meta('meta[name="description"]')).toMatch(/^Compare VPS hosting for forex trading, MT4 and MT5 Expert Advisors\./);
   expect(await meta('meta[property="og:title"]')).toContain("Best Forex VPS Hosting");
@@ -246,7 +246,7 @@ test("the page has the right SEO, education content, anchors and internal links"
   // Server-rendered provider content and FAQ (not behind client JS).
   const html = await (await page.request.get("/vps")).text();
   expect(html).toContain(A_NAME);
-  expect(html).toContain("Does FXBotHub receive commissions from VPS links?");
+  expect(html).toContain("Does Nuru Markets receive commissions from VPS links?");
 
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.map((t) => JSON.parse(t)["@type"])).toEqual(expect.arrayContaining(["BreadcrumbList", "FAQPage", "ItemList"]));

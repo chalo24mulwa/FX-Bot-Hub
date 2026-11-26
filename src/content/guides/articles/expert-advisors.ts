@@ -136,7 +136,7 @@ export const howToEvaluateATradingBot: Guide = {
     },
     {
       type: "p",
-      text: "On FXBotHub, every listing shows a quality checklist — documentation, screenshots, compatibility details, recent updates, verified-seller status and verified-purchase reviews. It measures how complete a listing is, not how profitable a product will be.",
+      text: "On Nuru Markets, every listing shows a quality checklist — documentation, screenshots, compatibility details, recent updates, verified-seller status and verified-purchase reviews. It measures how complete a listing is, not how profitable a product will be.",
     },
 
     { type: "h2", text: "2. Check compatibility" },
@@ -180,19 +180,19 @@ export const howToEvaluateATradingBot: Guide = {
     {
       type: "ul",
       items: [
-        "Read reviews from verified buyers rather than unattributed testimonials. On FXBotHub only buyers who purchased a product can review it.",
+        "Read reviews from verified buyers rather than unattributed testimonials. On Nuru Markets only buyers who purchased a product can review it.",
         "Check the version history and changelog: is the product maintained?",
-        "Ask the seller a question before buying — on FXBotHub, use **Contact seller** on the product page — and note how clearly they answer.",
+        "Ask the seller a question before buying — on Nuru Markets, use **Contact seller** on the product page — and note how clearly they answer.",
       ],
     },
 
     { type: "h2", text: "6. Understand licensing" },
     {
       type: "p",
-      text: "Many paid EAs check a license key and limit how many terminals they can be activated on. Check how many activations you get and how to move a license to a new computer. See [How to Find and Access Trading Tools on FXBotHub](/tutorials/find-trading-tools-fxbothub).",
+      text: "Many paid EAs check a license key and limit how many terminals they can be activated on. Check how many activations you get and how to move a license to a new computer. See [How to Find and Access Trading Tools on Nuru Markets](/tutorials/find-trading-tools-fxbothub).",
     },
   ],
   related: ["forex-risk-management-drawdown-leverage-stop-loss", "what-is-a-forex-expert-advisor"],
   tutorials: ["evaluate-forex-bot-before-buying", "backtest-ea-mt5", "test-forex-bot-demo-account"],
-  cta: { label: "Browse Expert Advisors", href: "/forex-trading-bots", text: "Compare Expert Advisors on FXBotHub using their documentation, compatibility notes and verified reviews." },
+  cta: { label: "Browse Expert Advisors", href: "/forex-trading-bots", text: "Compare Expert Advisors on Nuru Markets using their documentation, compatibility notes and verified reviews." },
 };

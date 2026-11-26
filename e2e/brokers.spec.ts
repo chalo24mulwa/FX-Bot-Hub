@@ -151,9 +151,9 @@ test("the public page has the right SEO: title, description, canonical, social t
   const context = await browser.newContext({ baseURL: "http://localhost:3000" });
   const page = await context.newPage();
   await page.goto("/best-brokers");
-  await expect(page).toHaveTitle("Best Forex Brokers 2026 | Compare Trading Platforms | FXBotHub");
+  await expect(page).toHaveTitle("Best Forex Brokers 2026 | Compare Trading Platforms | Nuru Markets");
   const meta = (selector: string) => page.locator(selector).first().getAttribute("content");
-  expect(await meta('meta[name="description"]')).toMatch(/^Compare forex brokers on FXBotHub\./);
+  expect(await meta('meta[name="description"]')).toMatch(/^Compare forex brokers on Nuru Markets\./);
   expect(await meta('meta[property="og:title"]')).toContain("Best Forex Brokers 2026");
   expect(await meta('meta[property="og:description"]')).toContain("Compare forex brokers");
   expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/\/best-brokers$/);
@@ -165,7 +165,7 @@ test("the public page has the right SEO: title, description, canonical, social t
   }
   // FAQ answers and disclosure are in the server-rendered HTML (not behind client JS).
   const html = await (await page.request.get("/best-brokers")).text();
-  expect(html).toContain("Does FXBotHub receive commissions from broker links?");
+  expect(html).toContain("Does Nuru Markets receive commissions from broker links?");
   expect(html).toContain(A_NAME);
 
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();

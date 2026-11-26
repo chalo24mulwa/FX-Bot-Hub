@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata({
   title: "Forex Affiliate Program — Partnership Programme",
   description:
-    "Join the Forex Bot Hub partnership programme: share referral links to MT4 and MT5 trading tools and earn commission on eligible, verified purchases.",
+    "Join the Nuru Markets partnership programme: share referral links to MT4 and MT5 trading tools and earn commission on eligible, verified purchases.",
   path: "/partnership",
 });
 
@@ -61,9 +61,9 @@ export default async function PartnershipLandingPage() {
             </ol>
           </nav>
           <div className="mt-10 max-w-3xl">
-            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">FXBotHub Partnership Programme</h1>
+            <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">Nuru Markets Partnership Programme</h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-300">
-              Share FXBotHub with traders you know. When someone you refer buys an eligible product, you earn {partnerRate} of what
+              Share Nuru Markets with traders you know. When someone you refer buys an eligible product, you earn {partnerRate} of what
               they paid — tracked automatically, shown transparently in your dashboard.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -102,7 +102,7 @@ export default async function PartnershipLandingPage() {
           </h2>
           <ol className="mt-6 grid gap-4 md:grid-cols-3">
             {[
-              { icon: BadgeCheck, title: "Apply", text: "Apply from your FXBotHub account. Our team reviews every application." },
+              { icon: BadgeCheck, title: "Apply", text: "Apply from your Nuru Markets account. Our team reviews every application." },
               { icon: Link2, title: "Share your links", text: "Once approved you get a personal referral link, plus links to any product in the marketplace." },
               { icon: Wallet, title: "Earn on verified sales", text: `Earn ${partnerRate} of eligible purchases. After a ${settings.holdDays}-day holding period it becomes available for payout.` },
             ].map((s, i) => (
@@ -142,7 +142,7 @@ export default async function PartnershipLandingPage() {
               <li>{partnerRate} of the price paid for each eligible product. Free products don&apos;t earn commission.</li>
               <li>New commission is pending for {settings.holdDays} days, then approved.</li>
               <li>Request a payout once your approved balance reaches {formatMoney(settings.minPayoutCents, currency)}.</li>
-              <li>Payouts are reviewed and sent by the FXBotHub team; every one is recorded with a transfer reference.</li>
+              <li>Payouts are reviewed and sent by the Nuru Markets team; every one is recorded with a transfer reference.</li>
             </ul>
           </div>
         </section>
@@ -159,7 +159,7 @@ export default async function PartnershipLandingPage() {
               <p className="mt-2 max-w-3xl text-slate-700">
                 Approved Partners can apply to become a Master Partner. Master Partners get a recruitment link: Partners who join the
                 programme through it become their recruited Partners. On eligible sales those Partners make, the Master Partner earns an
-                additional {masterRate} — paid by FXBotHub, never taken from the recruited Partner&apos;s {partnerRate}.
+                additional {masterRate} — paid by Nuru Markets, never taken from the recruited Partner&apos;s {partnerRate}.
               </p>
               <div className="mt-6 overflow-x-auto">
                 <table className="w-full min-w-[480px] text-left text-sm">

@@ -24,7 +24,7 @@ export function hasTradeSetup(t: TradeSetupData): boolean {
 
 // The "EUR/USD — BUY" card. Every field is optional; only what the member
 // supplied is shown. Always labelled as user-generated, never as a
-// recommendation from FX Bot Hub.
+// recommendation from Nuru Markets.
 export function TradeSetup({ trade, compact = false }: { trade: TradeSetupData; compact?: boolean }) {
   if (!hasTradeSetup(trade) && !trade.instrument) return null;
   const dir = trade.direction ? DIRECTION[trade.direction] : null;

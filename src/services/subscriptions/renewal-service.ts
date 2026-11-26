@@ -78,7 +78,7 @@ export async function runSubscriptionRenewals(): Promise<RenewalResult> {
         orderId: order.id,
         amountCents: sub.product.priceCents,
         currency: sub.product.currency,
-        description: `fx Bot Hub subscription renewal — ${sub.product.name}`,
+        description: `Nuru Markets subscription renewal — ${sub.product.name}`,
         customerEmail: sub.user.email,
       });
 

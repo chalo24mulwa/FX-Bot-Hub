@@ -4,7 +4,7 @@
 
 export const PAGE_PATH = "/vps";
 
-export const SEO_TITLE = "Best Forex VPS Hosting for MT4 & MT5 | FXBotHub";
+export const SEO_TITLE = "Best Forex VPS Hosting for MT4 & MT5 | Nuru Markets";
 export const SEO_DESCRIPTION =
   "Compare VPS hosting for forex trading, MT4 and MT5 Expert Advisors. Explore server locations, hosting specifications, pricing, and providers for running automated trading platforms.";
 
@@ -57,12 +57,12 @@ export const REALITY_NOTE =
 export const PROVIDERS_HEADING = "Best VPS Providers for Forex Trading";
 
 export const AFFILIATE_DISCLOSURE =
-  "Advertising disclosure: some links on this page are affiliate or referral links. If you sign up through one, FXBotHub may earn a commission, at no extra cost to you where the provider's terms say so. Those links are labelled. A commission arrangement does not by itself decide a provider's position in the ranking.";
+  "Advertising disclosure: some links on this page are affiliate or referral links. If you sign up through one, Nuru Markets may earn a commission, at no extra cost to you where the provider's terms say so. Those links are labelled. A commission arrangement does not by itself decide a provider's position in the ranking.";
 
 export const RATING_METHODOLOGY = {
   title: "How ratings work",
   body: [
-    "A rating is an editorial score from 0.0 to 5.0 entered by the FXBotHub team for providers we have chosen to rate, based on the information shown on that provider's listing (specifications, server locations, pricing, trial terms and platform support).",
+    "A rating is an editorial score from 0.0 to 5.0 entered by the Nuru Markets team for providers we have chosen to rate, based on the information shown on that provider's listing (specifications, server locations, pricing, trial terms and platform support).",
     "It is an opinion on how well a provider fits those criteria, not a measurement of speed, uptime or trading results. Providers without a rating are marked “Not rated”. The date next to a provider's facts is when we last checked them — confirm plans, prices and server locations on the provider's own site before you buy.",
   ],
 };
@@ -97,9 +97,9 @@ export const FAQ: FaqItem[] = [
       "It depends on how many platforms and EAs you run. Each MetaTrader terminal uses memory and CPU, so more terminals and heavier strategies need more of both. Check the provider's own guidance and start with what you need, since you can usually change plans later.",
   },
   {
-    question: "Does FXBotHub receive commissions from VPS links?",
+    question: "Does Nuru Markets receive commissions from VPS links?",
     answer:
-      "Some providers on this page have affiliate or referral links, and FXBotHub may earn a commission if you sign up through one — at no extra cost to you where the provider's terms say so. Those links are labelled. A commission arrangement does not by itself decide a provider's position in the ranking.",
+      "Some providers on this page have affiliate or referral links, and Nuru Markets may earn a commission if you sign up through one — at no extra cost to you where the provider's terms say so. Those links are labelled. A commission arrangement does not by itself decide a provider's position in the ranking.",
   },
   {
     question: "Are the rankings financial advice?",

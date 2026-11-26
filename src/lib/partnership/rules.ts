@@ -192,7 +192,7 @@ export interface PlannedCommission {
  * - The credited Partner earns `partnerRateBps` of each eligible item.
  * - If that Partner was recruited by a Master Partner who is still active,
  *   the Master Partner additionally earns `masterRateBps` of the same basis —
- *   a separate entry paid by FX Bot Hub, never deducted from the Partner.
+ *   a separate entry paid by Nuru Markets, never deducted from the Partner.
  * - A Master Partner's own referrals earn only the standard rate.
  * - Nobody earns commission on their own purchase.
  */

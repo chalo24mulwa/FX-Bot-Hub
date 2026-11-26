@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const PATH = "/tutorials";
 const DESCRIPTION =
-  "Learn step by step with practical MT4 and MT5 tutorials covering forex bots, Expert Advisors, indicators, backtesting, troubleshooting and FXBotHub tools.";
+  "Learn step by step with practical MT4 and MT5 tutorials covering forex bots, Expert Advisors, indicators, backtesting, troubleshooting and Nuru Markets tools.";
 
 interface TutorialsPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -30,7 +30,7 @@ export async function generateMetadata({ searchParams }: TutorialsPageProps): Pr
   return {
     // Filtered, sorted and paged views canonicalise to the hub itself; search results are noindex.
     ...pageMetadata({ title: "Forex Tutorials: MT4, MT5 & Trading Bots", description: DESCRIPTION, path: PATH, noindex: Boolean(q) }),
-    title: { absolute: "Forex Tutorials: MT4, MT5 & Trading Bots | Forex Bot Hub" },
+    title: { absolute: "Forex Tutorials: MT4, MT5 & Trading Bots | Nuru Markets" },
   };
 }
 
@@ -151,7 +151,7 @@ export default async function TutorialsPage({ searchParams }: TutorialsPageProps
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
                 Practical, numbered walkthroughs for MetaTrader 4 and MetaTrader 5 — install the platform, add Expert
                 Advisors and indicators, configure and backtest them, fix the common problems, and get your tools from
-                FXBotHub.
+                Nuru Markets.
               </p>
 
               <form action={`${PATH}#results`} method="get" role="search" className="mt-8 flex max-w-2xl gap-2">
@@ -357,7 +357,7 @@ export default async function TutorialsPage({ searchParams }: TutorialsPageProps
               <BookOpen className="h-5 w-5 text-violet-600" aria-hidden="true" /> Tutorials or guides?
             </h2>
             <p className="mt-2 text-slate-600">
-              Tutorials are hands-on: numbered steps you follow in MetaTrader or on FXBotHub. For the background — what an
+              Tutorials are hands-on: numbered steps you follow in MetaTrader or on Nuru Markets. For the background — what an
               Expert Advisor is, how risk and drawdown work, what to look for in a bot — read the{" "}
               <Link href="/guides" className="font-medium text-violet-700 hover:underline">
                 Guides
@@ -384,7 +384,7 @@ export default async function TutorialsPage({ searchParams }: TutorialsPageProps
         <PartnershipInlineLink
           placement="tutorials"
           lead="Teach trading tools on your channel or blog?"
-          label="Earn with the FXBotHub Partner Programme"
+          label="Earn with the Nuru Markets Partner Programme"
           className="mt-8 text-center"
         />
       </div>

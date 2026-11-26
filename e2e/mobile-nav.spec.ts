@@ -58,7 +58,7 @@ test("the quick-links bar sits above the header on every phone width: five label
 
     // Above the main header row (the logo).
     const barBox = (await bar.boundingBox())!;
-    const logoBox = (await page.locator("header").getByRole("link", { name: /Bot\s*Hub/ }).first().boundingBox())!;
+    const logoBox = (await page.locator("header").getByRole("link", { name: "Nuru Markets", exact: true }).first().boundingBox())!;
     expect(barBox.y + barBox.height).toBeLessThanOrEqual(logoBox.y + 0.5);
 
     expect(await headerOverflow(page), `${width}px: nothing in the header pokes off-screen`).toEqual([]);

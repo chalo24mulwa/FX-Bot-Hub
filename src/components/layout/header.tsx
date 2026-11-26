@@ -35,20 +35,17 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="group shrink-0 inline-flex items-center gap-1.5 text-lg font-bold tracking-tight text-slate-900 max-md:min-h-11"
+          className="group shrink-0 inline-flex items-center max-md:min-h-11"
         >
           <Image
-              src="/logo.png"
-              alt="FX"
-              width={28}
-              height={28}
-              className="h-7 w-7 transition-transform group-hover:scale-105 motion-reduce:transition-none"
-              priority
-            />
-          <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-emerald-500 bg-clip-text italic text-transparent">
-            Bot
-          </span>
-          <span className="text-amber-600">Hub</span>
+            src="/brand/nuru-markets-logo.png"
+            alt="Nuru Markets"
+            width={900}
+            height={153}
+            sizes="200px"
+            className="h-7 w-auto transition-transform group-hover:scale-[1.03] motion-reduce:transition-none sm:h-8"
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">

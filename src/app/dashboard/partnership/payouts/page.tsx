@@ -22,7 +22,7 @@ export default async function PayoutsPage() {
       <div>
         <h1 className="text-2xl font-semibold text-slate-900">Payouts</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Request your approved balance once it reaches {minLabel}. The FXBotHub team reviews each request, sends the money, and records the transfer reference here.
+          Request your approved balance once it reaches {minLabel}. The Nuru Markets team reviews each request, sends the money, and records the transfer reference here.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

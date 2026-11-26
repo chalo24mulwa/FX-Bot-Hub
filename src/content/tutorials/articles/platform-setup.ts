@@ -210,7 +210,7 @@ export const compareMt4Mt5Tools: Tutorial = {
     {
       title: "Filter the marketplace for your platform",
       text: [
-        "On FXBotHub, filter by platform: [MT4](/marketplace?platform=MT4), [MT5](/marketplace?platform=MT5), or **Multi-platform** for products that ship both builds. Every listing shows its platform as a badge next to the title.",
+        "On Nuru Markets, filter by platform: [MT4](/marketplace?platform=MT4), [MT5](/marketplace?platform=MT5), or **Multi-platform** for products that ship both builds. Every listing shows its platform as a badge next to the title.",
       ],
     },
   ],

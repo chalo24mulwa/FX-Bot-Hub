@@ -3,24 +3,22 @@
 This is the single reference for how the site tells search engines what it is. Nothing here changes what visitors see: all of it
 lives in metadata, structured data, `robots.txt`, `sitemap.xml` and URLs.
 
-## Two names, on purpose
+## Brand
 
-| Name | Where it appears |
-| --- | --- |
-| **FX Bot Hub** (`SITE_NAME`) | The interface: logo, on-page copy, emails. Unchanged. |
-| **Forex Bot Hub** (`SEO_BRAND`) | What search engines are told: the `<title>` suffix and homepage title, `og:site_name`, `applicationName`, Organization/WebSite structured data (with `FX Bot Hub` and `FXBotHub` as alternate names), meta descriptions. **Never** in the visible body of a page (an e2e test asserts the homepage's visible text does not contain it). |
-
-Both live in `src/lib/seo/site.ts`. The broker and VPS pages keep their exact, separately briefed titles ("… | FXBotHub").
+The site is **Nuru Markets** (`SITE_NAME` = `SEO_BRAND` in `src/lib/seo/site.ts`): logo, page copy, `<title>` suffix, `og:site_name`,
+`applicationName`, Organization/WebSite structured data and emails. It was **FX Bot Hub** at fxbothub.com until November 2026; the old
+names are declared as `alternateName`s so search engines link the two, and must not appear in visible text (`e2e/seo.spec.ts`).
+The domain move itself is documented in [DOMAIN_MIGRATION.md](DOMAIN_MIGRATION.md).
 
 ## URLs
 
-- Sitemap: `https://fxbothub.com/sitemap.xml` (built per request from the database, so new products, articles, community posts,
+- Sitemap: `https://nurumarkets.com/sitemap.xml` (built per request from the database, so new products, articles, community posts,
   brokers and VPS providers appear without a deploy; products carry an image entry for their cover photo).
-- Robots: `https://fxbothub.com/robots.txt` — allows everything except `/admin /seller /dashboard /api /cart /invoices`; it explicitly
+- Robots: `https://nurumarkets.com/robots.txt` — allows everything except `/admin /seller /dashboard /api /cart /invoices`; it explicitly
   allows `/api/storage/public/`, `/api/brokers/*/logo`, `/api/vps/*/logo|cover` (the longest matching rule wins), because product
   covers and logos are served from there and would otherwise be unfetchable for image search and link previews.
   `/auth/*` is deliberately **not** blocked: those pages carry `noindex` and Google can only see that if it may crawl them.
-- One host: `www.fxbothub.com` 308-redirects to `https://fxbothub.com` (`next.config.ts`).
+- One host: `www.nurumarkets.com` and (once enabled) the old `nurumarkets.com` hosts 301-redirect to `https://nurumarkets.com`, same path (`next.config.ts`).
 - Clean landing URLs for the views people search for: `/mt5-expert-advisors`, `/mt4-expert-advisors`, `/forex-trading-bots`,
   `/forex-indicators`. The header's old query-string addresses (`/marketplace?platform=MT5&type=EA`) keep working and canonicalise to them.
   The mapping and each view's title/description are in `src/lib/seo/marketplace-landing.ts` (unit-tested).
@@ -61,16 +59,16 @@ what the page shows.
 
 No Search Console property or verification tag existed in the project. Verification needs your Google account, so it is a manual step:
 
-1. Open https://search.google.com/search-console → **Add property** → **Domain** → `fxbothub.com`.
-2. Google gives a `google-site-verification=…` **TXT** record. In hPanel → **Domains** → `fxbothub.com` → **DNS / Nameservers** → add a
+1. Open https://search.google.com/search-console → **Add property** → **Domain** → `nurumarkets.com`.
+2. Google gives a `google-site-verification=…` **TXT** record. In hPanel → **Domains** → `nurumarkets.com` → **DNS / Nameservers** → add a
    **TXT** record: name `@`, value exactly as shown. Back in Search Console press **Verify** (DNS can take minutes to hours).
    - A Domain property covers http/https and www/non-www together, which is why DNS verification is the recommended route.
    - If you prefer an HTML-tag property instead, set `GOOGLE_SITE_VERIFICATION` in the Node.js app's environment in hPanel (the content value
      of the tag Google shows) and redeploy; the tag is then emitted on every page. `BING_SITE_VERIFICATION` does the same for Bing.
-3. **Sitemaps** → add `sitemap.xml` (full address `https://fxbothub.com/sitemap.xml`). Status should read "Success"; "Discovered URLs" should match
+3. **Sitemaps** → add `sitemap.xml` (full address `https://nurumarkets.com/sitemap.xml`). Status should read "Success"; "Discovered URLs" should match
    the number of public pages.
 4. **URL inspection** → paste each address → **Test live URL** → **Request indexing**. Priority order:
-   `https://fxbothub.com/calendar`, `/mt5-expert-advisors`, `/mt4-expert-advisors`, `/marketplace`, `/developer-resources`, then `/`, `/forex-trading-bots`,
+   `https://nurumarkets.com/calendar`, `/mt5-expert-advisors`, `/mt4-expert-advisors`, `/marketplace`, `/developer-resources`, then `/`, `/forex-trading-bots`,
    `/forex-indicators`, `/news`, `/signals`, `/guides`, `/tutorials`, `/best-brokers`, `/vps`, `/community`, `/partnership`.
 5. After a few days check **Pages** (indexing) for "Excluded" reasons and **Enhancements** for structured-data warnings. Optionally import the
    property into Bing Webmaster Tools.

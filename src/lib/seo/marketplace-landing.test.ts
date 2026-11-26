@@ -68,11 +68,11 @@ describe("describeMarketplaceLanding", () => {
     expect(landing.canonicalPath).toBe("/forex-indicators?page=2");
   });
 
-  it("names the search-engine brand in descriptions, never the short interface name", () => {
+  it("names the brand in descriptions, never the former one", () => {
     for (const combo of SITEMAP_LANDING_COMBOS) {
       const { description } = describeMarketplaceLanding(combo);
-      expect(description).toContain("Forex Bot Hub");
-      expect(description).not.toContain("FX Bot Hub");
+      expect(description).toContain("Nuru Markets");
+      expect(description).not.toMatch(/bot hub/i);
     }
   });
 

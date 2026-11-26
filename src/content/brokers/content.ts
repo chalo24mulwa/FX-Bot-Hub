@@ -4,9 +4,9 @@
 
 export const PAGE_PATH = "/best-brokers";
 
-export const SEO_TITLE = "Best Forex Brokers 2026 | Compare Trading Platforms | FXBotHub";
+export const SEO_TITLE = "Best Forex Brokers 2026 | Compare Trading Platforms | Nuru Markets";
 export const SEO_DESCRIPTION =
-  "Compare forex brokers on FXBotHub. Explore trading platforms, verified regulation, account features, trading costs, and broker comparisons to find an option that suits your needs.";
+  "Compare forex brokers on Nuru Markets. Explore trading platforms, verified regulation, account features, trading costs, and broker comparisons to find an option that suits your needs.";
 
 export const HERO = {
   heading: "Find the Right Forex Broker for Your Trading Journey",
@@ -14,12 +14,12 @@ export const HERO = {
 };
 
 export const AFFILIATE_DISCLOSURE =
-  "Advertising disclosure: some links on this page are affiliate or referral links. If you open an account through one, FXBotHub may earn a commission, at no extra cost to you where the broker's terms say so. Those links are labelled. A commission arrangement does not by itself decide a broker's position in the ranking.";
+  "Advertising disclosure: some links on this page are affiliate or referral links. If you open an account through one, Nuru Markets may earn a commission, at no extra cost to you where the broker's terms say so. Those links are labelled. A commission arrangement does not by itself decide a broker's position in the ranking.";
 
 export const RATING_METHODOLOGY = {
   title: "How ratings work",
   body: [
-    "A rating is an editorial score from 0.0 to 5.0 entered by the FXBotHub team for brokers we have chosen to rate, based on the information shown on that broker's listing (regulation, platforms, costs, account terms and range of instruments).",
+    "A rating is an editorial score from 0.0 to 5.0 entered by the Nuru Markets team for brokers we have chosen to rate, based on the information shown on that broker's listing (regulation, platforms, costs, account terms and range of instruments).",
     "It is an opinion on how well a broker fits the criteria above, not a measure of trading results, safety or suitability for you. Brokers without a rating are marked “Not rated”. The date next to a broker's facts is when we last checked them — check the broker's own site for current terms before you decide.",
   ],
 };
@@ -81,9 +81,9 @@ export const FAQ: FaqItem[] = [
       "Compare regulation and the entity you would join, spreads and commissions, minimum deposit, account types, trading platforms, available instruments and funding and withdrawal options. If you use Expert Advisors, check that automated trading is allowed.",
   },
   {
-    question: "Does FXBotHub receive commissions from broker links?",
+    question: "Does Nuru Markets receive commissions from broker links?",
     answer:
-      "Some brokers on this page have affiliate or referral links, and FXBotHub may earn a commission if you open an account through one — at no extra cost to you where the broker's terms say so. Those links are labelled. A commission arrangement does not by itself decide a broker's position in the ranking.",
+      "Some brokers on this page have affiliate or referral links, and Nuru Markets may earn a commission if you open an account through one — at no extra cost to you where the broker's terms say so. Those links are labelled. A commission arrangement does not by itself decide a broker's position in the ranking.",
   },
   {
     question: "Are broker rankings financial advice?",

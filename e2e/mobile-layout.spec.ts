@@ -162,7 +162,7 @@ test("controls are finger-sized on a phone and text fields are 16px (no zoom-on-
   }
   expect((await page.getByRole("button", { name: "Sign in" }).boundingBox())!.height).toBeGreaterThanOrEqual(40);
   // Header: logo target and Menu button.
-  expect((await page.locator("header").getByRole("link", { name: /Bot\s*Hub/ }).first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  expect((await page.locator("header").getByRole("link", { name: "Nuru Markets", exact: true }).first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.context().close();
 });
 

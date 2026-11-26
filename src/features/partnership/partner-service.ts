@@ -163,7 +163,7 @@ export async function decidePartner(actorId: string, profileId: string, decision
   });
 
   const messages: Record<PartnerDecision, [string, string]> = {
-    approve: ["You're now an FXBotHub Partner", "Your application was approved. Your referral links are ready in your Partnership dashboard."],
+    approve: ["You're now a Nuru Markets Partner", "Your application was approved. Your referral links are ready in your Partnership dashboard."],
     reject: ["Your Partner application", `Your application wasn't approved this time. Reason: ${reason}`],
     suspend: ["Your Partnership is suspended", `Your Partnership has been suspended. Reason: ${reason}. You won't earn new commission or be able to request payouts while it's suspended.`],
     reactivate: ["Your Partnership is active again", "Your Partnership has been reactivated. Your referral links work again."],

@@ -22,7 +22,7 @@ export default async function AdminPartnershipSettingsPage() {
       {totalReferralPercent > marketplace.commissionPercent && (
         <p role="status" className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
           <strong>Check the economics:</strong> on a sale by a recruited Partner, referral commission can reach {totalReferralPercent}% of the price,
-          while the marketplace commission you keep from sellers is {marketplace.commissionPercent}%. Referral commission is paid by FXBotHub, so
+          while the marketplace commission you keep from sellers is {marketplace.commissionPercent}%. Referral commission is paid by Nuru Markets, so
           those sales would cost more than they earn.
         </p>
       )}

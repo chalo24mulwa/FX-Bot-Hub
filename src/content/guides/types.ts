@@ -17,7 +17,7 @@ export const GUIDE_CATEGORIES = [
   { slug: "getting-started", name: "Getting Started", description: "Forex basics: currency pairs, pips, spreads, lots and the terms you'll meet everywhere." },
   { slug: "expert-advisors", name: "Expert Advisors & Forex Bots", description: "What EAs are, how they work, and how to judge one before you rely on it." },
   { slug: "risk-management", name: "Risk Management", description: "Position sizing, stop-losses, leverage and drawdown." },
-  { slug: "fxbothub", name: "Selling on FXBotHub", description: "Publishing and selling your own trading tools on FXBotHub." },
+  { slug: "fxbothub", name: "Selling on Nuru Markets", description: "Publishing and selling your own trading tools on Nuru Markets." },
   { slug: "troubleshooting", name: "Troubleshooting", description: "A reference to common MT4/MT5 and EA errors and what causes them." },
 ] as const;
 
@@ -43,7 +43,7 @@ export interface Guide {
   /** Permanent URL slug: /guides/<slug>. Never change it once published. */
   slug: string;
   title: string;
-  /** Meta title (the " | FX Bot Hub" suffix is added by the layout template). */
+  /** Meta title (the " | Nuru Markets" suffix is added by the layout template). */
   seoTitle: string;
   /** Meta description and card summary — unique per guide. */
   description: string;

@@ -8,11 +8,11 @@
  * Parsed here (pure, unit-tested) and rendered as React elements only.
  */
 
-export const DEFAULT_TERMS = `These terms explain how the FXBotHub Partnership Programme works. They are a starting point written by the FXBotHub team and **should be reviewed by a qualified adviser** against the laws that apply to you and to FXBotHub (for example consumer-protection, tax and data-protection rules) and against our payment providers' requirements before they are relied on.
+export const DEFAULT_TERMS = `These terms explain how the Nuru Markets Partnership Programme works. They are a starting point written by the Nuru Markets team and **should be reviewed by a qualified adviser** against the laws that apply to you and to Nuru Markets (for example consumer-protection, tax and data-protection rules) and against our payment providers' requirements before they are relied on.
 
 ## Who can take part
-- You need a registered FXBotHub account in good standing.
-- You apply from your account. Applications are reviewed by the FXBotHub team; we may approve or decline any application.
+- You need a registered Nuru Markets account in good standing.
+- You apply from your account. Applications are reviewed by the Nuru Markets team; we may approve or decline any application.
 - Taking part as a Partner does not change your account in any other way — your purchases, seller listings and other permissions are unaffected.
 
 ## Commission
@@ -23,7 +23,7 @@ export const DEFAULT_TERMS = `These terms explain how the FXBotHub Partnership P
 - Each commission records the rate and amount that applied when the sale was made. Later changes to the programme rates apply to future sales only.
 
 ## How referrals are tracked
-- Your referral link adds \`?ref=YOUR-CODE\` to an FXBotHub address. When someone follows it, we store a referral cookie on their device for {{attributionDays}} days, recording your code and the time of the visit. We do not record their IP address for this purpose.
+- Your referral link adds \`?ref=YOUR-CODE\` to a Nuru Markets address. When someone follows it, we store a referral cookie on their device for {{attributionDays}} days, recording your code and the time of the visit. We do not record their IP address for this purpose.
 - If they register during that time, their account is linked to you. A linked account is never moved to another Partner.
 - Purchases by an account linked to you are credited to you {{ownerWindow}}. For accounts that are not linked to a Partner, a purchase is credited to the last Partner link followed within {{attributionDays}} days before checkout.
 - Visiting another Partner's link does not change who an existing account is linked to.
@@ -31,22 +31,22 @@ export const DEFAULT_TERMS = `These terms explain how the FXBotHub Partnership P
 ## Holding period and approval
 - New commission stays **pending** for {{holdDays}} days after the payment is verified, so that refunds can be dealt with. After that it becomes **approved** and available for payout, unless the order has been refunded or is the subject of an open refund request.
 - If an order is refunded or charged back, any commission on it that has not been paid out is reversed.
-- Commission that has already been paid out is not reclaimed automatically; any adjustment is made by the FXBotHub team with a recorded reason.
+- Commission that has already been paid out is not reclaimed automatically; any adjustment is made by the Nuru Markets team with a recorded reason.
 
 ## Payouts
 - You can request a payout of your approved balance once it reaches {{minPayout}} in a currency.
-- Payouts are reviewed and sent by the FXBotHub team using the method you choose from those offered. A payout is only marked as paid once the transfer has been made.
+- Payouts are reviewed and sent by the Nuru Markets team using the method you choose from those offered. A payout is only marked as paid once the transfer has been made.
 - You are responsible for any taxes due on your commission.
 
 ## Master Partners
-- Approved Partners can apply to become a Master Partner. Approval is at FXBotHub's discretion.
+- Approved Partners can apply to become a Master Partner. Approval is at Nuru Markets' discretion.
 - A Master Partner receives a recruitment link. When someone applies to the programme through it and is approved, they become one of the Master Partner's recruited Partners. A Partner can only ever have one recruiting Master Partner, and this cannot be changed later.
-- A Master Partner earns an additional {{masterRate}} of the eligible sale amount of purchases credited to Partners they directly recruited. This is paid by FXBotHub and is never deducted from the recruited Partner's commission.
+- A Master Partner earns an additional {{masterRate}} of the eligible sale amount of purchases credited to Partners they directly recruited. This is paid by Nuru Markets and is never deducted from the recruited Partner's commission.
 - A Master Partner's own referrals earn the standard {{partnerRate}} only.
 - Recruitment is one level only. Nothing is earned for recruiting someone — only from eligible product sales.
 
 ## Fair use
-- Do not refer yourself, create accounts to earn commission, use misleading claims, promise trading profits or guaranteed results, spam, or bid on FXBotHub brand terms in paid advertising.
+- Do not refer yourself, create accounts to earn commission, use misleading claims, promise trading profits or guaranteed results, spam, or bid on Nuru Markets brand terms in paid advertising.
 - We may withhold, reject or reverse commission connected with fraud, abuse or a breach of these terms, and record the reason.
 
 ## Suspension and ending

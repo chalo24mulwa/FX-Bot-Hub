@@ -4,17 +4,21 @@ import type { Metadata } from "next";
  * Brand + shared SEO defaults. Pure (no `@/lib/env` import) so it can be used
  * from metadata exports and unit tests alike.
  *
- * Two names on purpose: `SITE_NAME` is what the interface shows ("FX Bot Hub" — the logo and
- * on-page copy); `SEO_BRAND` is the name search engines are told about ("Forex Bot Hub" — page
- * title suffixes, Open Graph, structured data). Nothing on a page's visible body uses SEO_BRAND.
+ * The site is Nuru Markets (it was FX Bot Hub at fxbothub.com until November 2026). `SITE_NAME` is
+ * what the interface shows; `SEO_BRAND` is what page titles, Open Graph and structured data use.
+ * They are the same name now — two constants only so the two roles stay easy to find.
  */
-export const SITE_NAME = "FX Bot Hub";
-export const SEO_BRAND = "Forex Bot Hub";
-/** Other spellings people search for / link with; declared as alternate names in structured data. */
-export const SEO_ALTERNATE_NAMES = ["FX Bot Hub", "FXBotHub"] as const;
+export const SITE_NAME = "Nuru Markets";
+export const SEO_BRAND = SITE_NAME;
+/**
+ * Other names for the same site, declared as alternate names in structured data: the one-word
+ * spelling, and the former brand, so search engines connect existing links and mentions of the
+ * old name with the new one.
+ */
+export const SEO_ALTERNATE_NAMES = ["NuruMarkets", "FX Bot Hub", "Forex Bot Hub", "FXBotHub"] as const;
 export const SITE_TAGLINE = "Forex Trading Tools and Insights";
 export const SITE_DESCRIPTION =
-  "Forex Bot Hub: forex trading bots, MT5 and MT4 Expert Advisors and indicators, with a live economic calendar, forex news, trading signals and a community.";
+  "Nuru Markets: forex trading bots, MT5 and MT4 Expert Advisors and indicators, with a live economic calendar, forex news, trading signals and a community.";
 /** The homepage <title> (metadata only; the page's visible heading is unchanged). */
 export const HOME_TITLE = `${SEO_BRAND} — Forex Trading Bots, MT5 & MT4 Expert Advisors`;
 
@@ -32,7 +36,7 @@ const TITLE_BUDGET = 66;
 const DESCRIPTION_BUDGET = 158;
 
 /**
- * The <title> for a page: `Title | Forex Bot Hub`, except that when adding the brand would push a
+ * The <title> for a page: `Title | Nuru Markets`, except that when adding the brand would push a
  * title past what a results page shows, the brand is dropped (the page's own words matter more).
  */
 export function fitTitle(title: string): NonNullable<Metadata["title"]> {

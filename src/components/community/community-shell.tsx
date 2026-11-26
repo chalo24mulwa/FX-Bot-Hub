@@ -163,7 +163,7 @@ export function RightRail({ data }: { data: SidebarData }) {
           </div>
         </Panel>
       )}
-      <Panel title="Earn with FXBotHub" icon={<Handshake className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />}>
+      <Panel title="Earn with Nuru Markets" icon={<Handshake className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />}>
         <p className="text-sm leading-6 text-slate-400">Recommend trading tools to other traders and earn commission on eligible referred sales.</p>
         <CtaLink href="/partnership" placement="community" className="mt-2 inline-flex text-sm font-medium text-amber-200 hover:text-amber-100 hover:underline">
           Be Our Partner
@@ -195,7 +195,7 @@ export function CommunityShell({
   activeSlugs,
   activeSection,
   title = "Community",
-  subtitle = "Trading ideas, questions and market talk from FX Bot Hub members.",
+  subtitle = "Trading ideas, questions and market talk from Nuru Markets members.",
   query,
   headingAs = "h1",
   children,

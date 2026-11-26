@@ -30,11 +30,11 @@ import { marketplaceLandingPath } from "@/lib/seo/marketplace-landing";
 
 const PATH = "/developer-resources";
 const DESCRIPTION =
-  "Forex trading resources for developers: MQL4 and MQL5 Expert Advisor and indicator development, seller onboarding and product publishing on Forex Bot Hub.";
+  "Forex trading resources for developers: MQL4 and MQL5 Expert Advisor and indicator development, seller onboarding and product publishing on Nuru Markets.";
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: "Developer Resources for Forex Tools & EA Sellers", description: DESCRIPTION, path: PATH }),
-  title: { absolute: "Forex Trading Resources for MQL4 & MQL5 Developers | Forex Bot Hub" },
+  title: { absolute: "Forex Trading Resources for MQL4 & MQL5 Developers | Nuru Markets" },
 };
 
 const MB = 1024 * 1024;
@@ -280,9 +280,9 @@ export default function DeveloperResourcesPage() {
           <p className="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-amber-200">
             For MT4 &amp; MT5 developers
           </p>
-          <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">FXBotHub Developer Resources</h1>
+          <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">Nuru Markets Developer Resources</h1>
           <p className="mt-5 text-lg leading-relaxed text-slate-300">
-            Build, publish and grow your forex trading tools with FXBotHub. Explore resources for Expert Advisor
+            Build, publish and grow your forex trading tools with Nuru Markets. Explore resources for Expert Advisor
             developers, indicator creators, signal providers and technology partners building for the MetaTrader
             ecosystem.
           </p>
@@ -336,7 +336,7 @@ export default function DeveloperResourcesPage() {
         <div className="mt-16 grid grid-cols-1 gap-6">
           <Section id="mql4" icon={FileCode} eyebrow="MetaTrader 4" title="MQL4 development resources">
             <p>
-              MetaTrader 4 Expert Advisors and indicators are written in MQL4 and compiled in MetaEditor. On FXBotHub
+              MetaTrader 4 Expert Advisors and indicators are written in MQL4 and compiled in MetaEditor. On Nuru Markets
               you can list compiled <code className="text-amber-200">.ex4</code> builds, MQL4 source (
               <code className="text-amber-200">.mq4</code>), preset files (<code className="text-amber-200">.set</code>)
               or a <code className="text-amber-200">.zip</code> package, and mark the listing as MT4 or Multi-platform.
@@ -401,8 +401,8 @@ export default function DeveloperResourcesPage() {
 
           <Section id="api" icon={KeyRound} eyebrow="Integration" title="API documentation: license verification">
             <p>
-              Every purchase on FXBotHub issues the buyer a license key. Your Expert Advisor can check that key against
-              FXBotHub with three JSON endpoints. No session or secret is needed — the buyer&apos;s license key is the
+              Every purchase on Nuru Markets issues the buyer a license key. Your Expert Advisor can check that key against
+              Nuru Markets with three JSON endpoints. No session or secret is needed — the buyer&apos;s license key is the
               credential — and requests are rate-limited per IP address.
             </p>
             <ul className="grid gap-3">
@@ -428,7 +428,7 @@ export default function DeveloperResourcesPage() {
               </li>
               <li>
                 Calls from MQL use <code className="text-amber-200">WebRequest</code>, which only works once the buyer
-                adds the FXBotHub address to the allowed URLs in the terminal&apos;s Expert Advisors options. Per
+                adds the Nuru Markets address to the allowed URLs in the terminal&apos;s Expert Advisors options. Per
                 MetaQuotes&apos; documentation it can&apos;t be called from indicators or in the Strategy Tester — see{" "}
                 <ExternalDocLink href="https://docs.mql4.com/common/webrequest">MQL4 WebRequest</ExternalDocLink> and{" "}
                 <ExternalDocLink href="https://www.mql5.com/en/docs/network/webrequest">MQL5 WebRequest</ExternalDocLink>.
@@ -439,7 +439,7 @@ export default function DeveloperResourcesPage() {
               </li>
             </ul>
             <p className="rounded-lg border border-amber-300/20 bg-amber-300/5 px-4 py-3 text-sm text-amber-100">
-              This is FXBotHub&apos;s only public developer API today. Catalogue and seller-management APIs are on the{" "}
+              This is Nuru Markets&apos; only public developer API today. Catalogue and seller-management APIs are on the{" "}
               <Link href="#roadmap" className="underline underline-offset-4 hover:text-white">
                 roadmap
               </Link>
@@ -619,7 +619,7 @@ export default function DeveloperResourcesPage() {
 
           <Section id="support" icon={LifeBuoy} eyebrow="Help" title="Contact support">
             <p>
-              A dedicated developer support contact is planned. In the meantime, ask your questions in the FXBotHub
+              A dedicated developer support contact is planned. In the meantime, ask your questions in the Nuru Markets
               Community, where other developers and traders can help:
             </p>
             <div className="flex flex-wrap gap-3">
@@ -643,7 +643,7 @@ export default function DeveloperResourcesPage() {
         <section className="mt-16 overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-600/25 via-[#101641] to-amber-500/10 p-8 text-center sm:p-12">
           <h2 className="text-2xl font-semibold text-white sm:text-3xl">Ready to sell your MT4 and MT5 trading tools?</h2>
           <p className="mx-auto mt-3 max-w-2xl text-slate-300">
-            Join the FXBotHub marketplace for Expert Advisors and forex indicators — set up takes minutes, and every
+            Join the Nuru Markets marketplace for Expert Advisors and forex indicators — set up takes minutes, and every
             listing is reviewed before it goes live.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -657,7 +657,7 @@ export default function DeveloperResourcesPage() {
           <p className="mt-6 text-sm text-slate-400">
             Not selling, but recommending tools to other traders?{" "}
             <CtaLink href="/partnership" placement="developer-resources" className="font-medium text-amber-200 underline underline-offset-4 hover:text-amber-100">
-              Become an FXBotHub Partner
+              Become a Nuru Markets Partner
             </CtaLink>
             .
           </p>

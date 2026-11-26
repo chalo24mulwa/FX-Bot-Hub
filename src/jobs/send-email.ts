@@ -22,7 +22,7 @@ export async function enqueueEmail(to: string, template: EmailTemplate): Promise
  * Sends straight through the configured EmailProvider, with no queue and no
  * worker in between. For mail a person is actively waiting on (password reset):
  * the queue path needs Redis *and* a running worker, and the Hostinger plan
- * fxbothub.com runs on has neither, so anything enqueued there is never
+ * the site runs on has neither, so anything enqueued there is never
  * delivered. Never throws — callers fire it without awaiting (`void`), so a
  * slow or failing provider can neither delay nor change the response, which for
  * the forgot-password endpoint must be identical whether or not the address has
