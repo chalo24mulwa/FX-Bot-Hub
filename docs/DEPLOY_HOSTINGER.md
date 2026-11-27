@@ -1,7 +1,9 @@
 # Deploying to Hostinger (shared hosting) — nurumarkets.com
 
 > The site moved from fxbothub.com to nurumarkets.com (Nuru Markets) in November 2026 — see
-> [DOMAIN_MIGRATION.md](DOMAIN_MIGRATION.md). The server folders still carry the old name (`domains/fxbothub.com/…`).
+> [DOMAIN_MIGRATION.md](DOMAIN_MIGRATION.md). Since 27 Nov 2026 there are **two** hPanel Web App websites built from this repo:
+> `nurumarkets.com` serves the site (`~/domains/nurumarkets.com/hbuilds/`) and `fxbothub.com` only forwards to it
+> (`~/domains/fxbothub.com/hbuilds/`, `LEGACY_REDIRECT_HOSTS`). Add new environment variables to the **nurumarkets.com** website.
 
 This is a second, concrete deployment path alongside the generic
 Docker/VPS process in `docs/DEPLOYMENT.md` — for a **Hostinger shared

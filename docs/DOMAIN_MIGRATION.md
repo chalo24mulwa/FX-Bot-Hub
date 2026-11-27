@@ -5,6 +5,31 @@ move, not a rebuild: same code, same Hostinger deployment, same database, same a
 the database stores the site's own address, so no data has to change. The switch is made with environment variables, and
 undoing it is the same steps run in reverse.
 
+## Current setup (since 27 Nov 2026): two Hostinger websites, one app
+
+The move used the **two-website** route from step 1 below. A parked/alias domain was tried first and dropped: the app still
+answered on both names, and an hPanel env save silently reverted the URL variables on the shared website.
+
+| | `nurumarkets.com` (primary) | `fxbothub.com` (forwarder) |
+| --- | --- | --- |
+| hPanel website type | Web App (Node.js), created 27 Nov 2026 | Web App (Node.js), the original |
+| Source | GitHub `FX-Bot-Hub`, branch `main`, auto-deploy | same repo and branch, auto-deploy |
+| Server path | `~/domains/nurumarkets.com/hbuilds/` | `~/domains/fxbothub.com/hbuilds/` |
+| `NEXT_PUBLIC_APP_URL` / `NEXTAUTH_URL` | `https://nurumarkets.com` | `https://nurumarkets.com` |
+| `LEGACY_REDIRECT_HOSTS` | not set | `fxbothub.com,www.fxbothub.com` |
+| Other variables | identical copies (same `DATABASE_URL`, `AUTH_SECRET`, Google, Resend, market data) | same |
+| What it does | serves the whole site and every API | 301s pages / 308s `/api/*` to the same path on nurumarkets.com |
+
+- **Both websites build on every push to `main`.** Each takes ~5 minutes of build time on the shared plan; a deploy is done when
+  *nurumarkets.com* serves it.
+- **Environment variables live in two places now.** A new or changed secret (e.g. a payment key) has to be added to the
+  nurumarkets.com website; the fxbothub.com one only needs the variables above to keep forwarding. `AUTH_SECRET` must stay
+  identical on both or sign-ins and signed links break across the redirect.
+- The fxbothub.com website still has an unused `ADMIN_INITIAL_PASSWORD`; it was deliberately not copied to nurumarkets.com.
+- Env backups on the server: `~/backups/env-*.bak` (copies of the fxbothub.com file before each change).
+- **Rollback**: on the fxbothub.com website, delete `LEGACY_REDIRECT_HOSTS` and set both URL variables back to
+  `https://fxbothub.com`, Apply changes. The nurumarkets.com website can stay up meanwhile; both talk to the same database.
+
 ## What the code already does (shipped)
 
 - **Brand**: "Nuru Markets" everywhere people see it — logo (`public/brand/nuru-markets-logo.png`, made from the owner's

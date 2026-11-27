@@ -2115,7 +2115,12 @@ Search Console steps are in `docs/SEO.md`; this is the short version.
 
 ## Rebrand and domain move: Nuru Markets / nurumarkets.com (see docs/DOMAIN_MIGRATION.md)
 
-The site is now **Nuru Markets**, moving from `fxbothub.com` to `nurumarkets.com`. Branding/config only — same deployment, database and URLs.
+The site is now **Nuru Markets** at `nurumarkets.com` (formerly `fxbothub.com`). Branding/config only — same code, database and URLs.
+
+- **Hosting since 27 Nov 2026: two hPanel Web App websites, one repo/branch/database.** `nurumarkets.com` serves everything
+  (`~/domains/nurumarkets.com/hbuilds/`); the original `fxbothub.com` website only 301/308-forwards via `LEGACY_REDIRECT_HOSTS`.
+  Both rebuild on every push to `main`. New env vars/secrets go on the **nurumarkets.com** website; `AUTH_SECRET` must stay
+  identical on both. Table, backups and rollback in `docs/DOMAIN_MIGRATION.md` ("Current setup").
 
 - **Brand**: `SITE_NAME` = `SEO_BRAND` = "Nuru Markets" (`src/lib/seo/site.ts`); the former names ("FX Bot Hub", "Forex Bot Hub", "FXBotHub") are
   `alternateName`s in structured data and must not appear in visible text (`e2e/seo.spec.ts`). The logo is an image
