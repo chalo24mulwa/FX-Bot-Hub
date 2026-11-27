@@ -1,7 +1,7 @@
 // Provisions (or safely updates) the first Super Administrator.
 //
 //   ADMIN_INITIAL_PASSWORD='<temporary password>' npm run admin:provision
-//   ... -- --email someone@example.com --name "Name"   (defaults: admin@fxbothub.com)
+//   ... -- --email someone@example.com --name "Name"   (defaults: admin@nurumarkets.com)
 //   ... -- --reset-password   set a new temporary password on an existing Super Administrator
 //   ... -- --adopt            make an existing, non-admin account with this email a Super Administrator
 //   ... -- --allow-remote     required when DATABASE_URL is not localhost (i.e. production)
@@ -25,7 +25,7 @@ function arg(name: string): string | undefined {
 const flag = (name: string) => process.argv.includes(`--${name}`);
 
 async function main() {
-  const email = (arg("email") ?? process.env.ADMIN_EMAIL ?? "admin@fxbothub.com").trim().toLowerCase();
+  const email = (arg("email") ?? process.env.ADMIN_EMAIL ?? "admin@nurumarkets.com").trim().toLowerCase();
   const name = arg("name") ?? "Nuru Markets Administrator";
   const databaseUrl = process.env.DATABASE_URL;
 
