@@ -1343,6 +1343,19 @@ tracking and the calendar UI are all reused; nothing was replaced.
   1.9s, re-sync 1.4s, zero duplicates, change/revision, cancellation and
   reappearance, empty-response guard, 500/garbage outage handling), in dev
   *and* a production build (`next start`).
+- **Since November 2026 the feed needs an API key.** Keyless requests get `401 api_key_required` (paid Starter plan, or a
+  "Free Developer" key issued on request: 7-day window, 20 rows per response, 10 responses/day). Set
+  `FINANCE_CALENDAR_API_KEY` (sent as `X-API-Key`) on the **nurumarkets.com** website. Without it every sync fails;
+  the reason now shows on `/admin/data-sources` (the provider's message is stored on the run's `SyncLog.error`). Production
+  syncs failed from ~2 Nov 2026 onwards.
+- **Mass-cancellation guard** (`cancellationDecision()` in `revision-detection.ts`, unit-tested): while the feed was being
+  restricted it returned *short but non-empty* lists (134 rows instead of ~650 on 20 Oct, 2 rows from 13 Nov), and the old
+  "never cancel on an empty response" check let those through — 545 real events showed **CANCELLED**. Now a pass applies
+  no cancellations if it returned under half of the non-cancelled events we hold for the window, or if more than
+  max(5, 10% of scheduled) would disappear at once; it logs a warning instead. Don't loosen this: real cancellations
+  arrive one or two at a time. The 545 rows were restored on 29 Nov 2026 by a one-off script (each has a
+  `CANCELLED → SCHEDULED` status revision dated that day, so it's visible and reversible); 4 rows stay cancelled
+  (two from normal full-size passes, two that already had a live duplicate).
 
 ## Calendar page: terminal-style layout (sticky sidebar, mobile drawer)
 

@@ -31,15 +31,24 @@ const RETRY_BASE_DELAY_MS = 500;
 const USER_AGENT = "nurumarkets-calendar-sync/1.0 (+https://nurumarkets.com)";
 
 async function fetchJsonWithRetry(url: string): Promise<unknown> {
+  const apiKey = env.FINANCE_CALENDAR_API_KEY?.trim();
   let lastError: unknown;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
       const res = await fetch(url, {
-        headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+        headers: { Accept: "application/json", "User-Agent": USER_AGENT, ...(apiKey ? { "X-API-Key": apiKey } : {}) },
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         cache: "no-store",
       });
       if (res.ok) return await res.json();
+      // The feed has required a key since November 2026; say so plainly (it shows on /admin/data-sources).
+      if (res.status === 401 || res.status === 403) {
+        throw new NonRetryableError(
+          apiKey
+            ? `Finance Calendar refused the API key (${res.status}) — check FINANCE_CALENDAR_API_KEY and the account's plan`
+            : `Finance Calendar now requires an API key (${res.status}) — set FINANCE_CALENDAR_API_KEY`,
+        );
+      }
       // A 4xx (other than 429) is a request/config problem, not transient — don't retry it.
       if (res.status >= 400 && res.status < 500 && res.status !== 429) {
         throw new NonRetryableError(`Finance Calendar request failed (${res.status})`);

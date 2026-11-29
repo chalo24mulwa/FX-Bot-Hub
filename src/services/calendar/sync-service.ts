@@ -8,7 +8,7 @@ import { startSyncLog, finishSyncLog } from "@/repositories/sync-log-repository"
 import { recordEventRevisions } from "@/repositories/economic-event-revision-repository";
 import { getCalendarProvider } from "./providers";
 import type { CalendarEventInput } from "./providers/types";
-import { detectFieldChanges, detectDisappearedEvents } from "./revision-detection";
+import { cancellationDecision, detectFieldChanges, detectDisappearedEvents } from "./revision-detection";
 import { dispatchEconomicEventAlert } from "@/features/alerts/dispatch-service";
 
 /** Pure gating rule, split out for unit testing: alert only on a row that
@@ -120,6 +120,7 @@ export async function runCalendarSync(
     itemsFailed: 0,
     revisionsRecorded: 0,
   };
+  const sourceErrors: string[] = [];
 
   try {
     const sources = await listEnabledDataSources("CALENDAR");
@@ -228,16 +229,38 @@ export async function runCalendarSync(
         // genuinely cancelled every upcoming release — never mass-cancel on
         // an empty response. (The Finance Calendar provider also throws on a
         // malformed response, so that path never gets here at all.)
+        // A short-but-not-empty response (a degraded, rate-limited or newly restricted feed) is guarded too — see
+        // cancellationDecision(): it twice mass-cancelled hundreds of real events before this check existed.
         if (events.length > 0) {
-          const previouslyScheduled = await db.economicEvent.findMany({
-            where: { source: source.providerKey, status: "SCHEDULED", eventTime: { gte: now, lte: to } },
-            select: { id: true, externalId: true },
-          });
+          const [previouslyScheduled, heldCount] = await Promise.all([
+            db.economicEvent.findMany({
+              where: { source: source.providerKey, status: "SCHEDULED", eventTime: { gte: now, lte: to } },
+              select: { id: true, externalId: true },
+            }),
+            db.economicEvent.count({
+              where: { source: source.providerKey, status: { not: "CANCELLED" }, eventTime: { gte: from, lte: to } },
+            }),
+          ]);
           const disappearedIds = detectDisappearedEvents(
             previouslyScheduled.map((e) => e.externalId).filter((id): id is string => !!id),
             returnedExternalIds
           );
-          if (disappearedIds.length > 0) {
+          const decision = cancellationDecision({
+            returnedCount: events.length,
+            heldCount,
+            previouslyScheduledCount: previouslyScheduled.length,
+            disappearedCount: disappearedIds.length,
+          });
+          if (!decision.apply) {
+            logger.warn("calendarSync: cancellations skipped — the provider response looks incomplete", {
+              providerKey: source.providerKey,
+              reason: decision.reason,
+              returned: events.length,
+              held: heldCount,
+              wouldCancel: disappearedIds.length,
+            });
+          }
+          if (decision.apply && disappearedIds.length > 0) {
             const disappeared = previouslyScheduled.filter((e) => e.externalId && disappearedIds.includes(e.externalId));
             await db.economicEvent.updateMany({
               where: { id: { in: disappeared.map((e) => e.id) } },
@@ -266,7 +289,10 @@ export async function runCalendarSync(
       } catch (err) {
         result.itemsFailed += 1;
         await markSyncResult(source.id, "FAILED");
-        logger.error("calendarSync provider failed", { providerKey: source.providerKey, error: err instanceof Error ? err.message : String(err) });
+        const message = err instanceof Error ? err.message : String(err);
+        // Kept on the run's SyncLog row so /admin/data-sources says *why* (e.g. the feed now wants an API key).
+        sourceErrors.push(`${source.providerKey}: ${message}`);
+        logger.error("calendarSync provider failed", { providerKey: source.providerKey, error: message });
       }
     }
 
@@ -283,6 +309,7 @@ export async function runCalendarSync(
       itemsInserted: result.itemsInserted,
       itemsUpdated: result.itemsUpdated,
       itemsCancelled: result.itemsCancelled,
+      ...(sourceErrors.length > 0 ? { error: sourceErrors.join("; ").slice(0, 2000) } : {}),
     });
     return result;
   } catch (err) {

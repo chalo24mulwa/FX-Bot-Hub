@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectFieldChanges, detectDisappearedEvents } from "./revision-detection";
+import { cancellationDecision, detectFieldChanges, detectDisappearedEvents } from "./revision-detection";
 import type { EconomicEvent } from "@prisma/client";
 import type { CalendarEventInput } from "./providers/types";
 
@@ -96,5 +96,35 @@ describe("detectDisappearedEvents", () => {
 
   it("is a no-op with no previously-scheduled events", () => {
     expect(detectDisappearedEvents([], new Set(["a"]))).toEqual([]);
+  });
+});
+
+describe("cancellationDecision (never mass-cancel on an incomplete feed response)", () => {
+  it("applies a normal pass with one or two genuine disappearances", () => {
+    expect(cancellationDecision({ returnedCount: 640, heldCount: 650, previouslyScheduledCount: 300, disappearedCount: 1 })).toEqual({ apply: true });
+    expect(cancellationDecision({ returnedCount: 640, heldCount: 650, previouslyScheduledCount: 300, disappearedCount: 0 })).toEqual({ apply: true });
+  });
+
+  it("skips an empty response", () => {
+    expect(cancellationDecision({ returnedCount: 0, heldCount: 650, previouslyScheduledCount: 300, disappearedCount: 300 })).toMatchObject({ apply: false, reason: "empty-response" });
+  });
+
+  it("skips the 13 Nov 2026 case: 2 events returned while we held hundreds", () => {
+    expect(cancellationDecision({ returnedCount: 2, heldCount: 600, previouslyScheduledCount: 489, disappearedCount: 487 })).toMatchObject({ apply: false, reason: "partial-response" });
+    // ...and the following days, when only one event disappeared but the response was still 2 rows.
+    expect(cancellationDecision({ returnedCount: 2, heldCount: 300, previouslyScheduledCount: 3, disappearedCount: 1 })).toMatchObject({ apply: false, reason: "partial-response" });
+  });
+
+  it("skips the 20 Oct 2026 case: 134 returned of ~650 held, 54 disappeared", () => {
+    expect(cancellationDecision({ returnedCount: 134, heldCount: 650, previouslyScheduledCount: 300, disappearedCount: 54 })).toMatchObject({ apply: false, reason: "partial-response" });
+  });
+
+  it("skips a burst of disappearances even when the response size looks normal", () => {
+    expect(cancellationDecision({ returnedCount: 600, heldCount: 650, previouslyScheduledCount: 300, disappearedCount: 40 })).toMatchObject({ apply: false, reason: "too-many" });
+    expect(cancellationDecision({ returnedCount: 600, heldCount: 650, previouslyScheduledCount: 300, disappearedCount: 30 })).toEqual({ apply: true });
+  });
+
+  it("a brand-new source (nothing held yet) is judged on the burst rule only", () => {
+    expect(cancellationDecision({ returnedCount: 5, heldCount: 0, previouslyScheduledCount: 0, disappearedCount: 0 })).toEqual({ apply: true });
   });
 });

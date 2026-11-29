@@ -186,8 +186,19 @@ The calendar syncs itself without Redis, a worker, or cron: when
 ~3 months of events from Finance Calendar into Postgres
 (`src/services/calendar/auto-sync.ts`). Visitors are always served from
 the database; the upstream is hit at most about once an hour. The very
-first sync also backfills 30 days of history. Nothing to configure — the
-Finance Calendar source registers itself.
+first sync also backfills 30 days of history. The Finance Calendar source
+registers itself.
+
+**Required since November 2026: `FINANCE_CALENDAR_API_KEY`.** Finance Calendar
+stopped serving keyless requests (every sync gets `401 api_key_required`, and
+the calendar silently stops updating). Get a key at
+https://www.financecalendar.com/pricing/ (Starter is paid; a limited free
+"Developer" key is issued on request), then add `FINANCE_CALENDAR_API_KEY` to the
+**nurumarkets.com** website's environment variables and Apply changes. Check
+`/admin/data-sources`: a failed run shows the provider's reason in red. With the
+free Developer key (10 responses a day, a 7-day window) also raise
+`ECONOMIC_CALENDAR_SYNC_INTERVAL_MINUTES` (e.g. `240`) so the hourly sync doesn't
+use up the daily allowance.
 
 **Optional — refresh even when nobody visits the page.** Set a
 `CRON_SECRET` (16+ random characters) in hPanel's environment variables,

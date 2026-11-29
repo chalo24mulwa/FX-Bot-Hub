@@ -84,3 +84,34 @@ export function detectFieldChanges(
 export function detectDisappearedEvents(previouslyScheduledExternalIds: string[], returnedExternalIds: Set<string>): string[] {
   return previouslyScheduledExternalIds.filter((id) => !returnedExternalIds.has(id));
 }
+
+/** A response with fewer than this share of the events we already hold for the window is treated as partial. */
+export const PARTIAL_RESPONSE_RATIO = 0.5;
+/** More disappearances than this in one pass (or this share of the scheduled rows) is a feed problem, not news. */
+export const MAX_CANCELLATIONS_PER_PASS = 5;
+export const MAX_CANCELLATION_SHARE = 0.1;
+
+/**
+ * Whether this pass's disappearances may be applied as cancellations. Real cancellations are rare and arrive one or
+ * two at a time; a feed that is degraded, rate-limited or newly restricted instead returns a *short but non-empty*
+ * list, and treating every missing event as cancelled wrecked the calendar twice (20 Oct 2026: 134 events returned
+ * of ~650, 54 cancelled; 13 Nov 2026: 2 returned, 487 cancelled). So nothing is cancelled when:
+ *  - the provider returned nothing (outage), or
+ *  - it returned under half of the non-cancelled events we already hold for the same window (partial response), or
+ *  - more would disappear at once than MAX_CANCELLATIONS_PER_PASS / MAX_CANCELLATION_SHARE allow.
+ * Pure, unit-tested in revision-detection.test.ts.
+ */
+export function cancellationDecision(input: {
+  returnedCount: number;
+  heldCount: number;
+  previouslyScheduledCount: number;
+  disappearedCount: number;
+}): { apply: boolean; reason?: "empty-response" | "partial-response" | "too-many" } {
+  const { returnedCount, heldCount, previouslyScheduledCount, disappearedCount } = input;
+  if (disappearedCount === 0) return { apply: true };
+  if (returnedCount === 0) return { apply: false, reason: "empty-response" };
+  if (heldCount > 0 && returnedCount < heldCount * PARTIAL_RESPONSE_RATIO) return { apply: false, reason: "partial-response" };
+  const cap = Math.max(MAX_CANCELLATIONS_PER_PASS, Math.ceil(previouslyScheduledCount * MAX_CANCELLATION_SHARE));
+  if (disappearedCount > cap) return { apply: false, reason: "too-many" };
+  return { apply: true };
+}

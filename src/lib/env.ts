@@ -94,6 +94,10 @@ const envSchema = z.object({
     .optional()
     .transform((v) => v !== "false"),
   FINANCE_CALENDAR_API_URL: z.string().url().default("https://www.financecalendar.com/wp-json/fc/v1"),
+  // Since November 2026 the Finance Calendar API refuses requests without a key (401 "api_key_required").
+  // Sent as the X-API-Key header. Optional here so a missing key can never fail env parsing; the sync
+  // reports the problem on /admin/data-sources instead.
+  FINANCE_CALENDAR_API_KEY: z.string().optional(),
   // Bearer secret for GET/POST /api/cron/calendar-sync (an hPanel cron job
   // or external pinger). Unset — or shorter than 16 chars, checked in the
   // route rather than here so a weak value can never fail env parsing and
