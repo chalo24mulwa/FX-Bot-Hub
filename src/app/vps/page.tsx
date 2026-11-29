@@ -26,6 +26,7 @@ import {
   type WhyIcon,
 } from "@/content/vps/content";
 import { VpsCard } from "@/components/vps/vps-card";
+import { SiteSearch } from "@/components/search/site-search";
 import { VpsComparisonTable } from "@/components/vps/vps-comparison-table";
 
 // Rendered per request so a publish, edit or reorder in /admin/vps is live immediately.
@@ -257,6 +258,22 @@ export default async function VpsPage({ searchParams }: PageProps) {
               </ul>
             </nav>
           )}
+
+          <div className="mt-6 flex justify-end">
+            <SiteSearch
+              label="Search VPS providers and the site"
+              placeholder="Search VPS providers and the site…"
+              preferType="vps"
+              hiddenParams={{ from: "vps" }}
+              pageItems={published.map((v) => ({
+                title: v.name,
+                url: `${PAGE_PATH}/${v.slug}`,
+                subtitle: v.headline,
+                keywords: [...v.platforms, ...v.bestFor, ...v.serverLocations, ...v.operatingSystems].join(" "),
+              }))}
+              className="w-full sm:w-96"
+            />
+          </div>
 
           {published.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">

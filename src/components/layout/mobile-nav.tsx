@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Handshake, LogIn, Newspaper, ShoppingCart, UserPlus, UserRound, type LucideIcon } from "lucide-react";
 import { COMMUNITY_HREF, MENU_BAR_LINKS, PRIMARY_NAV } from "@/config/navigation";
 import { isGroupCurrent, isLinkCurrent } from "@/lib/navigation-active";
-import { Input } from "@/components/ui/input";
 import { CtaLink } from "@/components/partnership/cta-link";
 import { cn } from "@/lib/utils";
 
@@ -94,7 +93,6 @@ const rowBase =
   "flex min-h-12 w-full items-center justify-between rounded-xl px-3.5 text-left text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 motion-reduce:transition-none";
 
 interface MobileMenuPanelProps {
-  onSearch: (e: React.FormEvent<HTMLFormElement>) => void;
   /** Called after any link is followed, so the panel closes instead of staying open over the new page. */
   onNavigate: () => void;
 }
@@ -103,17 +101,13 @@ interface MobileMenuPanelProps {
  * The phone menu: Marketplace, Insights and Resources are expandable sections (one open at a time, chevron
  * rotates, tap again to collapse); the stand-alone links sit between them in the same order as the desktop bar.
  */
-export function MobileMenuPanel({ onSearch, onNavigate }: MobileMenuPanelProps) {
+export function MobileMenuPanel({ onNavigate }: MobileMenuPanelProps) {
   const pathname = usePathname();
   const baseId = useId();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   return (
     <nav aria-label="Mobile menu" className="max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain pb-1">
-      <form onSubmit={onSearch} className="mb-3" role="search">
-        <Input name="q" type="search" placeholder="Search products…" aria-label="Search marketplace" className="h-11 text-base" />
-      </form>
-
       <ul className="space-y-1.5">
         {PRIMARY_NAV.map((group, index) => {
           const open = openGroup === group.label;

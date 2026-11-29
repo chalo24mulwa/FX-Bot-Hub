@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listPublishedArticles, listCategories } from "@/features/news/news-service";
 import { Badge } from "@/components/ui/badge";
+import { SiteSearch } from "@/components/search/site-search";
 import { pageMetadata } from "@/lib/seo/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -58,6 +59,22 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
             {c.name}
           </Link>
         ))}
+      </div>
+
+      <div className="mt-6 flex justify-end">
+        <SiteSearch
+          label="Search news and the site"
+          placeholder="Search news and the site…"
+          preferType="news"
+          hiddenParams={{ from: "news" }}
+          pageItems={items.map((a) => ({
+            title: a.title,
+            url: `/news/${a.slug}`,
+            subtitle: a.summary,
+            keywords: `${a.category?.name ?? ""} ${a.currency ?? ""} ${a.sourceName ?? ""}`,
+          }))}
+          className="w-full sm:w-96"
+        />
       </div>
 
       {items.length === 0 ? (

@@ -3,11 +3,9 @@
 import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { PRIMARY_NAV, MENU_BAR_LINKS, COMMUNITY_HREF } from "@/config/navigation";
 import { isSeller, isStaff } from "@/lib/authorization/roles";
-import { Input } from "@/components/ui/input";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CtaLink } from "@/components/partnership/cta-link";
@@ -16,15 +14,8 @@ import { StickyHeaderGroup } from "./sticky-header-group";
 
 export function Header() {
   const { data: session, status } = useSession();
-  const router = useRouter();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  function handleSearch(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const q = new FormData(e.currentTarget).get("q");
-    router.push(`/marketplace${q ? `?q=${encodeURIComponent(String(q))}` : ""}`);
-  }
 
   return (
     <StickyHeaderGroup forceVisible={mobileOpen}>
@@ -96,11 +87,8 @@ export function Header() {
           </Link>
         </nav>
 
-        <form onSubmit={handleSearch} className="ml-auto hidden max-w-xs flex-1 sm:block">
-          <Input name="q" type="search" placeholder="Search products…" aria-label="Search marketplace" />
-        </form>
-
-        <div className="hidden items-center gap-2 xl:flex">
+        {/* Search lives in the page now (below the homepage hero and above each listing), not in the header. */}
+        <div className="ml-auto hidden items-center gap-2 xl:flex">
           {/* Partnership: an invitation for visitors; for signed-in members, a neutral link
               to their own Partnership page (which shows their real status). */}
           <CtaLink
@@ -161,13 +149,10 @@ export function Header() {
       {mobileOpen && (
         <div className="border-t border-slate-200 px-4 py-3 xl:hidden">
           <div className="md:hidden">
-            <MobileMenuPanel onSearch={handleSearch} onNavigate={() => setMobileOpen(false)} />
+            <MobileMenuPanel onNavigate={() => setMobileOpen(false)} />
           </div>
-          {/* Tablets (md to xl): the original flat menu, unchanged. */}
+          {/* Tablets (md to xl): the original flat menu. */}
           <div className="hidden md:block">
-          <form onSubmit={handleSearch} className="mb-3">
-            <Input name="q" type="search" placeholder="Search products…" aria-label="Search marketplace" />
-          </form>
           {PRIMARY_NAV.map((group) => (
             <Fragment key={group.label}>
               <div className="mb-3">

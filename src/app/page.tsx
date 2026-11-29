@@ -4,6 +4,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ProductCard } from "@/components/marketplace/product-card";
 import { HeroChart } from "@/components/market/hero-chart";
+import { SiteSearch } from "@/components/search/site-search";
 import { cn } from "@/lib/utils";
 import { db } from "@/lib/db";
 import { listFeaturedProducts, listNewestProducts } from "@/server/services/product-service";
@@ -79,6 +80,18 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Site search, right below the hero: matches the products shown on this page instantly and the whole site as you type. */}
+      <div className="mx-auto flex max-w-6xl justify-end px-6 pt-8">
+        <SiteSearch
+          label="Search Nuru Markets"
+          placeholder="Search products, guides, news, brokers…"
+          pageItems={[...featured, ...newest]
+            .filter((p, i, all) => all.findIndex((x) => x.id === p.id) === i)
+            .map((p) => ({ title: p.name, url: `/marketplace/${p.slug}`, subtitle: p.shortSummary, keywords: `${p.platform} ${p.type}` }))}
+          className="w-full sm:w-[28rem]"
+        />
+      </div>
 
       {categories.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-12">

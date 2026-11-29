@@ -2113,6 +2113,29 @@ Search Console steps are in `docs/SEO.md`; this is the short version.
   (changing it would alter the homepage); signal-provider pages are only reachable via the sitemap and signal cards; Google confirms indexing, we can't.
 
 
+## Site search: in the page, not the header
+
+The header (desktop, tablet and phone menus) has **no search box**. Search is `SiteSearch` (`src/components/search/site-search.tsx`), placed
+below the homepage hero and **above each listing, right-aligned**: marketplace (+ the four clean landing routes, via `MarketplaceListing`),
+News Articles, Signals, Best Brokers, VPS. Guides, Tutorials and Community keep their own section searches.
+
+- **Two kinds of match while typing**: "On this page" — the page passes its listed items (`pageItems`: title, url, subtitle, hidden
+  `keywords` such as platform/type/currency) and they're matched in the browser with no request (`matchPageItems`, pure, in
+  `src/lib/search/terms.ts`); and site-wide matches from `GET /api/search?suggest=1` (debounced 220 ms, aborted on the next keystroke),
+  grouped by type with the page's own type first (`preferType`). Last option: "See all results" → `/search?q=&from=<type>`.
+- **Enter**: the marketplace filters its own listing (`action` = its path, other filters kept as hidden fields, page reset); every other
+  page goes to `/search` (`from` orders the groups). It's a plain GET form, so it works before JavaScript loads. Arrow keys/Escape work
+  (ARIA combobox + listbox).
+- **`SearchService.search()`** now covers products (tsvector), site sections (`SITE_PAGES` in `src/lib/search/site-content.ts` — add a
+  section there when one launches), guides and tutorials (their existing pure searches), news, the calendar (bounded to −60/+120 days —
+  never scan the whole table), signals, community posts, brokers and VPS providers. Non-product sources require **every** query word
+  (ILIKE, no tsvector). Sources run with `Promise.allSettled` — one failing table never fails the search. `limit` is per type.
+- **`/search`** (`src/app/search/page.tsx`): grouped results, type chips, "Show all" per type (`?type=`), empty state; `noindex, follow`.
+  Submitted searches are recorded as `SEARCH` analytics events; `suggest=1` lookups are not (and have their own 120/min rate bucket).
+- The dropdown's wrapper is `z-[35]`: product cards' favourite buttons are `z-30` and drew over it at `z-30`; the sticky header is `z-40`.
+- Tests: `src/lib/search/search.test.ts`, `e2e/site-search.spec.ts` (match the box by `getByRole("search")` — the marketplace's filter
+  `<select>`s are comboboxes too).
+
 ## Rebrand and domain move: Nuru Markets / nurumarkets.com (see docs/DOMAIN_MIGRATION.md)
 
 The site is now **Nuru Markets** at `nurumarkets.com` (formerly `fxbothub.com`). Branding/config only — same code, database and URLs.

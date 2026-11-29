@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { listSignals } from "@/features/signals/signal-service";
 import { SignalCard } from "@/components/signals/signal-card";
+import { SiteSearch } from "@/components/search/site-search";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { SignalDirection, SignalStatus } from "@prisma/client";
@@ -62,6 +63,21 @@ export default async function SignalsPage({ searchParams }: SignalsPageProps) {
             {d}
           </Link>
         ))}
+      </div>
+
+      <div className="mt-6 flex justify-end">
+        <SiteSearch
+          label="Search signals and the site"
+          placeholder="Search signals and the site…"
+          preferType="signal"
+          hiddenParams={{ from: "signal" }}
+          pageItems={items.map((s) => ({
+            title: `${s.instrument} ${s.direction}`,
+            url: `/signals/${s.id}`,
+            subtitle: s.provider.displayName,
+          }))}
+          className="w-full sm:w-96"
+        />
       </div>
 
       {items.length === 0 ? (

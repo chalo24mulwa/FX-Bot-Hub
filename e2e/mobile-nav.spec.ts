@@ -203,18 +203,15 @@ test("tapping a link goes to the right page, closes the menu, and the current pa
   await page.context().close();
 });
 
-test("the phone menu keeps the News Calendar link in place, and search still works", async ({ browser }) => {
+test("the phone menu keeps the News Calendar link in place and has no search box (search lives in the page)", async ({ browser }) => {
   const page = await openPage(browser, 375, 812);
   await page.goto("/");
   await toggle(page).click();
   const menu = page.getByRole("navigation", { name: "Mobile menu" });
+  await expect(menu.getByRole("combobox")).toHaveCount(0);
+  await expect(menu.getByRole("searchbox")).toHaveCount(0);
   await menu.getByRole("link", { name: "News Calendar", exact: true }).click();
   await expect(page).toHaveURL(/\/calendar$/);
-
-  await toggle(page).click();
-  await menu.getByRole("searchbox", { name: "Search marketplace" }).fill("scalper");
-  await menu.getByRole("searchbox", { name: "Search marketplace" }).press("Enter");
-  await expect(page).toHaveURL(/\/marketplace\?q=scalper$/);
   await page.context().close();
 });
 

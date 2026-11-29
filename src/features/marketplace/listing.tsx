@@ -4,6 +4,7 @@ import { listProductsQuerySchema } from "@/lib/validations/product";
 import { listPublishedProducts } from "@/server/services/product-service";
 import { ProductCard } from "@/components/marketplace/product-card";
 import { MarketplaceFilters } from "@/components/marketplace/marketplace-filters";
+import { SiteSearch } from "@/components/search/site-search";
 import { PartnershipInlineLink } from "@/components/partnership/partnership-cta";
 import { Pagination } from "@/components/marketplace/pagination";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -76,6 +77,15 @@ export async function MarketplaceListing({ searchParams, preset }: { searchParam
     void track({ type: "SEARCH", userId: session?.user.id, metadata: { query: query.q, resultCount: total } });
   }
 
+  // A new search keeps the listing's other filters but starts again at page 1.
+  const basePath = preset?.basePath ?? "/marketplace";
+  const keptParams = Object.fromEntries(
+    Object.entries(rawParams).flatMap(([key, value]) => {
+      const v = Array.isArray(value) ? value[0] : value;
+      return key === "q" || key === "page" || !v ? [] : [[key, v]];
+    }),
+  );
+
   const origin = resolveSiteUrl().replace(/\/$/, "");
   const isLanding = landing.heading !== "Marketplace";
   const structuredData = landing.noindex
@@ -108,6 +118,26 @@ export async function MarketplaceListing({ searchParams, preset }: { searchParam
         )}
       </div>
 
+      {/* Above the products, on the right. Enter filters this listing (keeping the other filters); as you type it shows
+          matching products on this page and matches from the rest of the site. */}
+      <div className="mt-6 flex justify-end">
+        <SiteSearch
+          label="Search products"
+          placeholder="Search products and the site…"
+          action={basePath}
+          hiddenParams={keptParams}
+          defaultValue={query.q ?? ""}
+          preferType="product"
+          pageItems={items.map((p) => ({
+            title: p.name,
+            url: `/marketplace/${p.slug}`,
+            subtitle: p.shortSummary,
+            keywords: `${p.platform} ${p.type} ${p.category?.name ?? ""}`,
+          }))}
+          className="w-full sm:w-96"
+        />
+      </div>
+
       {items.length === 0 ? (
         <p className="mt-8 text-slate-500">
           No products match these filters yet. Try different filters, or check back soon as sellers
@@ -122,7 +152,7 @@ export async function MarketplaceListing({ searchParams, preset }: { searchParam
               <ProductCard key={product.id} product={product} isFavorited={favoriteIds.has(product.id)} />
             ))}
           </div>
-          <Pagination page={page} pageSize={pageSize} total={total} basePath={preset?.basePath ?? "/marketplace"} searchParams={rawParams} />
+          <Pagination page={page} pageSize={pageSize} total={total} basePath={basePath} searchParams={rawParams} />
         </>
       )}
       <PartnershipInlineLink

@@ -19,6 +19,7 @@ import {
   SEO_TITLE,
 } from "@/content/brokers/content";
 import { BrokerCard } from "@/components/brokers/broker-card";
+import { SiteSearch } from "@/components/search/site-search";
 import { ComparisonTable } from "@/components/brokers/comparison-table";
 
 // Rendered per request so a publish, edit or reorder in /admin/brokers is live immediately.
@@ -209,6 +210,22 @@ export default async function BestBrokersPage({ searchParams }: PageProps) {
               </ul>
             </nav>
           )}
+
+          <div className="mt-6 flex justify-end">
+            <SiteSearch
+              label="Search brokers and the site"
+              placeholder="Search brokers and the site…"
+              preferType="broker"
+              hiddenParams={{ from: "broker" }}
+              pageItems={published.map((b) => ({
+                title: b.name,
+                url: `${PAGE_PATH}/${b.slug}`,
+                subtitle: b.tagline,
+                keywords: [...b.platforms, ...b.bestFor, b.regulation ?? ""].join(" "),
+              }))}
+              className="w-full sm:w-96"
+            />
+          </div>
 
           {published.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
