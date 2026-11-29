@@ -11,7 +11,7 @@ export interface ListArticlesQuery {
 }
 
 // Admin news actions invalidate "published-articles:"/"news-".
-const PUBLISHED_ARTICLES_TTL_SECONDS = 600;
+const PUBLISHED_ARTICLES_TTL_SECONDS = 1800;
 
 // Phase 5: the news list page calls `article.publishedAt?.toLocaleDateString()`
 // directly (no Date|string tolerance) — a cache hit would otherwise hand it

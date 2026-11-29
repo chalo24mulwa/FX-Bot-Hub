@@ -2,6 +2,10 @@ import { ZodError } from "zod";
 import { AuthorizationError, requireSession } from "@/lib/authorization";
 import { checkRateLimit, RateLimitError } from "@/lib/security/rate-limit";
 import { logger } from "@/lib/logger";
+import { invalidateCachePrefix } from "@/lib/cache";
+
+/** Key prefix of the cached signed-out Community feed (src/app/community/page.tsx). */
+export const COMMUNITY_FEED_CACHE_PREFIX = "community:feed:";
 import { CommunityError, type Actor, type ActionResult } from "./core";
 
 // Server actions never throw expected failures at the client (Next would
@@ -19,7 +23,11 @@ export async function runAction<T extends object>(
     // Redis-backed (fails open when Redis is down); the service layer also
     // enforces database-backed limits that don't depend on Redis.
     if (options.rateLimit) await checkRateLimit(actor.id, options.rateLimit);
-    return { ok: true, ...(await fn(actor)) };
+    const result = await fn(actor);
+    // Every Community write (posts, comments, likes, moderation, categories) runs through here: drop the cached signed-out feed
+    // (memory + shared disk cache) so it can be cached for a long time without showing stale posts or counts.
+    invalidateCachePrefix(COMMUNITY_FEED_CACHE_PREFIX);
+    return { ok: true, ...result };
   } catch (err) {
     if (err instanceof CommunityError) return { ok: false, error: err.message };
     if (err instanceof AuthorizationError) return { ok: false, error: err.status === 401 ? "Please sign in to do that." : "You don't have permission to do that." };

@@ -39,15 +39,15 @@ export async function listPublishedProducts(query: ListProductsQuery) {
   if (query.sort === "popular" || query.sort === "best_sellers") {
     return listRankedProducts(query);
   }
-  // Public listing (every filter/sort/search combination is its own cache entry, 60 s; product writes invalidate "marketplace:").
-  return cacheWrap(`marketplace:list:${JSON.stringify(query)}`, 600, () => findProducts(query, { status: "PUBLISHED" }));
+  // Public listing (every filter/sort/search combination is its own cache entry, 30 min; product writes invalidate "marketplace:").
+  return cacheWrap(`marketplace:list:${JSON.stringify(query)}`, 1800, () => findProducts(query, { status: "PUBLISHED" }));
 }
 
 // The product page is the most-visited page and its query fans out over a dozen relations (each a round trip to a database that is
 // ~100 ms away), so it is cached briefly. Writers call invalidateProductCaches(); the per-visitor parts (favourite, ownership, own
 // review) are separate, uncached queries.
 // Invalidated on every product write (invalidateProductCaches), and kept on disk across process restarts (src/lib/disk-cache.ts).
-const PRODUCT_PAGE_TTL_SECONDS = 600;
+const PRODUCT_PAGE_TTL_SECONDS = 1800;
 
 export async function getPublishedProductBySlug(slug: string) {
   return cacheWrap(`product:slug:${slug}`, PRODUCT_PAGE_TTL_SECONDS, () =>
@@ -69,7 +69,7 @@ export async function incrementProductView(productId: string) {
 // `updatedAt` from these rows is ever rendered (ProductCard already
 // tolerates it arriving as a string after a cache round-trip — see its
 // `Date | string` type), so this is safe to cache as plain JSON.
-const HOMEPAGE_PRODUCTS_TTL_SECONDS = 600;
+const HOMEPAGE_PRODUCTS_TTL_SECONDS = 1800;
 
 export async function listFeaturedProducts(limit: number) {
   return cacheWrap(`featured-products:${limit}`, HOMEPAGE_PRODUCTS_TTL_SECONDS, () =>

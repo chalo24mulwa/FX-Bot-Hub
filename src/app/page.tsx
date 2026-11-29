@@ -30,7 +30,7 @@ function homeJsonLd() {
 }
 
 async function getCategories() {
-  return cacheWrap("homepage:categories", 600, () =>
+  return cacheWrap("homepage:categories", 1800, () =>
     db.productCategory.findMany({
       where: { parentId: null },
       orderBy: { name: "asc" },

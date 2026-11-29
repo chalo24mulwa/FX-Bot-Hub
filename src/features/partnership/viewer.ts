@@ -16,7 +16,7 @@ export const readPromoSettings = cache(async () => {
   try {
     // Cached for a minute (the admin settings save drops it): this runs on the homepage and other busy pages, and each database round
     // trip costs ~100 ms. A missing row is cached too, as the defaults.
-    const row = await cacheWrap("partnership:promo", 600, async () =>
+    const row = await cacheWrap("partnership:promo", 1800, async () =>
       (await db.partnershipSettings.findUnique({
         where: { id: "singleton" },
         select: { programmeOpen: true, partnerRateBps: true, masterRateBps: true },

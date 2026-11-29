@@ -47,7 +47,7 @@ function reviveEventDates(event: EconomicEvent): EconomicEvent {
 }
 
 // Calendar rows only change when a sync pass runs, and every successful pass invalidates the "calendar-" keys (sync-service.ts).
-const CALENDAR_EVENTS_TTL_SECONDS = 900;
+const CALENDAR_EVENTS_TTL_SECONDS = 1800;
 
 /**
  * The app's only read path for calendar data — always Postgres, paginated,
@@ -140,7 +140,7 @@ export async function getEventRevisionHistory(eventId: string, limit = 20) {
  * Read straight from the indexed column; drives the "Updated …" indicator. */
 export async function getCalendarLastUpdated(): Promise<Date | null> {
   // 30 s is far below the sync interval, and this was a database round trip on every calendar view. (A Redis hit hands back a string.)
-  const value = await cacheWrap<Date | string | null>("calendar-last-updated", 900, async () => {
+  const value = await cacheWrap<Date | string | null>("calendar-last-updated", 1800, async () => {
     const row = await db.economicEvent.aggregate({
       where: { source: { not: "manual" } },
       _max: { lastSyncedAt: true },

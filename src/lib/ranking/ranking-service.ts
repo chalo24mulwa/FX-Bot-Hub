@@ -29,7 +29,7 @@ const CANDIDATE_LIMIT = 500;
 // section for why TTL-only was chosen over adding invalidation calls at
 // every mutation site).
 // Product writes invalidate it; sales/download counts that feed the score may lag by up to this long.
-const RANKED_PRODUCTS_TTL_SECONDS = 600;
+const RANKED_PRODUCTS_TTL_SECONDS = 1800;
 
 export async function listRankedProducts(
   query: ListProductsQuery,

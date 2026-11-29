@@ -2079,9 +2079,11 @@ sequential round trips. Server-side measurements are in docs/PERFORMANCE.md; the
   tier alone was empty on most visits and each visit woke Neon (billed per active minute). Entries are also written to `<cwd>/.data-cache/`
   (v8-serialised — Dates survive; per release, so a deploy starts empty), read back after a restart, shared by every process. `invalidateCachePrefix()`
   deletes the files synchronously and every process re-checks a file's version (one `stat`) on each memory hit, so invalidation is cross-process.
-- **Cached** (TTLs raised 29 Nov — safe because writers invalidate): home sections and marketplace listings 10 min, product pages
-  (`product:slug:<slug>`) 10 min, ranking 10 min, brokers/VPS 30 min, news 10 min, calendar 15 min (cleared by every successful sync and by admin
-  calendar edits), signals 5 min, sitemap data 30 min, signed-out community feed 2 min (not invalidated on posts), partnership promo 10 min.
+- **Cached** (TTLs raised 29 Nov — safe because writers invalidate): home sections, marketplace listings, product pages
+  (`product:slug:<slug>`), ranking, brokers/VPS, news, calendar (cleared by every successful sync and by admin calendar edits), signals, sitemap
+  data, the signed-out community feed (dropped by every Community write via `runAction`) and partnership promo: all 30 min fresh + 30 min stale.
+  A fresh lifetime shorter than a typical idle gap just means a background refresh that wakes Neon. Not invalidated (lag ≤ 30-60 min): ranking
+  inputs such as sales/download counts.
   Seller asset uploads (`asset-service.ts`) invalidate product caches. **Never cache anything per-visitor** (favourite flag, entitlement, own
   review, dashboards, cart).
 - **Deferred analytics** (`src/lib/analytics/buffer.ts`): `track()`, product view counts and community post view counts append to a disk file and

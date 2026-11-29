@@ -83,9 +83,11 @@ it*, not by query cost (the data is tiny: 4 products, ~880 calendar rows). What 
   nearly every visit queried Neon. **`cacheWrap()` now has a disk tier** (`src/lib/disk-cache.ts`): entries are written to
   `<release>/.data-cache/` (v8-serialised, so Dates survive), shared by every process and kept across restarts; invalidation
   deletes the file and every process re-checks the file's version on each hit. A deploy starts with an empty cache.
-- **Longer lifetimes where writers invalidate**: product pages/listings/homepage 10 min, brokers/VPS 30 min, news 10 min,
-  calendar 15 min (a successful sync and admin calendar edits clear `calendar-`), signals 5 min, sitemap data 30 min, signed-out
-  community feed 2 min. Seller asset uploads now invalidate product caches too (they didn't, and relied on the old 30 s TTL).
+- **Longer lifetimes where writers invalidate**: 30 min fresh for product pages, listings, homepage, ranking, brokers/VPS, news,
+  calendar (a successful sync and admin calendar edits clear `calendar-`), signals, sitemap data and the signed-out community feed
+  (every Community write drops it). Seller asset uploads now invalidate product caches too (they relied on the old 30 s TTL). A
+  first deploy used 2-10 min, and a post-deploy test showed why that isn't enough: after an idle gap an expired entry is refreshed
+  in the background, which still wakes Neon.
 - **Analytics writes are deferred** (`src/lib/analytics/buffer.ts`): page-view/search events and product/post view counters are
   appended to a file and written in one batch when the database is already awake (a cache refresh), when the oldest is 2 h old,
   or right before an admin/seller analytics page reads them. Original timestamps are kept. Crawlers/monitors (`isLikelyBot`)
