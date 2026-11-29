@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/authorization";
 import { db } from "@/lib/db";
+import { invalidateCachePrefix } from "@/lib/cache";
 import { recordAuditLog } from "@/repositories/audit-log-repository";
 import type { EventImpact, EventCategory } from "@prisma/client";
 
@@ -30,6 +31,7 @@ export async function createEconomicEventAction(input: EconomicEventInput) {
   await recordAuditLog({ actorId: session.user.id, action: "calendar_event.create", entityType: "EconomicEvent", entityId: event.id });
   revalidatePath("/admin/calendar");
   revalidatePath("/calendar");
+  invalidateCachePrefix("calendar-"); // public calendar reads are cached (calendar-service.ts)
   return event;
 }
 
@@ -42,6 +44,7 @@ export async function updateEconomicEventAction(id: string, input: Partial<Econo
   await recordAuditLog({ actorId: session.user.id, action: "calendar_event.update", entityType: "EconomicEvent", entityId: id });
   revalidatePath("/admin/calendar");
   revalidatePath("/calendar");
+  invalidateCachePrefix("calendar-"); // public calendar reads are cached (calendar-service.ts)
   return event;
 }
 
@@ -51,4 +54,5 @@ export async function deleteEconomicEventAction(id: string) {
   await recordAuditLog({ actorId: session.user.id, action: "calendar_event.delete", entityType: "EconomicEvent", entityId: id });
   revalidatePath("/admin/calendar");
   revalidatePath("/calendar");
+  invalidateCachePrefix("calendar-"); // public calendar reads are cached (calendar-service.ts)
 }

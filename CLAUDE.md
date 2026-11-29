@@ -2075,12 +2075,25 @@ sequential round trips. Server-side measurements are in docs/PERFORMANCE.md; the
   writer that changes a public page calls it: `invalidateProductCaches()` (`src/lib/product-cache.ts`; seller edits, admin moderation/listing
   actions, rating recompute), the VPS/brokers `audit()` helpers, signals, partnership settings, news and category admin actions. **A new cached read
   needs a matching invalidation at its writer** (or a short TTL you are happy to wait out).
-- **Cached**: home sections, marketplace listings (`marketplace:list:<query>`), product pages (`product:slug:<slug>`, 30 s), VPS/brokers, news, calendar
-  (+ last-updated, attribution), signals feed, the signed-out community feed, partnership promo settings. **Never cache anything per-visitor**
-  (favourite flag, entitlement, own review, dashboards, cart).
-- **`CACHE_MEMORY_DISABLED=true`** switches the memory tier off — `playwright.config.ts` sets it (with `DISABLE_WARMUP=true`) because specs seed the
-  database directly and read it straight back; with it on, specs that create products by direct DB writes then re-query the same listing see the
-  cached result (verified; not a bug). The cache itself is covered by `src/lib/cache.test.ts`.
+- **Disk tier** (`src/lib/disk-cache.ts`, since 29 Nov 2026): Hostinger stops the Node process after 5 idle minutes and may run two, so the memory
+  tier alone was empty on most visits and each visit woke Neon (billed per active minute). Entries are also written to `<cwd>/.data-cache/`
+  (v8-serialised — Dates survive; per release, so a deploy starts empty), read back after a restart, shared by every process. `invalidateCachePrefix()`
+  deletes the files synchronously and every process re-checks a file's version (one `stat`) on each memory hit, so invalidation is cross-process.
+- **Cached** (TTLs raised 29 Nov — safe because writers invalidate): home sections and marketplace listings 10 min, product pages
+  (`product:slug:<slug>`) 10 min, ranking 10 min, brokers/VPS 30 min, news 10 min, calendar 15 min (cleared by every successful sync and by admin
+  calendar edits), signals 5 min, sitemap data 30 min, signed-out community feed 2 min (not invalidated on posts), partnership promo 10 min.
+  Seller asset uploads (`asset-service.ts`) invalidate product caches. **Never cache anything per-visitor** (favourite flag, entitlement, own
+  review, dashboards, cart).
+- **Deferred analytics** (`src/lib/analytics/buffer.ts`): `track()`, product view counts and community post view counts append to a disk file and
+  are written in one batch when the database is already awake (a cacheWrap recompute calls `noteDatabaseActivity()`), after 2 h, or right before an
+  admin/seller/partnership analytics read (`flushAnalyticsBuffer()` — add it to any new analytics reader). Events keep their original time.
+  Crawlers/monitors are not counted (`isLikelyBot`; HeadlessChrome is deliberately *not* treated as a bot — the e2e suite runs in it).
+- **`CACHE_MEMORY_DISABLED=true`** switches the memory tier, the disk tier and analytics deferral off (writes go straight to the database) —
+  `playwright.config.ts` sets it (with `DISABLE_WARMUP=true`) because specs seed the database directly and read it straight back; with it on, specs
+  that create products by direct DB writes then re-query the same listing see the cached result (verified; not a bug). `CACHE_DISK_DISABLED=true`
+  turns off only the disk tier. Covered by `src/lib/cache.test.ts`, `src/lib/disk-cache.test.ts`, `src/lib/analytics/analytics.test.ts`.
+- **Calendar page due-check** no longer reads `data_sources` per render: the next possible due time is kept in the disk cache
+  (`auto-sync.ts`, `nextCheckAfter()`); a missing/refused API key backs off 6 h. Full write-up and measurements: `docs/PERFORMANCE.md` ("Neon compute").
 - **Warm-up** (`src/instrumentation.ts`, `src/lib/warmup.ts`) is **off unless `WARMUP_ENABLED=true`**. It pings the database every 45 s and
   re-reads the busiest listings; left on by default it kept Neon's free-tier compute awake 24/7, used up the monthly quota by late
   November 2026 and Neon then refused every query (every page 500). Only enable it on a database plan that allows always-on compute.

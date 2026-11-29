@@ -40,7 +40,8 @@ const ORDER: Prisma.BrokerOrderByWithRelationInput[] = [{ position: "asc" }, { n
 
 /** Published brokers in ranking order — the only thing the public page ever lists. */
 // Public pages: cached briefly (the database is ~100 ms away per round trip); the admin service invalidates "brokers:" on every change.
-const PUBLIC_TTL_SECONDS = 60;
+// Every audited broker change invalidates "brokers:" (service.ts), so this only bounds how long an untouched page is reused.
+const PUBLIC_TTL_SECONDS = 1800;
 
 export function listPublishedBrokers(): Promise<BrokerView[]> {
   return cacheWrap("brokers:list", PUBLIC_TTL_SECONDS, () => db.broker.findMany({ where: { status: "PUBLISHED" }, select: VIEW_SELECT, orderBy: ORDER }));

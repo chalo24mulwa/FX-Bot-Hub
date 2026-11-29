@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { db } from "@/lib/db";
+import { trackPostView } from "@/lib/analytics/track";
 import { storage } from "@/lib/storage";
 import { UPLOAD_LIMITS } from "@/lib/storage/validate-upload";
 import { LIKE_NOTIFY_MILESTONES, LIMITS, POSTING_LIMITS } from "@/config/community";
@@ -464,7 +465,8 @@ export function recordPostView(postId: string, viewerKey: string): void {
   if (recentViews.size > 5000) {
     for (const [k, t] of recentViews) if (now - t > VIEW_WINDOW_MS) recentViews.delete(k);
   }
-  void db.communityPost.updateMany({ where: { id: postId, status: "PUBLISHED" }, data: { viewCount: { increment: 1 } } }).catch(() => undefined);
+  // Deferred and batched with the other analytics writes (src/lib/analytics/buffer.ts); crawler views aren't counted.
+  void trackPostView(postId);
 }
 
 // ---- Profile ------------------------------------------------------------------

@@ -2,7 +2,7 @@ import type { EconomicEvent, EventImpact } from "@prisma/client";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { logger } from "@/lib/logger";
-import { cacheInvalidate } from "@/lib/cache";
+import { invalidateCachePrefix } from "@/lib/cache";
 import { listEnabledDataSources, markSyncResult } from "@/repositories/data-source-repository";
 import { startSyncLog, finishSyncLog } from "@/repositories/sync-log-repository";
 import { recordEventRevisions } from "@/repositories/economic-event-revision-repository";
@@ -64,6 +64,8 @@ export interface CalendarSyncResult extends SyncResult {
   itemsUpdated: number;
   itemsCancelled: number;
   revisionsRecorded: number;
+  /** "<providerKey>: <message>" for each source that failed this pass (auto-sync uses it to back off on a missing API key). */
+  errors?: string[];
 }
 
 /**
@@ -121,6 +123,7 @@ export async function runCalendarSync(
     revisionsRecorded: 0,
   };
   const sourceErrors: string[] = [];
+  result.errors = sourceErrors;
 
   try {
     const sources = await listEnabledDataSources("CALENDAR");
@@ -296,12 +299,9 @@ export async function runCalendarSync(
       }
     }
 
-    // The calendar page's cached reads (calendar-service.ts) would
-    // otherwise serve up to CALENDAR_EVENTS_TTL_SECONDS of stale data
-    // after a sync that just wrote real changes — invalidate the
-    // currency list; per-query event caches expire on their own short TTL
-    // and are addressed by section 14's cache strategy (see docs).
-    await cacheInvalidate("calendar-currencies");
+    // Calendar reads are cached for a long time (calendar-service.ts) because rows only change here: after a pass that touched
+    // anything, drop every "calendar-" entry (events, currencies, last-updated) in this process and on the shared disk cache.
+    if (result.itemsProcessed > 0 || result.itemsCancelled > 0) invalidateCachePrefix("calendar-");
 
     await finishSyncLog(log.id, result.itemsFailed > 0 && result.itemsProcessed === 0 ? "FAILED" : "SUCCESS", {
       itemsProcessed: result.itemsProcessed,

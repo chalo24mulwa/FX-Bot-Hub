@@ -33,8 +33,8 @@ export default async function CommunityPage({ searchParams }: { searchParams: Pr
       listCategories(),
       getSidebarData(viewer),
     ]);
-  // Signed-out visitors all see the same feed: cached 30 s. A signed-in member's feed carries their own like/save state, so it is never shared.
-  const [ctx, [feed, categories, sidebar]] = await Promise.all([getViewerContext(), viewer ? load() : cacheWrap(`community:feed:${JSON.stringify(params)}`, 30, load)]);
+  // Signed-out visitors all see the same feed: cached 2 min (on disk too, so it survives process restarts). A signed-in member's feed carries their own like/save state, so it is never shared.
+  const [ctx, [feed, categories, sidebar]] = await Promise.all([getViewerContext(), viewer ? load() : cacheWrap(`community:feed:${JSON.stringify(params)}`, 120, load)]);
 
   return (
     <CommunityShell ctx={ctx} categories={categories} sidebar={sidebar} activeSlugs={params.category} activeSection={params.category || params.type ? undefined : "all"}>

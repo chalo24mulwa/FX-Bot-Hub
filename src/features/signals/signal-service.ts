@@ -67,7 +67,7 @@ export interface ListSignalsQuery {
 
 export async function listSignals(query: ListSignalsQuery) {
   // The public feed is the same for every visitor: cached 30 s (writers above drop it).
-  return cacheWrap(`signals:list:${JSON.stringify(query)}`, 30, () => computeSignalList(query));
+  return cacheWrap(`signals:list:${JSON.stringify(query)}`, 300, () => computeSignalList(query));
 }
 
 async function computeSignalList(query: ListSignalsQuery) {

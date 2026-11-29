@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { db } from "@/lib/db";
+import { cacheWrap } from "@/lib/cache";
 import { listDistinctCurrencies } from "@/services/calendar/calendar-service";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { marketplaceLandingPath, SITEMAP_LANDING_COMBOS } from "@/lib/seo/marketplace-landing";
@@ -8,8 +9,11 @@ import { getPublicUrl } from "@/lib/storage/public-url";
 import { TUTORIALS } from "@/content/tutorials";
 
 // Built per request from the database, not once at build time — otherwise new products,
-// articles and posts wouldn't appear in the sitemap until the next deploy.
+// articles and posts wouldn't appear in the sitemap until the next deploy. The database part is
+// cached for half an hour (memory + the shared disk cache): crawlers fetch the sitemap often, and
+// each fetch used to run ten queries and wake the database. New pages still appear within 30 min.
 export const dynamic = "force-dynamic";
+const SITEMAP_DATA_TTL_SECONDS = 1800;
 
 // Same defensive base URL as the root layout's metadataBase (see robots.ts).
 const siteUrl = resolveSiteUrl().replace(/\/$/, "");
@@ -29,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     communityPosts,
     brokers,
     vpsProviders,
-  ] = await Promise.all([
+  ] = await cacheWrap("sitemap:data", SITEMAP_DATA_TTL_SECONDS, () => Promise.all([
     db.product.findMany({
       where: { status: "PUBLISHED" },
       select: { slug: true, updatedAt: true, images: { orderBy: { position: "asc" }, take: 1, select: { storageKey: true } } },
@@ -64,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     db.broker.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true }, take: 500 }).catch(() => []),
     // Same defensive posture for VPS providers (the table may not exist yet while a deploy is in flight).
     db.vpsProvider.findMany({ where: { status: "PUBLISHED" }, select: { slug: true, updatedAt: true }, take: 500 }).catch(() => []),
-  ]);
+  ]));
 
   const url = (path: string) => `${siteUrl}${path === "/" ? "" : path}`;
   const absolute = (pathOrUrl: string) => (/^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${siteUrl}${pathOrUrl}`);

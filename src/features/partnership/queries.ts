@@ -1,4 +1,5 @@
 import type { PartnerCommissionStatus, PartnerStatus, MasterPartnerStatus, PartnerTier, Prisma } from "@prisma/client";
+import { flushAnalyticsBuffer } from "@/lib/analytics/buffer";
 import { db } from "@/lib/db";
 import { referredMemberLabel, summarizeCommissions } from "@/lib/partnership/rules";
 import { getPartnershipSettings } from "./core";
@@ -265,6 +266,7 @@ export async function getAdminProgrammeOverview() {
 /** "Be Our Partner" clicks per placement over the last `days` days (placement is all that's stored). */
 export async function getCtaClickReport(days = 30) {
   const since = new Date(Date.now() - days * 86_400_000);
+  await flushAnalyticsBuffer(); // pending deferred clicks first
   const rows = await db.analyticsEvent.findMany({
     where: { type: "PARTNERSHIP_CTA_CLICK", createdAt: { gte: since } },
     select: { metadata: true },

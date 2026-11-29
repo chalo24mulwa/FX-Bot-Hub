@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { logger } from "@/lib/logger";
+import { diskCacheEnabled, diskGet, diskSet } from "@/lib/disk-cache";
 import { listDataSources, upsertDataSource } from "@/repositories/data-source-repository";
 import { runCalendarSync, type CalendarSyncResult } from "./sync-service";
 import { FINANCECALENDAR_PROVIDER_KEY } from "./providers/financecalendar-mapping";
@@ -25,6 +26,53 @@ import { FINANCECALENDAR_PROVIDER_KEY } from "./providers/financecalendar-mappin
 
 /** After a fully failed pass, retry after this long rather than a full interval. */
 const FAILURE_RETRY_MINUTES = 10;
+/** When the provider rejects or wants an API key, retrying in 10 minutes can't help: wait this long (or until a redeploy). */
+export const AUTH_FAILURE_RETRY_MINUTES = 360;
+/** Another process holds the claim: look again shortly. */
+const CLAIMED_ELSEWHERE_RECHECK_MINUTES = 2;
+
+// Page-view due-checks used to read the DataSource rows from Neon on EVERY calendar render — and an open calendar tab polls every
+// minute — so a calendar left open kept the database awake. The earliest moment a check can be due is now remembered here
+// (process memory + the shared disk cache, which survives Hostinger stopping idle processes and is shared by every process), and
+// page views before it skip the database entirely. The cron trigger always checks the database. A redeploy starts with no marker,
+// so a new API key or setting takes effect on the next view.
+const NEXT_CHECK_KEY = "autosync:calendar:next-check";
+let nextCheckAtMemory = 0;
+
+async function readNextCheckAt(): Promise<number> {
+  if (nextCheckAtMemory > Date.now() || !diskCacheEnabled()) return nextCheckAtMemory;
+  const stored = await diskGet(NEXT_CHECK_KEY);
+  if (stored && typeof stored.value === "number") nextCheckAtMemory = stored.value;
+  return nextCheckAtMemory;
+}
+
+async function writeNextCheckAt(at: number): Promise<void> {
+  nextCheckAtMemory = at;
+  if (diskCacheEnabled()) await diskSet(NEXT_CHECK_KEY, { value: at, freshUntil: at, staleUntil: at + 86_400_000 });
+}
+
+/** Pure: does any failure message say the provider wants (or refused) an API key? */
+export function isAuthFailure(errors: string[] | undefined): boolean {
+  return (errors ?? []).some((e) => /api key|\((401|403)\)/i.test(e));
+}
+
+/** Pure: when may the next page view check the database again, given this check's outcome? */
+export function nextCheckAfter(outcome: AutoSyncOutcome, now: number, intervalMinutes: number): number {
+  const minutes = (m: number) => now + m * 60_000;
+  switch (outcome.status) {
+    case "not_due":
+      return outcome.nextDueAt ? Math.max(outcome.nextDueAt.getTime(), minutes(1)) : minutes(intervalMinutes);
+    case "claimed_elsewhere":
+      return minutes(CLAIMED_ELSEWHERE_RECHECK_MINUTES);
+    case "ran":
+      if (isAuthFailure(outcome.result.errors)) return minutes(AUTH_FAILURE_RETRY_MINUTES);
+      return outcome.result.itemsFailed > 0 ? minutes(FAILURE_RETRY_MINUTES) : minutes(intervalMinutes);
+    case "failed":
+      return minutes(FAILURE_RETRY_MINUTES);
+    default:
+      return minutes(intervalMinutes);
+  }
+}
 /** First-ever pass also backfills this many days of history (env max is 30). */
 const FIRST_RUN_RECENT_DAYS = 30;
 /** A forced run still refuses to overlap one that started this recently. */
@@ -82,6 +130,18 @@ export async function runCalendarSyncIfDue(options: { trigger: "page" | "cron"; 
   // deliberate request and always allowed.
   if (options.trigger === "page" && !env.ECONOMIC_CALENDAR_AUTO_SYNC) return { status: "disabled" };
 
+  if (options.trigger === "page" && !options.force) {
+    const nextCheckAt = await readNextCheckAt();
+    if (Date.now() < nextCheckAt) return { status: "not_due", nextDueAt: new Date(nextCheckAt) };
+    const outcome = await checkAndRun(options);
+    await writeNextCheckAt(nextCheckAfter(outcome, Date.now(), env.ECONOMIC_CALENDAR_SYNC_INTERVAL_MINUTES));
+    return outcome;
+  }
+  return checkAndRun(options);
+}
+
+async function checkAndRun(options: { trigger: "page" | "cron"; force?: boolean }): Promise<AutoSyncOutcome> {
+
   try {
     // "manual" reads our own table — nothing external to keep fresh.
     const sources = (await listCalendarSourcesEnsuringDefault()).filter((s) => s.enabled && s.providerKey !== "manual");
@@ -125,9 +185,10 @@ export async function runCalendarSyncIfDue(options: { trigger: "page" | "cron"; 
       })
     ).map((s) => s.id);
     if (failedIds.length > 0) {
+      const retryMinutes = isAuthFailure(result.errors) ? AUTH_FAILURE_RETRY_MINUTES : FAILURE_RETRY_MINUTES;
       await db.dataSource.updateMany({
         where: { id: { in: failedIds } },
-        data: { lastSyncAt: new Date(Date.now() - intervalMs + FAILURE_RETRY_MINUTES * 60_000) },
+        data: { lastSyncAt: new Date(Date.now() - intervalMs + retryMinutes * 60_000) },
       });
     }
 

@@ -1,3 +1,4 @@
+import { invalidateProductCaches } from "@/lib/product-cache";
 import { randomUUID } from "crypto";
 import { db } from "@/lib/db";
 import { storage, validateUpload, type UploadKind } from "@/lib/storage";
@@ -61,7 +62,9 @@ export async function presignProductUpload({
 export async function attachImage(sellerId: string, productId: string, storageKey: string, altText?: string) {
   await assertOwnedDraftOrRejected(sellerId, productId);
   const count = await db.productImage.count({ where: { productId } });
-  return db.productImage.create({ data: { productId, storageKey, altText, position: count } });
+  const created = await db.productImage.create({ data: { productId, storageKey, altText, position: count } });
+  invalidateProductCaches(); // published pages show the images; drop the cached copies everywhere
+  return created;
 }
 
 /**
@@ -92,13 +95,16 @@ export async function setCoverImage(sellerId: string, productId: string, storage
   for (const old of previous) {
     if (old.storageKey !== storageKey) void storage.deleteObject(old.storageKey).catch(() => undefined);
   }
+  invalidateProductCaches();
   return created;
 }
 
 export async function attachScreenshot(sellerId: string, productId: string, storageKey: string, caption?: string) {
   await assertOwnedDraftOrRejected(sellerId, productId);
   const count = await db.productScreenshot.count({ where: { productId } });
-  return db.productScreenshot.create({ data: { productId, storageKey, caption, position: count } });
+  const created = await db.productScreenshot.create({ data: { productId, storageKey, caption, position: count } });
+  invalidateProductCaches();
+  return created;
 }
 
 export async function attachDocumentation(
@@ -108,9 +114,11 @@ export async function attachDocumentation(
 ) {
   await assertOwnedDraftOrRejected(sellerId, productId);
   const count = await db.productDocumentation.count({ where: { productId } });
-  return db.productDocumentation.create({
+  const created = await db.productDocumentation.create({
     data: { productId, position: count, ...input },
   });
+  invalidateProductCaches();
+  return created;
 }
 
 export interface AttachFileInput {
@@ -148,7 +156,7 @@ export async function attachProductFile(input: AttachFileInput) {
     void notifyNewVersion(product.id, product.name, product.slug, input.version);
   }
 
-  return db.productFile.create({
+  const file = await db.productFile.create({
     data: {
       productVersionId: productVersion.id,
       platform: input.platform,
@@ -158,6 +166,8 @@ export async function attachProductFile(input: AttachFileInput) {
       checksumSha256: input.checksumSha256,
     },
   });
+  invalidateProductCaches(); // the product page lists versions/files
+  return file;
 }
 
 export async function listProductAssets(sellerId: string, productId: string) {

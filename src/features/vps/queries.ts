@@ -60,7 +60,8 @@ const ORDER: Prisma.VpsProviderOrderByWithRelationInput[] = [{ position: "asc" }
 
 /** Published providers in ranking order — the only thing the public page ever lists. */
 // Public pages: cached briefly (the database is ~100 ms away per round trip); the admin service invalidates "vps:" on every change.
-const PUBLIC_TTL_SECONDS = 60;
+// Every audited VPS change invalidates "vps:" (service.ts), so this only bounds how long an untouched page is reused.
+const PUBLIC_TTL_SECONDS = 1800;
 
 export function listPublishedVps(): Promise<VpsView[]> {
   return cacheWrap("vps:list", PUBLIC_TTL_SECONDS, () => db.vpsProvider.findMany({ where: { status: "PUBLISHED" }, select: VIEW_SELECT, orderBy: ORDER }));

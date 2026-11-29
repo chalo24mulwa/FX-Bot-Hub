@@ -23,9 +23,12 @@ export async function GET(request: NextRequest) {
 
     const provider = requireProvider();
     const query = parsed.data.q.toLowerCase();
-    const results = await cacheWrap(`market-data:search:${provider.key}:${query}`, 30, () => provider.searchSymbols(query));
-
-    void upsertInstrumentsBestEffort(provider.key, results);
+    // The instrument record is written only when the provider was actually asked (a cache miss), not on every cached keystroke.
+    const results = await cacheWrap(`market-data:search:${provider.key}:${query}`, 30, async () => {
+      const found = await provider.searchSymbols(query);
+      void upsertInstrumentsBestEffort(provider.key, found);
+      return found;
+    });
 
     return NextResponse.json({ results });
   } catch (err) {

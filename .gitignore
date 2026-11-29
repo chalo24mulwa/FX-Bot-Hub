@@ -52,3 +52,6 @@ docker-compose.override.yml
 # section), not an open-source/npm dependency. Never commit it; each
 # environment that needs it places its own copy here.
 /public/charting_library/
+
+# cacheWrap disk tier (src/lib/disk-cache.ts) when running locally
+/.data-cache/

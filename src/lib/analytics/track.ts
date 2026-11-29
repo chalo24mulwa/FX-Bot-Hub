@@ -1,5 +1,6 @@
-import { db } from "@/lib/db";
 import type { AnalyticsEventType, Prisma } from "@prisma/client";
+import { recordAnalytics } from "./buffer";
+import { currentUserAgent, isLikelyBot } from "./bots";
 
 export interface TrackEventInput {
   type: AnalyticsEventType;
@@ -24,18 +25,43 @@ export interface TrackEventInput {
  * history), and SEARCH query volume (nothing tracked this before at all).
  * See the AnalyticsEvent model comment in schema.prisma for the privacy
  * posture (no IP/UA, userId nullable, metadata kept minimal).
+ *
+ * Requests from crawlers/monitors (isLikelyBot) are not recorded, and the
+ * write is deferred and batched (src/lib/analytics/buffer.ts) so a page view
+ * never wakes the database just for its own analytics row.
  */
 export async function track(input: TrackEventInput): Promise<void> {
   try {
-    await db.analyticsEvent.create({
-      data: {
-        type: input.type,
-        userId: input.userId,
-        productId: input.productId,
-        metadata: input.metadata,
-      },
+    if (isLikelyBot(await currentUserAgent())) return;
+    await recordAnalytics({
+      kind: "event",
+      at: Date.now(),
+      type: input.type,
+      userId: input.userId,
+      productId: input.productId,
+      metadata: input.metadata,
     });
   } catch {
     // Analytics must never break the page it's tracking.
+  }
+}
+
+/** Counts a product detail view (Product.viewCount), deferred and batched like track(); bots are not counted. */
+export async function trackProductView(productId: string): Promise<void> {
+  try {
+    if (isLikelyBot(await currentUserAgent())) return;
+    await recordAnalytics({ kind: "productView", at: Date.now(), productId });
+  } catch {
+    // never break the page
+  }
+}
+
+/** Counts a community post view (CommunityPost.viewCount), deferred and batched; bots are not counted. */
+export async function trackPostView(postId: string): Promise<void> {
+  try {
+    if (isLikelyBot(await currentUserAgent())) return;
+    await recordAnalytics({ kind: "postView", at: Date.now(), postId });
+  } catch {
+    // never break the page
   }
 }

@@ -35,7 +35,7 @@ function withPreset(params: SearchParams, preset?: ListingPreset): SearchParams 
 async function resolveLanding(params: SearchParams) {
   const query = listProductsQuerySchema.parse(params);
   const category = query.categorySlug
-    ? await cacheWrap(`marketplace:category:${query.categorySlug}`, 300, () =>
+    ? await cacheWrap(`marketplace:category:${query.categorySlug}`, 3600, () =>
         db.productCategory.findUnique({ where: { slug: query.categorySlug as string }, select: { name: true } })
       )
     : null;

@@ -17,30 +17,20 @@ import type { InstrumentSummary } from "./types";
 export async function upsertInstrumentsBestEffort(providerKey: string, instruments: InstrumentSummary[]): Promise<void> {
   if (instruments.length === 0) return;
   try {
-    await db.$transaction(
-      instruments.map((instrument) =>
-        db.instrument.upsert({
-          where: { providerKey_externalSymbol: { providerKey, externalSymbol: instrument.symbol } },
-          update: {
-            displaySymbol: instrument.symbol,
-            name: instrument.name,
-            assetClass: instrument.assetClass,
-            exchange: instrument.exchange,
-            currency: instrument.currency,
-            lastSyncedAt: new Date(),
-          },
-          create: {
-            providerKey,
-            externalSymbol: instrument.symbol,
-            displaySymbol: instrument.symbol,
-            name: instrument.name,
-            assetClass: instrument.assetClass,
-            exchange: instrument.exchange,
-            currency: instrument.currency,
-          },
-        })
-      )
-    );
+    // One INSERT … ON CONFLICT DO NOTHING for the whole list. It used to be a transaction of one upsert per instrument on every
+    // search (cached or not), rewriting unchanged rows; nothing reads lastSyncedAt, and an instrument's name/exchange don't change.
+    await db.instrument.createMany({
+      data: instruments.map((instrument) => ({
+        providerKey,
+        externalSymbol: instrument.symbol,
+        displaySymbol: instrument.symbol,
+        name: instrument.name,
+        assetClass: instrument.assetClass,
+        exchange: instrument.exchange,
+        currency: instrument.currency,
+      })),
+      skipDuplicates: true,
+    });
   } catch (err) {
     logger.warn("instrument cache upsert failed", { error: err instanceof Error ? err.message : String(err) });
   }

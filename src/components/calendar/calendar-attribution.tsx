@@ -13,7 +13,7 @@ export async function CalendarAttribution({ className = "" }: { className?: stri
   let credits: { name: string; url: string }[] = [];
   try {
     // Cached for a minute: this footnote is on every calendar view and each database round trip costs ~100 ms.
-    const sources = await cacheWrap("calendar:sources", 60, () => listDataSources("CALENDAR"));
+    const sources = await cacheWrap("calendar:sources", 1800, () => listDataSources("CALENDAR"));
     const seen = new Set<string>();
     for (const source of sources) {
       const attribution = getCalendarProvider(source.providerKey)?.attribution;

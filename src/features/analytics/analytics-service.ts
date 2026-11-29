@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { flushAnalyticsBuffer } from "@/lib/analytics/buffer";
 
 export interface DateRange {
   from?: Date;
@@ -12,6 +13,7 @@ function rangeWhere(range: DateRange) {
 /** Counts by event type over an optional date range — the admin
  * analytics dashboard's headline numbers. One groupBy, not a per-type loop. */
 export async function getEventCounts(range: DateRange = {}) {
+  await flushAnalyticsBuffer(); // pending deferred analytics writes go out first, so this read is current
   const rows = await db.analyticsEvent.groupBy({
     by: ["type"],
     where: { createdAt: rangeWhere(range) },
@@ -29,6 +31,7 @@ const MAX_SEARCH_EVENTS_SAMPLED = 5_000;
  * a true top-N-by-frequency query would need a raw SQL JSON aggregate if
  * search volume ever outgrows this. */
 export async function getTopSearchQueries(range: DateRange = {}, limit = 10) {
+  await flushAnalyticsBuffer(); // pending deferred analytics writes go out first, so this read is current
   const events = await db.analyticsEvent.findMany({
     where: { type: "SEARCH", createdAt: rangeWhere(range) },
     select: { metadata: true },
@@ -53,6 +56,7 @@ export async function getTopSearchQueries(range: DateRange = {}, limit = 10) {
  * always-incrementing Product.viewCount counter) in a date range, joined
  * with their favorite/sales counts so conversion is visible per product. */
 export async function getTopViewedProducts(range: DateRange = {}, limit = 10) {
+  await flushAnalyticsBuffer(); // pending deferred analytics writes go out first, so this read is current
   const grouped = await db.analyticsEvent.groupBy({
     by: ["productId"],
     where: { type: "PRODUCT_VIEW", productId: { not: null }, createdAt: rangeWhere(range) },

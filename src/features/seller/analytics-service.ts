@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { flushAnalyticsBuffer } from "@/lib/analytics/buffer";
 
 export interface SellerDateRange {
   from?: Date;
@@ -24,6 +25,7 @@ function rangeWhere(range: SellerDateRange) {
  * instead, which is accurate only from when that tracking went live.
  */
 export async function getSellerDashboardStats(sellerId: string, range: SellerDateRange = {}) {
+  await flushAnalyticsBuffer(); // pending deferred analytics writes go out first, so this read is current
   const dateFilter = rangeWhere(range);
   const isRanged = Boolean(dateFilter);
 
@@ -85,6 +87,7 @@ export async function getSellerProductAnalytics(
   sellerId: string,
   range: SellerDateRange = {}
 ): Promise<ProductAnalyticsRow[]> {
+  await flushAnalyticsBuffer(); // pending deferred analytics writes go out first, so this read is current
   const dateFilter = rangeWhere(range);
   const isRanged = Boolean(dateFilter);
 

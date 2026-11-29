@@ -1,4 +1,6 @@
 import { redis, redisReady, withRedisTimeout, REDIS_FAST_TIMEOUT_MS } from "@/lib/redis";
+import { diskCacheEnabled, diskDelete, diskGet, diskInvalidatePrefix, diskSet, diskVersion } from "@/lib/disk-cache";
+import { maybeFlush, noteDatabaseActivity } from "@/lib/analytics/buffer";
 
 // Two tiers, one entry point:
 //
@@ -17,11 +19,15 @@ import { redis, redisReady, withRedisTimeout, REDIS_FAST_TIMEOUT_MS } from "@/li
 // request (see src/lib/redis.ts); cache lookups must never make a request slower than not caching at all.
 const CACHE_LOOKUP_TIMEOUT_MS = REDIS_FAST_TIMEOUT_MS;
 const MAX_MEMORY_ENTRIES = 600;
+/** Cached values computed from somewhere other than Neon (Twelve Data); refreshing them says nothing about the database being awake. */
+const NON_DATABASE_PREFIXES = ["market-data:"];
 
 interface MemoryEntry {
   value: unknown;
   freshUntil: number;
   staleUntil: number;
+  /** Version (mtime) of the disk file this entry matches; a different version on disk means another process rewrote or invalidated it. */
+  version?: number | null;
 }
 
 interface MemoryState {
@@ -44,10 +50,18 @@ function memoryEnabled(): boolean {
 function load<T>(key: string, ttlSeconds: number, compute: () => Promise<T>): Promise<T> {
   const running = memory.inflight.get(key);
   if (running) return running as Promise<T>;
+  // A recompute of a database-backed entry is a database read: deferred analytics writes can go out in the same wake-up.
+  if (!NON_DATABASE_PREFIXES.some((p) => key.startsWith(p))) {
+    noteDatabaseActivity();
+    void maybeFlush().catch(() => undefined);
+  }
   const promise = compute()
-    .then((value) => {
+    .then(async (value) => {
       const now = Date.now();
-      memory.entries.set(key, { value, freshUntil: now + ttlSeconds * 1000, staleUntil: now + ttlSeconds * 2000 });
+      const entry: MemoryEntry = { value, freshUntil: now + ttlSeconds * 1000, staleUntil: now + ttlSeconds * 2000 };
+      // Shared with other processes and with this one after Hostinger restarts it (see src/lib/disk-cache.ts).
+      if (diskCacheEnabled()) entry.version = await diskSet(key, { value, freshUntil: entry.freshUntil, staleUntil: entry.staleUntil });
+      memory.entries.set(key, entry);
       if (memory.entries.size > MAX_MEMORY_ENTRIES) {
         // Map iterates in insertion order: drop the oldest entries.
         for (const oldest of memory.entries.keys()) {
@@ -65,7 +79,21 @@ function load<T>(key: string, ttlSeconds: number, compute: () => Promise<T>): Pr
 }
 
 async function memoryWrap<T>(key: string, ttlSeconds: number, compute: () => Promise<T>): Promise<T> {
-  const hit = memory.entries.get(key);
+  let hit = memory.entries.get(key);
+  if (diskCacheEnabled()) {
+    // Another process may have invalidated (deleted) or refreshed the file since this process cached it: one stat tells.
+    if (hit && (await diskVersion(key)) !== (hit.version ?? null)) {
+      memory.entries.delete(key);
+      hit = undefined;
+    }
+    if (!hit) {
+      const stored = await diskGet(key);
+      if (stored && Date.now() < stored.staleUntil) {
+        hit = { value: stored.value, freshUntil: stored.freshUntil, staleUntil: stored.staleUntil, version: stored.version };
+        memory.entries.set(key, hit);
+      }
+    }
+  }
   const now = Date.now();
   if (hit && now < hit.freshUntil) return structuredClone(hit.value) as T;
   if (hit && now < hit.staleUntil) {
@@ -107,6 +135,7 @@ export async function cacheWrap<T>(key: string, ttlSeconds: number, compute: () 
 
 export async function cacheInvalidate(key: string): Promise<void> {
   memory.entries.delete(key);
+  if (diskCacheEnabled()) diskDelete(key);
   if (!redisReady()) return;
   try {
     await withRedisTimeout(redis.del(key), CACHE_LOOKUP_TIMEOUT_MS);
@@ -115,11 +144,15 @@ export async function cacheInvalidate(key: string): Promise<void> {
   }
 }
 
-/** Drops every in-process entry whose key starts with one of the prefixes. (Redis entries simply expire by TTL.) */
+/**
+ * Drops every entry whose key starts with one of the prefixes: in this process's memory and on disk (which every other process
+ * re-validates against on its next hit). Redis entries simply expire by TTL.
+ */
 export function invalidateCachePrefix(...prefixes: string[]): void {
   for (const key of [...memory.entries.keys()]) {
     if (prefixes.some((p) => key.startsWith(p))) memory.entries.delete(key);
   }
+  if (diskCacheEnabled()) diskInvalidatePrefix(prefixes);
 }
 
 /** For tests. */

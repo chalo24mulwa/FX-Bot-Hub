@@ -70,3 +70,33 @@ The first request after a deploy or restart is slower (cold connection, empty ca
   from the shared feed (so the shared part can be cached) is the fix.
 * Admin and seller back-office pages are per-user and uncached; they are bounded by round trips (move the database, above).
 * Anything that writes (checkout, publishing, uploading) needs at least one database round trip plus the visitor's own network.
+
+## Neon compute (CU-hours): keep the database asleep when nobody needs it (29 Nov 2026)
+
+Neon bills compute per **active** minute and suspends after 5 idle minutes, so the cost is driven by *how often something wakes
+it*, not by query cost (the data is tiny: 4 products, ~880 calendar rows). What was found and changed:
+
+- **Biggest past consumer: the warm-up** (pinged and re-read listings every 45 s, 24/7). The cumulative counters show the same
+  product-listing join ~187,000 times. Already opt-in since 27 Nov (`WARMUP_ENABLED`); keep it off on a quota plan.
+- **Hostinger stops the Node process after 5 idle minutes** (`lsnode: no request in 300 seconds, exit.` in
+  `hbuilds/current/nodejs/console.log`) and sometimes runs two. The in-process cache was empty on most visits to a quiet site, so
+  nearly every visit queried Neon. **`cacheWrap()` now has a disk tier** (`src/lib/disk-cache.ts`): entries are written to
+  `<release>/.data-cache/` (v8-serialised, so Dates survive), shared by every process and kept across restarts; invalidation
+  deletes the file and every process re-checks the file's version on each hit. A deploy starts with an empty cache.
+- **Longer lifetimes where writers invalidate**: product pages/listings/homepage 10 min, brokers/VPS 30 min, news 10 min,
+  calendar 15 min (a successful sync and admin calendar edits clear `calendar-`), signals 5 min, sitemap data 30 min, signed-out
+  community feed 2 min. Seller asset uploads now invalidate product caches too (they didn't, and relied on the old 30 s TTL).
+- **Analytics writes are deferred** (`src/lib/analytics/buffer.ts`): page-view/search events and product/post view counters are
+  appended to a file and written in one batch when the database is already awake (a cache refresh), when the oldest is 2 h old,
+  or right before an admin/seller analytics page reads them. Original timestamps are kept. Crawlers/monitors (`isLikelyBot`)
+  are no longer counted.
+- **Calendar due-check**: page views no longer read `data_sources` on every render; the next possible due time is kept in the
+  shared disk cache. A missing/refused API key backs off 6 h instead of retrying every 10 min.
+- **Instrument search** (homepage chart): one `INSERT … ON CONFLICT DO NOTHING` per fresh search instead of a transaction of
+  ~30 upserts on every keystroke (cached or not); the table is never read.
+
+Measured locally (production build, local Postgres, 11 public pages on a **freshly started** process — what most visits look
+like on Hostinger): **63 → 3 database transactions** per round (−95%), and every page responded as fast or faster
+(e.g. calendar 310 → 140 ms, community 364 → 150 ms). Crawler visits add no writes. Neon's own CU-hours graph is the real
+before/after measure; it needs the owner's Neon login. Left unchanged on purpose: Neon autosuspend/scaling settings (free plan),
+the pooled connection string (already `-pooler`), the 60 s session role refresh for signed-in users (a security property).
