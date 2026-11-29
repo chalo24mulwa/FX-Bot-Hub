@@ -7,6 +7,7 @@ import { ResponsiveTables } from "@/components/layout/responsive-tables";
 import { ImpersonationBanner } from "@/components/admin/impersonation-banner";
 import { Footer } from "@/components/layout/footer";
 import { ReferralTracker } from "@/components/partnership/referral-tracker";
+import { LiveChat } from "@/components/support/live-chat";
 import { resolveSiteUrl } from "@/lib/site-url";
 import { DEFAULT_OG_IMAGE, HOME_TITLE, SEO_BRAND, SITE_DESCRIPTION, TITLE_SUFFIX } from "@/lib/seo/site";
 
@@ -71,6 +72,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <ReferralTracker />
           <ResponsiveTables />
+          {/* tawk.to support chat, bottom-right; loaded late and kept off admin/seller/auth pages (see the component). */}
+          <LiveChat />
         </AuthSessionProvider>
       </body>
     </html>

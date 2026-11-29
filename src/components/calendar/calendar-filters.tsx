@@ -1,5 +1,6 @@
 "use client";
 
+import { OVERLAY_EVENT } from "@/lib/support/live-chat";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { Globe, SlidersHorizontal, X, Check } from "lucide-react";
@@ -186,6 +187,8 @@ export function CalendarFilters({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
+    // The live-chat bubble (bottom-right) would sit over the drawer's "Show N events" button: tell it to step aside.
+    window.dispatchEvent(new CustomEvent(OVERLAY_EVENT, { detail: { open: true } }));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -193,6 +196,7 @@ export function CalendarFilters({
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
+      window.dispatchEvent(new CustomEvent(OVERLAY_EVENT, { detail: { open: false } }));
     };
   }, [open]);
 

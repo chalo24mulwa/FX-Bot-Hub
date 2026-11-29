@@ -34,6 +34,15 @@ export default defineConfig({
       // background warmers are off for the suite; the cache itself is covered by src/lib/cache.test.ts.
       CACHE_MEMORY_DISABLED: "true",
       DISABLE_WARMUP: "true",
+      // Empty ids switch the tawk.to live chat off for the test build, so no spec loads a third-party script
+      // (src/lib/support/live-chat.ts). Inlined at build time, so this must be set for the build command too — it is.
+      NEXT_PUBLIC_TAWK_PROPERTY_ID: "",
+      NEXT_PUBLIC_TAWK_WIDGET_ID: "",
+      // No live market data in tests (CI has no key either): the homepage chart shows its "not connected" panel at once.
+      // A local .env may hold the production Twelve Data key — its free plan allows 800 requests a day and 8 a minute, and the
+      // suite opens the homepage dozens of times uncached, which used up the live site's daily allowance on 29 Nov 2026. The
+      // chart filling in seconds after load also changed the page height mid-test (mobile-utility-bar.spec.ts).
+      MARKET_DATA_API_KEY: "",
     },
     timeout: 120_000,
   },

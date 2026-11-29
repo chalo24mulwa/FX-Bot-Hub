@@ -2164,6 +2164,22 @@ News Articles, Signals, Best Brokers, VPS. Guides, Tutorials and Community keep 
 - Tests: `src/lib/search/search.test.ts`, `e2e/site-search.spec.ts` (match the box by `getByRole("search")` — the marketplace's filter
   `<select>`s are comboboxes too).
 
+## Live chat (tawk.to)
+
+A tawk.to chat bubble, bottom-right on every public page; the owner answers from the tawk.to phone app (free plan, unlimited chats).
+`LiveChat` (`src/components/support/live-chat.tsx`, mounted in the root layout) + pure rules in `src/lib/support/live-chat.ts` (unit-tested).
+
+- **Ids**: the owner's property/widget ids are defaults in `live-chat.ts` (public by nature — they're in every page's script URL);
+  `NEXT_PUBLIC_TAWK_PROPERTY_ID` / `NEXT_PUBLIC_TAWK_WIDGET_ID` override them, and an empty value turns chat off. Inlined at build.
+  `playwright.config.ts` sets both to "" so no spec loads a third-party script.
+- **Loaded late**: on browser idle (≤ 4 s) or the first scroll/tap/keypress — never competes with the page's own first paint.
+- **Not shown** on `/admin`, `/seller`, `/auth`, `/invoices`, while an administrator is "viewing as" a member, or while a full-height
+  panel is open: such a panel dispatches `window` event `OVERLAY_EVENT` (`"nuru:overlay"`, `{ open }`) — the calendar's phone filter
+  drawer does, because the bubble sat over its "Show N events" button. Do the same for any new bottom-anchored overlay. Hidden pages
+  reached by client navigation call `Tawk_API.hideWidget()`; direct loads never fetch the script.
+- **Privacy**: a signed-in visitor's display name and email are passed to tawk.to (so the owner knows who's writing) — nothing else.
+  Mention tawk.to if a privacy policy page is added.
+
 ## Rebrand and domain move: Nuru Markets / nurumarkets.com (see docs/DOMAIN_MIGRATION.md)
 
 The site is now **Nuru Markets** at `nurumarkets.com` (formerly `fxbothub.com`). Branding/config only — same code, database and URLs.
