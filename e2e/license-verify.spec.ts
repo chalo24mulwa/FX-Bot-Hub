@@ -15,7 +15,7 @@ test("a license key can be verified, activated, and deactivated through the lice
   await page.goto("/marketplace/e2e-free-product");
   const ownedLabel = page.getByText("You own this product");
   if (!(await ownedLabel.isVisible().catch(() => false))) {
-    await page.getByRole("button", { name: /Get for free/ }).click();
+    await page.getByRole("button", { name: "Free Download" }).first().click();
     await expect(page).toHaveURL(/\/cart$/);
     await page.getByRole("button", { name: "Checkout" }).click();
     await expect(page).toHaveURL(/\/dashboard\/orders\//, { timeout: 15_000 });

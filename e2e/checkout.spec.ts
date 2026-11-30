@@ -14,7 +14,7 @@ test("a buyer can add a free product to cart, check out, and see it as owned", a
     return;
   }
 
-  await page.getByRole("button", { name: /Get for free/ }).click();
+  await page.getByRole("button", { name: "Free Download" }).first().click();
   await expect(page).toHaveURL(/\/cart$/);
 
   await page.getByRole("button", { name: "Checkout" }).click();
@@ -37,7 +37,7 @@ test("checking out twice with the same idempotency key returns the same order, n
   await signIn(page, email);
 
   await page.goto("/marketplace/e2e-free-product");
-  await page.getByRole("button", { name: /Get for free/ }).click();
+  await page.getByRole("button", { name: "Free Download" }).first().click();
   await expect(page).toHaveURL(/\/cart$/);
 
   // page.request is a raw HTTP client, not a browser fetch() call — it

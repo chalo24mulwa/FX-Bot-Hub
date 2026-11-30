@@ -33,6 +33,10 @@ interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Green get/buy buttons ("Free Download" / "Download it — $X"): the page's main action, so it stands out. */
+const DOWNLOAD_BUTTON_CLASS =
+  "bg-emerald-600 font-semibold text-white shadow-sm hover:bg-emerald-700 focus-visible:ring-emerald-500";
+
 const TYPE_NAME: Record<string, string> = { EA: "Expert Advisor", INDICATOR: "Indicator", SIGNAL: "Signal Tool", TOOL: "Trading Tool", OTHER: "Trading Tool" };
 
 /** "MT5 Expert Advisor", "MT4 Indicator" — what a searcher would call it (multi-platform products just say "MT4 & MT5"). */
@@ -84,6 +88,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   ]);
 
   const latestVersion = product.versions[0];
+  // The get/buy button's text (same action as before: add to cart → checkout). Free products: "Free Download"; paid ones show the
+  // price so nobody clicks "download" expecting it to be free.
+  const getLabel =
+    product.pricingType === "FREE"
+      ? "Free Download"
+      : product.pricingType === "SUBSCRIPTION"
+        ? `Download it — ${formatPriceCents(product.priceCents, product.currency)}/mo`
+        : `Download it — ${formatPriceCents(product.priceCents, product.currency)}`;
 
   // The stored summary is the source of truth; if a product has reviews but no summary row yet (older data), derive it from them
   // instead of showing "Not yet rated" next to a list of reviews.
@@ -211,16 +223,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 {entitlement.reason === "subscribed" ? "You're subscribed" : "You own this product"}
               </span>
             ) : (
-              <AddToCartButton
-                productId={product.id}
-                label={
-                  product.pricingType === "FREE"
-                    ? "Get for free"
-                    : product.pricingType === "SUBSCRIPTION"
-                      ? `Subscribe — ${formatPriceCents(product.priceCents, product.currency)}/mo`
-                      : `Buy — ${formatPriceCents(product.priceCents, product.currency)}`
-                }
-              />
+              <AddToCartButton productId={product.id} label={getLabel} className={DOWNLOAD_BUTTON_CLASS} />
             )}
           </div>
           <ContactSellerButton productId={product.id} />
@@ -284,6 +287,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     ))}
                   </div>
                 )}
+                {/* The same get/buy action again, right after the description and screenshots (the top one stays too). */}
+                <div className="mt-8 whitespace-normal border-t border-slate-200 pt-6" data-testid="download-after-description">
+                  {entitlement.entitled ? (
+                    <p className="text-sm font-medium text-emerald-700">
+                      {entitlement.reason === "subscribed" ? "Your subscription is active" : "This product is already yours"}
+                      {latestVersion && latestVersion.files.length > 0 ? " — the download links are at the top of this page." : "."}
+                    </p>
+                  ) : (
+                    <AddToCartButton productId={product.id} label={getLabel} className={DOWNLOAD_BUTTON_CLASS} size="lg" />
+                  )}
+                </div>
               </div>
             ),
           },

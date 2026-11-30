@@ -13,7 +13,7 @@ test("a buyer can request a refund, an admin can approve it, and entitlement is 
   await signIn(page, email);
 
   await page.goto("/marketplace/e2e-free-product");
-  await page.getByRole("button", { name: /Get for free/ }).click();
+  await page.getByRole("button", { name: "Free Download" }).first().click();
   await expect(page).toHaveURL(/\/cart$/);
   await page.getByRole("button", { name: "Checkout" }).click();
   await expect(page).toHaveURL(/\/dashboard\/orders\//, { timeout: 15_000 });

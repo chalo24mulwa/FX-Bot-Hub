@@ -10,7 +10,7 @@ export const evaluateBotBeforeBuying: Tutorial = {
   difficulty: "beginner",
   estimatedMinutes: 20,
   published: "2026-10-14",
-  updated: "2026-10-14",
+  updated: "2026-11-30",
   intro:
     "Go through an Expert Advisor's listing on Nuru Markets section by section, write down what it tells you — and what it doesn't — and decide whether it's worth testing.",
   requirements: [
@@ -27,7 +27,7 @@ export const evaluateBotBeforeBuying: Tutorial = {
     {
       title: "Check the platform badge and pricing",
       text: [
-        "Next to the product name you'll see its type and platform (MT4, MT5 or Multi-platform), and the button shows how it's priced: **Get for free**, **Buy** or **Subscribe**. Stop here if the platform doesn't match yours.",
+        "Next to the product name you'll see its type and platform (MT4, MT5 or Multi-platform), and the green button shows how it's priced: **Free Download**, or **Download it** with the price (per month for a subscription). Stop here if the platform doesn't match yours.",
       ],
     },
     {
@@ -101,7 +101,7 @@ export const findTradingToolsOnFxBotHub: Tutorial = {
   difficulty: "beginner",
   estimatedMinutes: 10,
   published: "2026-10-13",
-  updated: "2026-10-14",
+  updated: "2026-11-30",
   intro:
     "Search and filter the Nuru Markets marketplace, get a product through checkout, then download its files and find your license key, orders and subscriptions.",
   requirements: ["A free Nuru Markets account — [sign up](/auth/sign-up) with your email if you don't have one.", "Your platform: MT4 or MT5."],
@@ -132,7 +132,7 @@ export const findTradingToolsOnFxBotHub: Tutorial = {
     {
       title: "Add it to your cart",
       text: [
-        "Click **Get for free**, **Buy** or **Subscribe**. You'll be asked to sign in first if you aren't already, then you're taken to your cart.",
+        "Click **Free Download** or **Download it** (at the top of the page, or again below the description and screenshots). You'll be asked to sign in first if you aren't already, then you're taken to your cart.",
       ],
     },
     {

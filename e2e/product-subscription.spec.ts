@@ -14,7 +14,7 @@ test("a buyer can subscribe to a subscription-priced product, see it active, and
 
   await page.goto("/marketplace/e2e-subscription-product");
   await expect(page.getByRole("heading", { name: "E2E Subscription Product" })).toBeVisible();
-  await page.getByRole("button", { name: /Subscribe —/ }).click();
+  await page.getByRole("button", { name: /Download it — .*\/mo/ }).first().click();
   await expect(page).toHaveURL(/\/cart$/);
 
   await page.getByRole("button", { name: "Checkout" }).click();

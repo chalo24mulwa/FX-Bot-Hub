@@ -100,7 +100,7 @@ test("the product page shows the badge on the cover, the crossed-out market pric
   await expect(price).toContainText("$100.00");
   await expect(price).toContainText("35% OFF");
   expect(await price.locator("span.line-through").evaluate((el) => getComputedStyle(el).textDecorationLine)).toBe("line-through");
-  await expect(page.getByRole("button", { name: "Buy — $65.00" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Download it — $65.00" }).first()).toBeVisible();
 
   await page.goto(`/marketplace/e2e-disc-plain-${stamp}`);
   await expect(page.getByTestId("discount-badge")).toHaveCount(0);

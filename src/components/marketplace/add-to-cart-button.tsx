@@ -4,7 +4,18 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
-export function AddToCartButton({ productId, label = "Add to cart" }: { productId: string; label?: string }) {
+export function AddToCartButton({
+  productId,
+  label = "Add to cart",
+  className,
+  size,
+}: {
+  productId: string;
+  label?: string;
+  /** Styling only (e.g. the product page's green "Free Download" / "Download it" buttons); behaviour is unchanged. */
+  className?: string;
+  size?: "default" | "sm" | "lg";
+}) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [added, setAdded] = useState(false);
@@ -29,7 +40,7 @@ export function AddToCartButton({ productId, label = "Add to cart" }: { productI
   }
 
   return (
-    <Button onClick={handleClick} disabled={isPending || added}>
+    <Button onClick={handleClick} disabled={isPending || added} className={className} size={size}>
       {isPending ? "Adding…" : added ? "Added" : label}
     </Button>
   );

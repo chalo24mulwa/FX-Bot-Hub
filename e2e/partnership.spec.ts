@@ -50,7 +50,7 @@ async function adminDecide(admin: Page, email: string, button: string, reason?: 
 
 async function buyPartnerProduct(page: Page) {
   await page.goto("/marketplace/e2e-partner-product");
-  await page.getByRole("button", { name: /Buy — \$49\.00/ }).click();
+  await page.getByRole("button", { name: /Download it — \$49\.00/ }).first().click();
   await expect(page).toHaveURL(/\/cart$/);
   await page.getByRole("button", { name: "Checkout" }).click();
   await expect(page).toHaveURL(/\/dashboard\/orders\//, { timeout: 15_000 });
