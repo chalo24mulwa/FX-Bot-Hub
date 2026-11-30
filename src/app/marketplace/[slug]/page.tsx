@@ -88,10 +88,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
   ]);
 
   const latestVersion = product.versions[0];
-  // The get/buy button's text (same action as before: add to cart → checkout). Free products: "Free Download"; paid ones show the
-  // price so nobody clicks "download" expecting it to be free.
+  // The get/buy button's text (same action as before: add to cart → checkout). Free products — including a one-time product priced
+  // at $0 (priceDisplay().free covers both) — say "Free Download"; paid ones show the price so nobody clicks "download" expecting free.
   const getLabel =
-    product.pricingType === "FREE"
+    priceDisplay(product).free && product.pricingType !== "SUBSCRIPTION"
       ? "Free Download"
       : product.pricingType === "SUBSCRIPTION"
         ? `Download it — ${formatPriceCents(product.priceCents, product.currency)}/mo`
