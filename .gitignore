@@ -55,3 +55,20 @@ docker-compose.override.yml
 
 # cacheWrap disk tier (src/lib/disk-cache.ts) when running locally
 /.data-cache/
+
+# Android / Windows app projects (apps/): dependencies, build output, and — never commit — signing keys
+/apps/**/node_modules/
+/apps/mobile/android/.gradle/
+/apps/mobile/android/build/
+/apps/mobile/android/app/build/
+/apps/mobile/android/local.properties
+/apps/mobile/android/app/release/
+/apps/desktop/src-tauri/target/
+/apps/desktop/src-tauri/gen/
+/apps/**/*.jks
+/apps/**/*.keystore
+/apps/**/keystore.properties
+/apps/**/google-services.json
+/apps/**/*.pfx
+/apps/**/*.key
+/apps/**/signing/

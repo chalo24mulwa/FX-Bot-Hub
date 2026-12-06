@@ -20,6 +20,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Android and Windows app projects have their own tooling (see apps/README.md).
+    "apps/**",
   ]),
 ]);
 
