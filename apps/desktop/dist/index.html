@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuru Markets</title>
+<style>
+  :root { color-scheme: light; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #fff; color: #0f172a;
+         font: 16px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  img { width: min(320px, 70vw); height: auto; }
+  p { margin: 0; color: #475569; }
+  h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #e2e8f0; border-top-color: #059669; animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  button { height: 44px; padding: 0 28px; border: 0; border-radius: 8px; background: #059669; color: #fff; font: 600 16px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  button:hover { background: #047857; }
+  button:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <img src="logo.png" alt="Nuru Markets">
+  <div id="loading" role="status"><div class="spinner" aria-hidden="true" style="margin:0 auto 12px"></div><p>Loading Nuru Markets…</p></div>
+  <div id="offline" hidden>
+    <h1>You're offline</h1>
+    <p>Nuru Markets needs an internet connection. Check your connection, then try again.</p>
+    <p style="margin-top:16px"><button id="retry" type="button">Try again</button></p>
+  </div>
+<script>
+  // Bundled start page: opens the site as soon as it is reachable, otherwise shows a friendly offline screen.
+  var SITE = "https://nurumarkets.com/";
+  var loading = document.getElementById("loading"), offline = document.getElementById("offline");
+  function go() {
+    loading.hidden = false; offline.hidden = true;
+    var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 8000);
+    fetch(SITE, { mode: "no-cors", cache: "no-store", signal: ctl.signal })
+      .then(function () { clearTimeout(timer); location.replace(SITE); })
+      .catch(function () { clearTimeout(timer); loading.hidden = true; offline.hidden = false; document.getElementById("retry").focus(); });
+  }
+  document.getElementById("retry").addEventListener("click", go);
+  window.addEventListener("online", go);
+  go();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "nuru-markets-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nuru Markets for Windows — a native shell around https://nurumarkets.com (Tauri v2).",
+  "scripts": {
+    "icons": "tauri icon ../mobile/assets/icon-only.png",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:nsis": "tauri build --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
