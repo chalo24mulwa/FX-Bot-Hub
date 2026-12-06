@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import Image from "next/image";
+import { appPlatformFromUserAgent, canPurchaseInApp } from "@/lib/apps/user-agent";
 import { getPublishedProductBySlug, incrementProductView } from "@/server/services/product-service";
 import { checkEntitlement } from "@/features/downloads/entitlement-service";
 import { Badge } from "@/components/ui/badge";
@@ -68,6 +70,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const [product, session] = await Promise.all([getPublishedProductBySlug(slug), auth()]);
   if (!product) notFound();
+  // The Android app can't sell digital goods (Google Play Billing policy): paid products show a note instead of the buy button.
+  const inAppPurchaseBlocked =
+    !canPurchaseInApp(appPlatformFromUserAgent((await headers()).get("user-agent"))) && (product.pricingType === "SUBSCRIPTION" || !priceDisplay(product).free);
 
   void incrementProductView(product.id);
   void track({ type: "PRODUCT_VIEW", userId: session?.user.id, productId: product.id });
@@ -222,6 +227,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <span className="text-sm font-medium text-emerald-700">
                 {entitlement.reason === "subscribed" ? "You're subscribed" : "You own this product"}
               </span>
+            ) : inAppPurchaseBlocked ? (
+              <span className="text-sm font-medium text-slate-600" data-testid="app-paid-notice">Paid items are available on nurumarkets.com</span>
             ) : (
               <AddToCartButton productId={product.id} label={getLabel} className={DOWNLOAD_BUTTON_CLASS} />
             )}
@@ -294,6 +301,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       {entitlement.reason === "subscribed" ? "Your subscription is active" : "This product is already yours"}
                       {latestVersion && latestVersion.files.length > 0 ? " — the download links are at the top of this page." : "."}
                     </p>
+                  ) : inAppPurchaseBlocked ? (
+                    <p className="text-sm font-medium text-slate-600">Paid items are available on nurumarkets.com</p>
                   ) : (
                     <AddToCartButton productId={product.id} label={getLabel} className={DOWNLOAD_BUTTON_CLASS} size="lg" />
                   )}

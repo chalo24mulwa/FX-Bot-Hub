@@ -92,6 +92,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url("/signals"), changeFrequency: "hourly", priority: 0.6 },
     { url: url("/community"), changeFrequency: "hourly", priority: 0.6 },
     { url: url("/developer-resources"), changeFrequency: "monthly", priority: 0.6 },
+    { url: url("/privacy"), changeFrequency: "yearly", priority: 0.3 },
+    { url: url("/terms"), changeFrequency: "yearly", priority: 0.3 },
+    { url: url("/account-deletion"), changeFrequency: "yearly", priority: 0.3 },
     { url: url("/guides"), changeFrequency: "weekly", priority: 0.7 },
     ...GUIDES.map((g) => ({
       url: url(`/guides/${g.slug}`),

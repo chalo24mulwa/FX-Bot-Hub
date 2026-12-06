@@ -10,7 +10,10 @@ export interface CreateNotificationInput {
 }
 
 export async function createNotification(input: CreateNotificationInput) {
-  return db.notification.create({ data: input });
+  const created = await db.notification.create({ data: input });
+  // Also push it to the member's installed apps. Fire-and-forget and inert unless FCM is configured (see src/lib/push/fcm.ts).
+  void import("@/lib/push/fcm").then((m) => m.sendPushToUser(input.userId, { title: input.title, body: input.body, link: input.link }));
+  return created;
 }
 
 export async function listNotifications(userId: string, page: number, pageSize: number) {

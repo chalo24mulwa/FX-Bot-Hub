@@ -104,6 +104,9 @@ const envSchema = z.object({
   // take the whole site down — means the endpoint doesn't exist (404); the
   // lazy auto-sync above works without it.
   CRON_SECRET: z.string().optional(),
+  // Firebase service-account JSON (raw, or base64 of it) used to send push notifications to the Android/Windows apps through
+  // Firebase Cloud Messaging. Unset = push is off (no database or network work at all). Never commit it; see docs/APPS.md.
+  FCM_SERVICE_ACCOUNT_JSON: z.string().optional(),
 
   // Live market-data chart (homepage hero) — src/lib/market-data/. Separate
   // from the calendar/news/market-data DataSource sync architecture above;

@@ -37,8 +37,19 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-slate-200 px-4 py-4 text-center text-xs text-slate-400 sm:px-6">
-        © {new Date().getFullYear()} Nuru Markets. All rights reserved.
+      <div className="flex flex-col items-center gap-2 border-t border-slate-200 px-4 py-4 text-center text-xs text-slate-400 sm:px-6">
+        <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+          <Link href="/privacy" className="hover:text-slate-700">
+            Privacy Policy
+          </Link>
+          <Link href="/terms" className="hover:text-slate-700">
+            Terms of Use
+          </Link>
+          <Link href="/account-deletion" className="hover:text-slate-700">
+            Delete your account
+          </Link>
+        </nav>
+        <p>© {new Date().getFullYear()} Nuru Markets. All rights reserved.</p>
       </div>
     </footer>
   );

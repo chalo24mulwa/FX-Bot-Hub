@@ -2180,6 +2180,32 @@ A tawk.to chat bubble, bottom-right on every public page; the owner answers from
 - **Privacy**: a signed-in visitor's display name and email are passed to tawk.to (so the owner knows who's writing) — nothing else.
   Mention tawk.to if a privacy policy page is added.
 
+## Android and Windows apps (see docs/APPS.md)
+
+`apps/mobile` (Capacitor 9, Android) and `apps/desktop` (Tauri v2, Windows) are **shells around the live site** — same backend, accounts,
+roles and checkout; no secret ever goes in an app package. Both are excluded from the website's `tsc`, eslint and vitest (`tsconfig.json`,
+`eslint.config.mjs`, `vitest.config.ts`) — keep it that way or a stray app file breaks the Hostinger build. Everything the website gained for
+them is additive and inert for ordinary browsers:
+
+- **User-agent marker** `NuruMarketsApp/<ver> (Android|Windows)` (`src/lib/apps/user-agent.ts`). On **Android** the product page replaces the
+  buy button of *paid* products with a note ("Paid items are available on nurumarkets.com") — Google Play Billing policy; free products and
+  the Windows app are unchanged. The note is a UI rule only; the cart API isn't blocked.
+- **Google sign-in handoff** (Google refuses OAuth in WebViews): `/auth/app-google` → system browser → `/auth/app-complete` mints a 120 s
+  HMAC code (`src/lib/security/app-handoff.ts`, PKCE-style, stateless) → `nurumarkets://auth-return?code=` → `/auth/app-return` redeems it
+  through the hidden `app-google` Credentials provider in `src/lib/auth.ts`. The sign-in/up Google buttons switch to it only when
+  `isNuruApp()`. Don't make `signIn` treat `app-google` as an OAuth provider (the `signIn` callback excludes it on purpose).
+- **Push**: `push_devices` table (`PushDevice`), `POST/DELETE /api/push/register`, FCM v1 sender in `src/lib/push/` called fire-and-forget from
+  `createNotification()`. **Does nothing — not even a query — unless `FCM_SERVICE_ACCOUNT_JSON` is set.** `notify-favoriters.ts` bulk-inserts and
+  does not push (deliberate). The website bundles no Capacitor code: `AppPushRegistration` uses the `window.Capacitor` bridge the app injects.
+- **Legal / deletion**: `/privacy`, `/terms`, `/account-deletion` (copy is in the page files — update it when a data-handling change ships) and
+  **Delete your account** in `/dashboard/security`. `closeOwnAccount()` *anonymises* (email → `deleted-<id>@deleted.nurumarkets.invalid`, name
+  "Deleted member", `bannedAt` set) because orders/licences/ledger cascade from the user row; blocked for staff, live listings, unsettled earnings
+  or unpaid partner commissions. Anything new that stores personal data must be cleared there.
+- **`/.well-known/assetlinks.json`** is served from `ANDROID_APP_SHA256_FINGERPRINTS` (empty list when unset). The Android https App Link filter
+  deliberately excludes `/auth` so the Google page opens in the browser instead of looping back into the app.
+- Build/sign/release steps, keystore and updater-key locations (both git-ignored — back them up) and the Play checklist are in `docs/APPS.md`.
+  `e2e/apps.spec.ts` covers the website side.
+
 ## Rebrand and domain move: Nuru Markets / nurumarkets.com (see docs/DOMAIN_MIGRATION.md)
 
 The site is now **Nuru Markets** at `nurumarkets.com` (formerly `fxbothub.com`). Branding/config only — same code, database and URLs.

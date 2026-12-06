@@ -73,6 +73,9 @@ model User {
 
   analyticsEvents AnalyticsEvent[]
 
+  // Apps: devices that agreed to push notifications.
+  pushDevices PushDevice[]
+
   // Partnership programme (see the "Partnership" section at the end of this file).
   partnerProfile      PartnerProfile?
   referralAttribution ReferralAttribution?
@@ -2174,4 +2177,30 @@ model StoredObject {
   createdAt   DateTime @default(now())
 
   @@map("stored_objects")
+}
+
+// ---------------------------------------------------------------------------
+// Mobile/desktop apps: push notification devices (see docs/APPS.md)
+// ---------------------------------------------------------------------------
+
+enum PushPlatform {
+  ANDROID
+  WINDOWS
+}
+
+/// One row per installed app that agreed to notifications. `token` is the Firebase Cloud Messaging registration token
+/// (an opaque string the app gets from the OS) — it identifies a device, not a person, and is deleted when the person
+/// signs out of the app, closes their account, or Firebase reports it dead. Nothing else about the device is stored.
+model PushDevice {
+  id         String       @id @default(cuid())
+  userId     String
+  token      String       @unique
+  platform   PushPlatform
+  createdAt  DateTime     @default(now())
+  lastSeenAt DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("push_devices")
 }

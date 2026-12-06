@@ -8,6 +8,7 @@ import { env } from "@/lib/env";
 import { checkRateLimit, clientIp } from "@/lib/security/rate-limit";
 import { decideGoogleAccountLinking } from "@/lib/auth-linking";
 import { findUserByEmail } from "@/lib/auth-email";
+import { verifyHandoffCode } from "@/lib/security/app-handoff";
 import type { AdminRole, UserRole } from "@prisma/client";
 import { isReservedEmail } from "@/lib/admin/reserved-emails";
 import { isImpersonationExpired } from "@/lib/admin/rules";
@@ -122,6 +123,25 @@ export const { handlers, auth, signIn, signOut, unstable_update: updateSession }
         return { id: user.id, name: user.name, email: user.email, role: user.role };
       },
     }),
+    // Redeems the signed code the system browser hands back to the Android/Windows app after a Google
+    // sign-in (see src/lib/security/app-handoff.ts and /auth/app-return). Not reachable from any form:
+    // it only works with a code this server minted for the same verifier within the last 2 minutes.
+    Credentials({
+      id: "app-google",
+      name: "App sign-in",
+      credentials: { code: { type: "text" }, verifier: { type: "text" } },
+      authorize: async (credentials, request) => {
+        const fail = async () => {
+          await checkRateLimit(clientIp(request), { bucket: "auth:app-handoff:ip", limit: 30, windowSeconds: 300 }).catch(() => {});
+          return null;
+        };
+        const userId = verifyHandoffCode(env.AUTH_SECRET, credentials?.code, credentials?.verifier);
+        if (!userId) return fail();
+        const user = await db.user.findUnique({ where: { id: userId } });
+        if (!user || user.bannedAt) return fail();
+        return { id: user.id, name: user.name, email: user.email, role: user.role };
+      },
+    }),
     // OAuth-ready: only registered when credentials are actually configured,
     // so local dev without a Google Cloud project still boots cleanly.
     ...(env.AUTH_GOOGLE_ID && env.AUTH_GOOGLE_SECRET
@@ -163,7 +183,7 @@ export const { handlers, auth, signIn, signOut, unstable_update: updateSession }
     async signIn({ user, account, profile }) {
       // Credentials already checked bannedAt in authorize(); this covers
       // OAuth sign-ins against an existing (possibly since-banned) user.
-      if (account?.provider !== "credentials" && user?.email) {
+      if (account?.provider !== "credentials" && account?.provider !== "app-google" && user?.email) {
         // Case-insensitive so a Google sign-in links to (rather than duplicates)
         // an account registered as `Foo@Gmail.com`. See findUserByEmail.
         const found = await findUserByEmail(user.email);

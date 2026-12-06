@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Button } from "@/components/ui/button";
 import { GoogleIcon } from "@/components/auth/google-icon";
+import { beginAppGoogleSignIn, isNuruApp } from "@/components/auth/app-handoff-client";
 import { authErrorMessage } from "@/lib/auth-errors";
 
 // `callbackUrl` is already validated as a same-site path by the page (safeCallbackPath).
@@ -71,6 +72,11 @@ export function SignInForm({ googleEnabled, errorCode, callbackUrl }: { googleEn
               }
               setGoogleNotice(null);
               setGoogleLoading(true);
+              // Inside the Android/Windows app Google refuses OAuth, so the system browser does it and hands back.
+              if (isNuruApp()) {
+                void beginAppGoogleSignIn(callbackUrl);
+                return;
+              }
               void signIn("google", { callbackUrl: callbackUrl ?? "/marketplace" });
             }}
           >
