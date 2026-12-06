@@ -1,0 +1,27 @@
+{
+  "name": "nuru-markets-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nuru Markets for Android: a Capacitor shell around https://nurumarkets.com (same accounts, same backend).",
+  "scripts": {
+    "sync": "cap sync android",
+    "assets": "capacitor-assets generate --android",
+    "build:debug": "cd android && gradlew.bat assembleDebug",
+    "build:release": "cd android && gradlew.bat bundleRelease assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.1.0",
+    "@capacitor/network": "^9.0.2",
+    "@capacitor/push-notifications": "^9.0.2",
+    "@capacitor/share": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.0"
+  }
+}

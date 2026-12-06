@@ -1,0 +1,28 @@
+{
+  "appId": "com.nurumarkets.app",
+  "appName": "Nuru Markets",
+  "webDir": "www",
+  "server": {
+    "url": "https://nurumarkets.com",
+    "cleartext": false,
+    "errorPath": "offline.html",
+    "allowNavigation": ["nurumarkets.com", "*.nurumarkets.com"]
+  },
+  "android": {
+    "appendUserAgent": "NuruMarketsApp/1.0 (Android)",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#ffffff",
+      "androidScaleType": "CENTER_INSIDE",
+      "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    }
+  }
+}
