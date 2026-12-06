@@ -46,7 +46,7 @@ export function DeleteAccountForm({ hasPassword, blockers }: { hasPassword: bool
       </div>
 
       {reasons.length > 0 && (
-        <ul role="alert" className="list-disc space-y-1 rounded-md bg-amber-50 p-3 pl-7 text-sm text-amber-900">
+        <ul role="status" className="list-disc space-y-1 rounded-md bg-amber-50 p-3 pl-7 text-sm text-amber-900">
           {reasons.map((r) => (
             <li key={r}>{r}</li>
           ))}
