@@ -163,8 +163,11 @@ npx tauri build --bundles nsis   # → src-tauri\target\release\bundle\nsis\Nuru
   (push alerts, downloads, deep links, sign-in) and it must not be a plain link to a website — it has those native features.
 * Upload the AAB to Internal testing first, then a closed test (new personal developer accounts need 12 testers for 14 days
   before production access), then production.
-* Add real screenshots (phone + 7"/10" tablet) and a 512×512 icon (`apps/mobile/assets/icon-only.png` is 1024 — resize) and a
-  1024×500 feature graphic.
+* Listing assets were generated on 7 Dec 2026 into `Downloads\Nuru Markets Apps\Play Store assets\` (not in the repo): 6 screenshots each
+  for phone (1080×1920), 7" (1200×1920) and 10" (1600×2560) tablets, a 512×512 icon, a 1024×500 feature graphic and `listing-text.md`
+  (name, short/full description, content-rating and declaration answers, data-safety table). Screenshots are the live site rendered
+  with the app's user agent (so no paid "Buy" buttons); retake them when the design changes. Review the data-safety table against the
+  privacy policy before submitting — it is your declaration to Google.
 
 ## Tests
 
