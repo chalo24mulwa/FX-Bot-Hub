@@ -176,3 +176,12 @@ npx tauri build --bundles nsis   # → src-tauri\target\release\bundle\nsis\Nuru
   Android/Windows paid-item behaviour, the full handoff with right/wrong verifier, push register/unregister, self-service deletion.
 * Windows shell: `cargo test` in `apps/desktop/src-tauri` (navigation and deep-link rules).
 * Android: debug/release/AAB build verified; see the run report for the device checks that could and couldn't be done here.
+
+## Publishing a build on the website (`/download`)
+
+The public download page and the floating "Get Our App" button read from **Admin → App Downloads** (`/admin/app-downloads`, administrators
+only). After building (see above), upload the file there — the Windows `*-setup.exe` (or `.msi`) or the Android `release.apk` (not the `.aab`,
+which is for Google Play only) — enter its version, and **publish** it. Until then `/download` honestly says "Not available yet" for that platform.
+Each new version is uploaded as a draft, so the live build is never overwritten; publishing it moves the old one into the history. The stable
+links are `/api/app-downloads/windows` and `/api/app-downloads/android`. The Windows app's self-updater still reads the static
+`public/app-updates/windows/latest.json` — publish a new Windows release in both places. Details: CLAUDE.md, "App downloads".

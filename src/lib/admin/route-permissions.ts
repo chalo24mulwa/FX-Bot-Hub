@@ -20,6 +20,7 @@ const ADMIN_ROUTE_ACTIONS: ReadonlyArray<readonly [string, Action]> = [
   ["/admin/news", "news:manage"],
   ["/admin/brokers", "broker:manage"],
   ["/admin/vps", "vps:manage"],
+  ["/admin/app-downloads", "app_release:manage"],
   ["/admin/signal-providers", "signal:moderate"],
   ["/admin/signals", "signal:moderate"],
   ["/admin/data-sources", "data_source:manage"],

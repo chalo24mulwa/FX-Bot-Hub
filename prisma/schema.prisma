@@ -2204,3 +2204,45 @@ model PushDevice {
   @@index([userId])
   @@map("push_devices")
 }
+
+// ---------------------------------------------------------------------------
+// App downloads: Windows installer and Android APK releases, managed from /admin/app-downloads
+// ---------------------------------------------------------------------------
+
+enum AppPlatform {
+  WINDOWS
+  ANDROID
+}
+
+// DRAFT: uploaded and validated, not public. PUBLISHED: the one live build for its platform (publishing a release moves
+// the previous live one to UNPUBLISHED, which is the "previous versions" history). UNPUBLISHED can be published again.
+enum AppReleaseStatus {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+}
+
+// One uploaded installer/APK. The bytes live in the configured storage under `storageKey` (apps/<platform>/<id>/<file>), a key
+// that is unique per release, so a new upload can never overwrite a build that is live. The uploader/publisher are plain ids
+// (no FK) so the record outlives the account, like AuditLog. `createdAt` is the server-recorded upload time shown publicly.
+model AppRelease {
+  id            String           @id @default(cuid())
+  platform      AppPlatform
+  version       String
+  releaseNotes  String?          @db.Text
+  status        AppReleaseStatus @default(DRAFT)
+  storageKey    String           @unique
+  fileName      String
+  fileSizeBytes Int
+  sha256        String
+  contentType   String
+  uploadedById  String?
+  publishedById String?
+  createdAt     DateTime         @default(now())
+  publishedAt   DateTime?
+  unpublishedAt DateTime?
+
+  @@unique([platform, version])
+  @@index([platform, status, publishedAt])
+  @@map("app_releases")
+}

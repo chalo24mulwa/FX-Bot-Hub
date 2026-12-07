@@ -24,6 +24,7 @@ export type Action =
   | "news:manage"
   | "broker:manage" // the Best Brokers listings (create/edit/rank/publish/archive/delete)
   | "vps:manage" // the VPS provider listings (same lifecycle as brokers)
+  | "app_release:manage" // upload / publish / unpublish the Windows and Android app builds (executables: administrators only)
   | "signal:moderate"
   | "data_source:manage"
   | "refund:manage"
@@ -80,6 +81,8 @@ const PERMISSIONS: Record<Action, (role: UserRole) => boolean> = {
   // Commercial content (affiliate links, rankings), so admins only — a legacy moderator doesn't get it.
   "broker:manage": isAdmin,
   "vps:manage": isAdmin,
+  // Executables that visitors install, so administrators only — not a legacy moderator, not any scoped admin role.
+  "app_release:manage": isAdmin,
   "signal:moderate": isStaff,
   "data_source:manage": isAdmin,
   "refund:manage": isStaff,

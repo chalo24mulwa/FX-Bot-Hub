@@ -18,3 +18,9 @@ export function appPlatformFromUserAgent(userAgent: string | null | undefined): 
 export function canPurchaseInApp(platform: "android" | "windows" | null): boolean {
   return platform !== "android";
 }
+
+/** The app version from the marker ("NuruMarketsApp/1.0.3 (Windows)" -> "1.0.3"), or null outside the apps. */
+export function appVersionFromUserAgent(userAgent: string | null | undefined): string | null {
+  if (!userAgent) return null;
+  return /NuruMarketsApp\/([\w.-]+) \((?:Android|Windows)\)/.exec(userAgent)?.[1] ?? null;
+}

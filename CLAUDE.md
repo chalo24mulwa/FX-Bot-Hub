@@ -2238,6 +2238,41 @@ them is additive and inert for ordinary browsers:
 - Build/sign/release steps, keystore and updater-key locations (both git-ignored — back them up) and the Play checklist are in `docs/APPS.md`.
   `e2e/apps.spec.ts` covers the website side.
 
+## App downloads: Get Our App button, /download, admin App Downloads
+
+Public Windows/Android downloads managed from `/admin/app-downloads` — additive: migration `20261021000000_app_releases` (two enums, one
+table `app_releases`), nothing existing changed except the footer, root layout (one component), sitemap, admin nav and one permission. Code:
+`src/features/app-downloads/` (`service.ts` audited writes, `queries.ts`, `serve.ts`, `actions.ts`), pure rules in `src/lib/apps/releases.ts`
+and `get-app-button.ts` (unit-tested in `releases.test.ts`), `src/app/download/page.tsx`, `src/app/api/app-downloads/[platform]`,
+`src/app/api/admin/app-releases` (upload + admin file fetch), `src/components/admin/app-release-*.tsx`,
+`src/components/support/get-app-button.tsx`, `e2e/app-downloads.spec.ts`.
+
+- **Nothing is seeded or invented.** A platform with no published release shows "Not available yet" and no download button; its link answers
+  404. The existing local builds (`Downloads\Nuru Markets Apps`) only become downloadable once an administrator uploads and publishes them here.
+  (The Tauri updater still reads the separate static `public/app-updates/windows/latest.json` — untouched; keep the two in step by hand.)
+- **Workflow**: upload = a **DRAFT** under its own new storage key (`apps/<platform>/<releaseId>/<file>`, so it can never overwrite a live build) ->
+  **publish** (re-checks the stored file exists at the recorded size, then in one Serializable transaction makes it the only PUBLISHED release for
+  its platform and moves the previous one to UNPUBLISHED = history) -> **unpublish** / **republish** any earlier one. Only a draft that was never
+  public can be deleted (`releaseTransitions()`); anything that was public stays. A version is unique per platform; its number can't change once
+  public; notes can always be edited. Uploader, publisher and the **server** upload time (`createdAt`) are recorded; the public page shows version,
+  upload date-time in **EAT** (`formatReleaseDateTime`, Africa/Nairobi), size, SHA-256 and notes. Every change writes `app_release.*` to the audit log.
+- **Security**: permission `app_release:manage` = **ADMIN/SUPER_ADMIN only** (executables) — not moderators, not the scoped CONTENT role;
+  enforced in the proxy (`route-permissions.ts`), `requireAdminPage`, every action (`runAdminAction`, rate-limited) and the upload route
+  (`assertSameOrigin` -> `requirePermission` -> rate limit -> body). The route refuses oversize bodies before buffering. `checkAppFile()` decides
+  by the **bytes**: .exe needs a "MZ" header, .msi the OLE header, an .apk must be a ZIP whose central directory lists a root `AndroidManifest.xml` and
+  `classes*.dex` (an .aab or renamed web page fails); extension and a plausible browser MIME type are also required; 50 KB..100 MB (`MAX_APP_FILE_BYTES`).
+  Bytes go through the normal `storage` provider (the database in production today; a bucket later).
+- **Stable links**: `/api/app-downloads/windows|android` always serve the currently published build (attachment, `nosniff`, ETag = SHA-256, `no-cache`
+  so a new release is seen at once; the APK is served as `application/vnd.android.package-archive`). Read fresh from the database, never from a cache —
+  `invalidateCachePrefix()` doesn't clear Redis entries, so a cached copy would show an unpublished build for up to its TTL. Draft/previous releases are
+  reachable only through the admin-only `/api/admin/app-releases/[id]/file`.
+- **Floating button** (`GetAppButton`, root layout): green pill bottom-left (chat is bottom-right) linking to `/download`; hidden on /admin and /invoices, while
+  an `OVERLAY_EVENT` panel is open, and **inside the Android app** (installed already; Play policy). Inside the **Windows** app it reads "App updates" and the
+  page shows the app version + latest published version with **no** installer link. The footer's legal row has `pb-20` below `lg` so the button never sits over
+  its links. The button is shown even when nothing is published (the page says so honestly) — change `getAppButtonMode` if you'd rather hide it then.
+- **Known gaps**: no download counts; the S3-mode path (signed-URL redirect) is untested against a real bucket; the Windows installer isn't code-signed
+  (the page says SmartScreen will warn); 100 MB cap because bytes are buffered in memory/Postgres without a bucket.
+
 ## Rebrand and domain move: Nuru Markets / nurumarkets.com (see docs/DOMAIN_MIGRATION.md)
 
 The site is now **Nuru Markets** at `nurumarkets.com` (formerly `fxbothub.com`). Branding/config only — same code, database and URLs.
