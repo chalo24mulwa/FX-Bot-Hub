@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "notes": "First release of the Nuru Markets desktop app.",
+  "pub_date": "2026-12-06T23:04:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSNThHS3dpSU5saVQ1aHk3ZWhML3BFeEY0NUsrZkJhK0hHRmlIL09vak9YSHdUYWQ0SFl2bDdsWVRyb0lCRWY3cUFUS2xLUHNSMW90L09sVzZCbUZ1ampQTU8wak1XTEFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTg1MDI4CWZpbGU6TnVydSBNYXJrZXRzXzEuMC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjAuMApIc2NDcHhSdTZQWDN0a092akpacHBPbTdWSXlmM3llUFdvZDdNMHFHWUkzUGVua3dnREN1Z1pyL1pQejdTNXlVTWUzd0h1bmwxYWZtVGNsL1FFd0NCZz09Cg==",
+      "url": "https://nurumarkets.com/app-updates/windows/Nuru-Markets_1.0.0_x64-setup.exe"
+    }
+  }
+}

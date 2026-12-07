@@ -90,12 +90,17 @@ cd android
 * **Versioning**: bump `versionCode` (must increase on every upload) and `versionName` in `apps/mobile/android/app/build.gradle`.
 * **Icons/splash**: sources in `apps/mobile/assets/`; regenerate with `npm run assets`.
 * **Target SDK 37** (`variables.gradle`), minSdk 26. Permissions: `INTERNET`, `POST_NOTIFICATIONS` only.
-* **Push**: create a Firebase project, add an Android app `com.nurumarkets.app`, download `google-services.json` into
-  `apps/mobile/android/app/` (git-ignored), create a service account with "Firebase Cloud Messaging API (V1)" access and set
-  its JSON as `FCM_SERVICE_ACCOUNT_JSON` on the nurumarkets.com website's environment. Rebuild the app. Until then the app runs
-  without push.
-* **App Links**: after the first Play upload, copy the *App signing key certificate* SHA-256 from Play Console (Setup → App
-  signing) into `ANDROID_APP_SHA256_FINGERPRINTS` (comma-separated; add the upload key's too if you sideload release builds).
+* **Push (set up 7 Dec 2026)**: Firebase project **`nuru-markets`** (project number 567108633581, Analytics off) with the Android app
+  `com.nurumarkets.app`. `google-services.json` sits in `apps/mobile/android/app/` (git-ignored; re-download it from Firebase
+  Project settings → General if it is lost) and is baked into every build since then. The Admin SDK service-account key is
+  `C:\Users\HomePC\android-dev\keys\nuru-markets-firebase-adminsdk.json` (**back it up; never commit it**), also stored base64-encoded as
+  `FCM_SERVICE_ACCOUNT_JSON` in the nurumarkets.com server's `config/.env` (backups: `~/backups/env-nurumarkets-before-fcm-*.bak`).
+  Verified: Google issues an access token for it and the FCM v1 API accepts the request. **Never exercised on a real phone** — install
+  the APK, sign in, allow notifications, then trigger any notification for that member. To rotate the key: Firebase → Project
+  settings → Service accounts → Generate new private key, replace the env value, delete the old key in Google Cloud IAM.
+* **App Links**: `ANDROID_APP_SHA256_FINGERPRINTS` currently holds the **upload key's** SHA-256 (`CF:E3:2F:7C:…:97:42`), which is
+  correct for sideloaded release APKs only. After the first Play upload, add the *App signing key certificate* SHA-256 from Play
+  Console (Setup → App signing) to it (comma-separated) — App Links from a Play-installed build don't verify without it.
   Check with `https://nurumarkets.com/.well-known/assetlinks.json`. The `nurumarkets://` scheme works regardless.
 
 ### Windows
@@ -117,7 +122,9 @@ npx tauri build --bundles nsis   # → src-tauri\target\release\bundle\nsis\Nuru
 * **Updates**: the app checks `https://nurumarkets.com/app-updates/windows/latest.json` on launch and installs a newer signed
   build in passive mode. To release: raise `version` in `tauri.conf.json` and `Cargo.toml`, build, upload the installer somewhere
   public, and publish `latest.json` (format: Tauri updater static JSON — `version`, `notes`, `pub_date`,
-  `platforms."windows-x86_64".{url,signature}` with the `.sig` file's text). `public/app-updates/windows/` is the intended place.
+  `platforms."windows-x86_64".{url,signature}` with the `.sig` file's text). `public/app-updates/windows/` holds both (the 1.0.0
+  installer and `latest.json` are committed there, so the website serves them and the installer is also a direct download link);
+  an app only updates when `latest.json`'s `version` is higher than the installed one.
   The updater key in `apps/desktop/signing/` (git-ignored) **must be backed up**; lose it and installed apps can't be updated.
 * Native Windows toasts and background push are not built (the site's own in-page notifications work); they'd need Web Push
   (VAPID) — a deliberate phase-2 item.

@@ -2203,6 +2203,9 @@ them is additive and inert for ordinary browsers:
   or unpaid partner commissions. Anything new that stores personal data must be cleared there.
 - **`/.well-known/assetlinks.json`** is served from `ANDROID_APP_SHA256_FINGERPRINTS` (empty list when unset). The Android https App Link filter
   deliberately excludes `/auth` so the Google page opens in the browser instead of looping back into the app.
+- **Firebase project `nuru-markets` exists and is wired** (Android app registered, `FCM_SERVICE_ACCOUNT_JSON` +
+  `ANDROID_APP_SHA256_FINGERPRINTS` set in the server's `config/.env`; details and rotation in `docs/APPS.md`). The Windows installer and
+  updater manifest are static files in `public/app-updates/windows/` — a new release replaces both (and raises the version).
 - Build/sign/release steps, keystore and updater-key locations (both git-ignored — back them up) and the Play checklist are in `docs/APPS.md`.
   `e2e/apps.spec.ts` covers the website side.
 
