@@ -1357,6 +1357,24 @@ tracking and the calendar UI are all reused; nothing was replaced.
   `CANCELLED → SCHEDULED` status revision dated that day, so it's visible and reversible); 4 rows stay cancelled
   (two from normal full-size passes, two that already had a live duplicate).
 
+### biquote provider (`biquote`) — the free default since 7 Dec 2026
+
+Finance Calendar wants a key and FMP forbids public display on individual plans, so the calendar now syncs from
+**biquote** (https://biquote.io, `GET /api/calendar`): free, keyless, ~54 countries, actual/forecast/previous/revisions, `sourceUrl` pointing at
+the statistics office or central bank. Its terms (https://biquote.io/terms, 30 Sep 2026) allow commercial display and don't require a credit
+(we show one anyway via `CalendarAttribution`); no SLA, "we can only give you the rights we have" (data is third-party). If it ever
+disappears or changes terms the sync fails loudly and stored rows stay — re-check the terms page before relying on it for something new.
+`BiquoteCalendarProvider` (`providers/biquote-provider.ts` + pure, unit-tested `biquote-mapping.ts`, rows in the tests are real captures):
+
+- Window is chunked in 7-day requests (`limit=500`; a response that fills it is bisected — the default limit is 200 and silently truncates).
+  Holidays have importance `none` so they are a second `type=holiday` query. ~2,700 rows / ~60 requests / ~8 s for the default 93-day window.
+- `externalId` = `biquote:<id>` (`id` is per occurrence; `eventId` is the series). Values are numbers + `unit`/`multiplier`/`digits`,
+  rendered as strings ("0.3%", "152K", "172.7B"); `null` = not published, never 0. `timeMode` other than `exact` → all-day (noon-UTC anchor).
+- `BIQUOTE_MIN_IMPORTANCE` (`low` default; `medium` keeps ~30% of the rows) and `BIQUOTE_API_URL` are the only settings.
+- `listCalendarSourcesEnsuringDefault()` now registers **biquote** only when the table has no real (non-`manual`) calendar source at all — an
+  existing `financecalendar`/`authorized`/`fmp` row, enabled or not, is never overridden. Switching = enable `biquote`, disable the other (never both).
+- A 402/401/403 message backs the sync off 6 h (`isAuthFailure`).
+
 ### Financial Modeling Prep provider (`fmp`) — built, not enabled
 
 `FmpCalendarProvider` (`providers/fmp-provider.ts` + pure, unit-tested `fmp-mapping.ts`) reads FMP's

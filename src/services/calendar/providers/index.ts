@@ -3,6 +3,7 @@ import { ManualCalendarProvider } from "./manual-provider";
 import { AuthorizedCalendarProvider } from "./authorized-provider";
 import { FinanceCalendarProvider } from "./financecalendar-provider";
 import { FmpCalendarProvider } from "./fmp-provider";
+import { BiquoteCalendarProvider } from "./biquote-provider";
 
 export type { CalendarProvider, CalendarEventInput } from "./types";
 
@@ -15,6 +16,7 @@ const CALENDAR_PROVIDERS: Record<string, CalendarProvider> = {
   authorized: new AuthorizedCalendarProvider(),
   financecalendar: new FinanceCalendarProvider(),
   fmp: new FmpCalendarProvider(),
+  biquote: new BiquoteCalendarProvider(),
 };
 
 export function getCalendarProvider(key: string): CalendarProvider | undefined {

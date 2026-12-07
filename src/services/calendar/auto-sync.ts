@@ -4,7 +4,7 @@ import { logger } from "@/lib/logger";
 import { diskCacheEnabled, diskGet, diskSet } from "@/lib/disk-cache";
 import { listDataSources, upsertDataSource } from "@/repositories/data-source-repository";
 import { runCalendarSync, type CalendarSyncResult } from "./sync-service";
-import { FINANCECALENDAR_PROVIDER_KEY } from "./providers/financecalendar-mapping";
+import { BIQUOTE_PROVIDER_KEY } from "./providers/biquote-mapping";
 
 // Keeps the calendar fresh WITHOUT a scheduler or Redis. The BullMQ
 // worker/cron scripts (`npm run worker:calendar-sync`, `sync:trigger`) need a
@@ -93,7 +93,7 @@ export type AutoSyncOutcome =
   | { status: "failed"; error: string };
 
 /**
- * Returns every calendar DataSource, first registering the Finance Calendar
+ * Returns every calendar DataSource, first registering the biquote calendar
  * source if it has no row yet — production's `data_sources` table starts
  * empty (it's never seeded there). Create-only: an existing row (enabled or
  * not) is never touched, so an admin who later disables it (e.g. to switch
@@ -103,11 +103,13 @@ export type AutoSyncOutcome =
  */
 async function listCalendarSourcesEnsuringDefault() {
   let sources = await listDataSources("CALENDAR");
-  if (!sources.some((s) => s.providerKey === FINANCECALENDAR_PROVIDER_KEY)) {
+  // Any real feed row (enabled or not) means an admin has chosen: register the default only on a table with none,
+  // so switching providers is never undone and two feeds are never enabled by accident.
+  if (!sources.some((s) => s.providerKey !== "manual")) {
     await upsertDataSource({
-      name: "Finance Calendar",
+      name: "biquote economic calendar",
       kind: "CALENDAR",
-      providerKey: FINANCECALENDAR_PROVIDER_KEY,
+      providerKey: BIQUOTE_PROVIDER_KEY,
       enabled: true,
     });
     sources = await listDataSources("CALENDAR");

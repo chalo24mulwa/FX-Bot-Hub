@@ -60,7 +60,7 @@ const envSchema = z.object({
   // default — see that file's doc comment) and requires the API_KEY below.
   // Never scrape Forex Factory or any other site for this data — see
   // CLAUDE.md's data-sourcing rule.
-  ECONOMIC_CALENDAR_PROVIDER: z.enum(["manual", "authorized", "financecalendar", "fmp"]).default("manual"),
+  ECONOMIC_CALENDAR_PROVIDER: z.enum(["manual", "authorized", "financecalendar", "fmp", "biquote"]).default("manual"),
   // Server-only. Never read this from a Client Component or expose it in
   // an API response — see src/services/calendar/providers/authorized-provider.ts.
   ECONOMIC_CALENDAR_API_KEY: z.string().optional(),
@@ -103,6 +103,11 @@ const envSchema = z.object({
   // displaying its data publicly - a commercial agreement is needed before enabling this source on the live site.
   FMP_API_URL: z.string().url().default("https://financialmodelingprep.com/stable"),
   FMP_API_KEY: z.string().optional(),
+  // biquote (https://biquote.io) economic calendar — free, keyless, commercial display allowed (BiquoteCalendarProvider,
+  // provider key "biquote", the default calendar source). BIQUOTE_MIN_IMPORTANCE is the lowest impact synced
+  // ("low" = everything, "medium" drops the many minor releases and keeps the database lighter); holidays are always kept.
+  BIQUOTE_API_URL: z.string().url().default("https://biquote.io/api"),
+  BIQUOTE_MIN_IMPORTANCE: z.enum(["low", "medium", "high"]).default("low"),
   // Bearer secret for GET/POST /api/cron/calendar-sync (an hPanel cron job
   // or external pinger). Unset — or shorter than 16 chars, checked in the
   // route rather than here so a weak value can never fail env parsing and
