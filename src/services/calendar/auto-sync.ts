@@ -53,7 +53,7 @@ async function writeNextCheckAt(at: number): Promise<void> {
 
 /** Pure: does any failure message say the provider wants (or refused) an API key? */
 export function isAuthFailure(errors: string[] | undefined): boolean {
-  return (errors ?? []).some((e) => /api key|\((401|403)\)/i.test(e));
+  return (errors ?? []).some((e) => /api key|\((401|402|403)\)/i.test(e));
 }
 
 /** Pure: when may the next page view check the database again, given this check's outcome? */

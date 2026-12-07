@@ -60,7 +60,7 @@ const envSchema = z.object({
   // default — see that file's doc comment) and requires the API_KEY below.
   // Never scrape Forex Factory or any other site for this data — see
   // CLAUDE.md's data-sourcing rule.
-  ECONOMIC_CALENDAR_PROVIDER: z.enum(["manual", "authorized", "financecalendar"]).default("manual"),
+  ECONOMIC_CALENDAR_PROVIDER: z.enum(["manual", "authorized", "financecalendar", "fmp"]).default("manual"),
   // Server-only. Never read this from a Client Component or expose it in
   // an API response — see src/services/calendar/providers/authorized-provider.ts.
   ECONOMIC_CALENDAR_API_KEY: z.string().optional(),
@@ -98,6 +98,11 @@ const envSchema = z.object({
   // Sent as the X-API-Key header. Optional here so a missing key can never fail env parsing; the sync
   // reports the problem on /admin/data-sources instead.
   FINANCE_CALENDAR_API_KEY: z.string().optional(),
+  // Financial Modeling Prep economic calendar (FmpCalendarProvider, provider key "fmp"). Optional so a missing key
+  // can never fail env parsing; the sync reports it on /admin/data-sources. NOTE: FMP's individual plans forbid
+  // displaying its data publicly - a commercial agreement is needed before enabling this source on the live site.
+  FMP_API_URL: z.string().url().default("https://financialmodelingprep.com/stable"),
+  FMP_API_KEY: z.string().optional(),
   // Bearer secret for GET/POST /api/cron/calendar-sync (an hPanel cron job
   // or external pinger). Unset — or shorter than 16 chars, checked in the
   // route rather than here so a weak value can never fail env parsing and

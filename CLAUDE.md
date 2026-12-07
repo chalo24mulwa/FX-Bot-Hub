@@ -1357,6 +1357,17 @@ tracking and the calendar UI are all reused; nothing was replaced.
   `CANCELLED → SCHEDULED` status revision dated that day, so it's visible and reversible); 4 rows stay cancelled
   (two from normal full-size passes, two that already had a live duplicate).
 
+### Financial Modeling Prep provider (`fmp`) — built, not enabled
+
+`FmpCalendarProvider` (`providers/fmp-provider.ts` + pure, unit-tested `fmp-mapping.ts`) reads FMP's
+`/stable/economic-calendar` (UTC times, ≤ 90-day ranges, currency + ISO country + Low/Medium/High impact, so no
+country inference is needed). Env: `FMP_API_KEY`, optional `FMP_API_URL`. Verified against FMP's documented sample row only —
+**never run against a real key**. No DataSource row is auto-created (unlike `financecalendar`): add one with provider key `fmp` at
+`/admin/data-sources`, and disable `financecalendar` (different `externalId` prefixes would list every event twice).
+**Licensing blocker:** FMP's terms (individual plans) allow personal, non-commercial use only and forbid displaying its data to
+others; a public site needs a separate commercial/enterprise agreement (info@financialmodelingprep.com). Don't enable it on
+nurumarkets.com before that is in place. A 402 (plan lacks the endpoint) is treated like an auth failure (6 h back-off).
+
 ## Calendar page: terminal-style layout (sticky sidebar, mobile drawer)
 
 A presentation-only redesign of `/calendar` — data, sync, API, filters' URL
